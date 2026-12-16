@@ -18,9 +18,8 @@
   font-style: normal;
 }
 
-[class^="qp-calendars-"], [class*=" qp-calendars-"] {
-  /* use !important to prevent issues with browser extensions that change fonts */
-  font-family: 'qplatform-calendars' !important;
+[class^="qp-calendars-"],
+[class*=" qp-calendars-"] {
   speak: none;
   font-style: normal;
   font-weight: normal;
@@ -32,6 +31,11 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-size: 28px;
+}
+[class^="qp-calendars-"]:before,
+[class*=" qp-calendars-"]:before {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: 'qplatform-calendars' !important;
 }
 .qp-calendars-services:before {
     content: "\e90e";
