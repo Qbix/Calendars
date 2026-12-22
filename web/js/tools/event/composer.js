@@ -278,10 +278,7 @@ Q.Tool.define("Calendars/event/composer", function(options) {
 			});
 		});
 
-		$("button.Calendars_event_composer_publisher_button", tool.$publisher).plugin('Q/clickable', {
-			press: {size: 1.2},
-			release: {size: 1.2}
-		}).on(Q.Pointer.fastclick, function () {
+		$("button.Calendars_event_composer_publisher_button", tool.$publisher).plugin('Q/clickable').on(Q.Pointer.fastclick, function () {
 			Q.handle(state.choosePublisher, tool, [this]);
 		});
 
@@ -362,10 +359,7 @@ Q.Tool.define("Calendars/event/composer", function(options) {
 		});
 
 		var $interestsButton = tool.$('.Calendars_event_composer_interest_button');
-		$interestsButton.plugin('Q/clickable', {
-			press: {size: 1.2},
-			release: {size: 1.2}
-		}).on(Q.Pointer.fastclick, function () {
+		$interestsButton.plugin('Q/clickable').on(Q.Pointer.fastclick, function () {
 			Q.handle(state.chooseInterest, tool, [this]);
 		});
 
@@ -414,10 +408,7 @@ Q.Tool.define("Calendars/event/composer", function(options) {
 			}
 		});
 
-		tool.$('.Calendars_event_composer_share').plugin('Q/clickable', {
-			press: {size: 1.2},
-			release: {size: 1.2}
-		}).on(Q.Pointer.click, function () {
+		tool.$('.Calendars_event_composer_share').plugin('Q/clickable').on(Q.Pointer.click, function () {
 			console.log('tool.webrtcSchedulerData', tool.webrtcSchedulerData)
 			if (!Q.Users.loggedInUser) {
 				alert('Please log in first');
@@ -560,9 +551,7 @@ Q.Tool.define("Calendars/event/composer", function(options) {
 			var stream = this;
 			tool.$location.attr('data-locationDefined', false);
 			tool.$('.Calendars_event_composer_location_button').plugin('Q/clickable', {
-				className: 'Calendars_event_composer_location_button',
-				press: {size: 1.2},
-				release: {size: 1.2}
+				className: 'Calendars_event_composer_location_button'
 			}).on(Q.Pointer.fastclick, function () {
 				Q.handle(state.setLocation, tool);
 			});

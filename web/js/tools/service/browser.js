@@ -119,10 +119,7 @@ Q.Tool.define("Calendars/service/browser", function(options) {
 			$(this).addClass("Q_selected").siblings().removeClass("Q_selected");
 		});
 
-		tool.$continue.plugin('Q/clickable', {
-			press: {size: 1.2},
-			release: {size: 1.2}
-		}).on(Q.Pointer.click, tool.continue.bind(tool))[0].preventSelections();
+		tool.$continue.plugin('Q/clickable').on(Q.Pointer.click, tool.continue.bind(tool))[0].preventSelections();
 	},
 	selectAvailability: function (availabilityTool) {
 		var tool = this;
