@@ -119,16 +119,12 @@
 .Calendars_event_tool .Calendars_event_participants .Streams_participants_container {
 	margin: 0;
 }
-.Calendars_event_tool[data-payment=required] *[data-hideUnpaid=true],
-.Calendars_event_tool[data-payment=required] .Q_clickable_container[data-origin-attributes*='data-hideunpaid:true'] {
+.Calendars_event_tool[data-payment=required] *[data-hideUnpaid=true] {
 	display: none !important;
 }
 .Calendars_event_tool[data-payment=required][data-going=yes] *[data-hideUnpaid=true],
 .Calendars_event_tool[data-payment=required][data-admin=true] *[data-hideUnpaid=true],
-.Calendars_event_tool[data-payment=required][data-staff=true] *[data-hideUnpaid=true],
-.Calendars_event_tool[data-payment=required][data-admin=true] .Q_clickable_container[data-origin-attributes*='data-hideunpaid:true'],
-.Calendars_event_tool[data-payment=required][data-staff=true] .Q_clickable_container[data-origin-attributes*='data-hideunpaid:true'],
-.Calendars_event_tool[data-payment=required][data-going=yes] .Q_clickable_container[data-origin-attributes*='data-hideunpaid:true'] {
+.Calendars_event_tool[data-payment=required][data-staff=true] *[data-hideUnpaid=true] {
 	display: flex !important;
 }
 

@@ -1855,9 +1855,7 @@ Q.Template.set('Calendars/event/AddParticipants',
 Q.Template.set('Calendars/event/payment',
 	'<div class="Q_big_prompt" style="text-align: center">' +
 	'  <div class="Payment-confirmation-content">{{content}}</div><br>' +
-	'  <div class="Q_clickable_stretcher Q_clickable_sized">' +
-	'    <a class="Q_button Payment-confirmation-button">{{button}}</a>' +
-	'  </div>' +
+	'  <a class="Q_button Payment-confirmation-button">{{button}}</a>' +
 	'</div>'
 );
 
