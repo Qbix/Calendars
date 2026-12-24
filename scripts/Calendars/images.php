@@ -40,11 +40,34 @@ $opts = getopt('', array(
 	'create-missing-streams',
 	'more-languages::',
 	'exclude::',
-	'only::'
+	'only:', 'dry-run', 'limit:', 'timeout:', 'dates:'
 ));
 
+// --dates narrows the UTC window to exact calendar entries. --limit caps image requests.
+$preview = isset($opts['dry-run']);
+foreach (array('timeout', 'limit', 'weeks') as $arg) {
+	if (isset($opts[$arg]) && !filter_var($opts[$arg], FILTER_VALIDATE_INT, array('options'=>array('min_range'=>1)))) {
+		fwrite(STDERR, "Invalid --$arg (expected a positive integer)\n");
+		exit(2);
+	}
+}
+$timeout = isset($opts['timeout']) ? (int)$opts['timeout'] : 300;
+$limit = isset($opts['limit']) ? (int)$opts['limit'] : PHP_INT_MAX;
+$dates = array();
+if (isset($opts['dates'])) {
+	foreach (explode(',', $opts['dates']) as $day) {
+		$day = trim($day);
+		$d = DateTime::createFromFormat('!Y-m-d', $day);
+		if (!$d || $d->format('Y-m-d') !== $day) {
+			fwrite(STDERR, "Invalid --dates value. Use YYYY-MM-DD separated by commas.\n");
+			exit(2);
+		}
+		$dates[$day] = true;
+	}
+}
+if (isset($opts['only']) && !trim($opts['only'])) exit(2);
 $APPLE_LANGUAGES = array(
-	'en', 
+	'en',
 	'ar', 'ca', 'cs', 'da', 'de', 'el',
 	'es',
 	'fi', 'fr', 'fr-CA',
@@ -96,112 +119,115 @@ $today = gmdate("Y-m-d");
 echo "[config] today={$today}, futureWeeks={$WEEKS}, maxDate={$maxDate}\n";
 
 
-echo "[heal] Scanning existing folders for broken images...\n";
+
 
 $IMAGE_FAILS = 0;
 $IMAGE_FAILS_MAX = 3;
-$RETRY_QUEUE = array(); // [$prompt, $options, $path, $meta]
+$pendingImages = $pendingVision = array();
 
 $baseOut = APP_WEB_DIR . DS . 'Q' . DS . 'plugins' . DS . 'Calendars' . DS . 'img' . DS . 'holidays';
 $HEAL_EMPTY = array();  // [culture][key][year][lang] => true
-$leafDirs = glob($baseOut . '/*/*/*/*', GLOB_ONLYDIR) ?: array();
-foreach ($leafDirs as $dir) {
-
-	foreach (glob($dir . DS . '*', GLOB_ONLYDIR) ?: array() as $langDir) {
-		if (healHolidayImageDir($langDir) === 'EMPTY') {
-			// parse path: .../{culture}/{key}/{year-n}/{lang}
-			$rel = str_replace($baseOut . DS, '', $langDir);
-			@list($culture, $key, $ver, $lang) = explode(DS, $rel, 4);
-			if (preg_match('/^(\d{4})-/', $ver, $m)) {
-				$year = $m[1];
-				$HEAL_EMPTY[$culture][$key][$year][$lang] = true;
-				echo "[heal] Queued empty dir for regen: {$culture}/{$key}/{$year}/{$lang}\n";
+if (!$preview && (!$dates || $createMissingStreams)) {
+	$leafDirs = glob($baseOut . '/*/*/*/*', GLOB_ONLYDIR) ?: array();
+	foreach ($leafDirs as $dir) {
+	
+		foreach (glob($dir . DS . '*', GLOB_ONLYDIR) ?: array() as $langDir) {
+			if (healHolidayImageDir($langDir) === 'EMPTY') {
+				// parse path: .../{culture}/{key}/{year-n}/{lang}
+				$rel = str_replace($baseOut . DS, '', $langDir);
+				@list($culture, $key, $ver, $lang) = explode(DS, $rel, 4);
+				if (preg_match('/^(\d{4})-/', $ver, $m)) {
+					$year = $m[1];
+					$HEAL_EMPTY[$culture][$key][$year][$lang] = true;
+					echo "[heal] Queued empty dir for regen: {$culture}/{$key}/{$year}/{$lang}\n";
+				}
 			}
 		}
 	}
-}
-// Also queue empty version dirs (no languages at all)
-$versionDirs = glob($baseOut . '/*/*/*', GLOB_ONLYDIR) ?: array();
-foreach ($versionDirs as $verDir) {
-    $langs = glob($verDir . DS . '*', GLOB_ONLYDIR);
-    if (!$langs) {
-        $rel = str_replace($baseOut . DS, '', $verDir);
-        @list($culture, $key, $ver) = explode(DS, $rel, 3);
-        if (preg_match('/^(\d{4})-/', $ver, $m)) {
-            $year = $m[1];
-            echo "[heal] Found empty version dir: {$culture}/{$key}/{$year}, forcing regen\n";
-            $HEAL_EMPTY[$culture][$key][$year]['*'] = true;
-        }
-    }
-}
-
-
-echo "[heal] Scan complete\n";
-
-if ($createMissingStreams) {
-	echo "[heal] Scanning for missing Streams/image entries...\n";
-
-	$langDirs = glob($baseOut . '/*/*/*/*', GLOB_ONLYDIR) ?: array();
-
-	foreach ($langDirs as $langDir) {
-
-		if (isBrokenHolidayDir($langDir)) {
-			continue;
-		}
-
-		$icon = str_replace(array(DS, APP_WEB_DIR . '/'), array('/', ''), $langDir);
-		$icon = str_replace('Q/plugins/Calendars/', '{{Calendars}}/', $icon);
-
-		$exists = Streams_Stream::select()
-			->where(array(
-				'publisherId' => Q::app(),
-				'icon LIKE '  => $icon . '%'
-			))
-			->limit(1)
-			->fetch();
-
-		if ($exists) {
-			continue;
-		}
-
-		echo "[heal] Missing stream for {$icon}, creating...\n";
-
-		$candidates = glob($langDir . '/*x*.jpg');
-		if (!$candidates) {
-			echo "[heal] No raw image in {$langDir}, skipping stream\n";
-			continue;
-		}
-
-		usort($candidates, function ($a, $b) {
-			return filesize($b) - filesize($a);
-		});
-		$raw  = $candidates[0];
-		$data = file_get_contents($raw);
-
-		AI_LLM::createStream(
-			'Streams/image',
-			'holiday',
-			array('icon' => $icon),
-			array(
-				'icon' => $icon,
-				'contentType' => 'greeting'
-			),
-			array('accept' => true)
-		);
-
-		Q_Image::save(array(
-			'data' => $data,
-			'path' => $icon,
-			'subpath' => "",
-			'save' => 'Streams/image',
-			'skipAccess' => true
-		));
-
-		echo "[heal] Stream repaired for {$icon}\n";
+	// Also queue empty version dirs (no languages at all)
+	$versionDirs = glob($baseOut . '/*/*/*', GLOB_ONLYDIR) ?: array();
+	foreach ($versionDirs as $verDir) {
+	    $langs = glob($verDir . DS . '*', GLOB_ONLYDIR);
+	    if (!$langs) {
+	        $rel = str_replace($baseOut . DS, '', $verDir);
+	        @list($culture, $key, $ver) = explode(DS, $rel, 3);
+	        if (preg_match('/^(\d{4})-/', $ver, $m)) {
+	            $year = $m[1];
+	            echo "[heal] Found empty version dir: {$culture}/{$key}/{$year}, forcing regen\n";
+	            $HEAL_EMPTY[$culture][$key][$year]['*'] = true;
+	        }
+	    }
 	}
-
-	echo "[heal] Stream scan complete\n";
+	
+	
+	echo "[heal] Scan complete\n";
+	
+	if ($createMissingStreams) {
+		echo "[heal] Scanning for missing Streams/image entries...\n";
+	
+		$langDirs = glob($baseOut . '/*/*/*/*', GLOB_ONLYDIR) ?: array();
+	
+		foreach ($langDirs as $langDir) {
+	
+			if (isBrokenHolidayDir($langDir)) {
+				continue;
+			}
+	
+			$icon = str_replace(array(DS, APP_WEB_DIR . '/'), array('/', ''), $langDir);
+			$icon = str_replace('Q/plugins/Calendars/', '{{Calendars}}/', $icon);
+	
+			$exists = Streams_Stream::select()
+				->where(array(
+					'publisherId' => Q::app(),
+					'icon LIKE '  => $icon . '%'
+				))
+				->limit(1)
+				->fetch();
+	
+			if ($exists) {
+				continue;
+			}
+	
+			echo "[heal] Missing stream for {$icon}, creating...\n";
+	
+			$candidates = glob($langDir . '/*x*.jpg');
+			if (!$candidates) {
+				echo "[heal] No raw image in {$langDir}, skipping stream\n";
+				continue;
+			}
+	
+			usort($candidates, function ($a, $b) {
+				return filesize($b) - filesize($a);
+			});
+			$raw  = $candidates[0];
+			$data = file_get_contents($raw);
+	
+			AI_LLM::createStream(
+				'Streams/image',
+				'holiday',
+				array('icon' => $icon),
+				array(
+					'icon' => $icon,
+					'contentType' => 'greeting'
+				),
+				array('accept' => true)
+			);
+	
+			Q_Image::save(array(
+				'data' => $data,
+				'path' => $icon,
+				'subpath' => "",
+				'save' => 'Streams/image',
+				'skipAccess' => true
+			));
+	
+			echo "[heal] Stream repaired for {$icon}\n";
+		}
+	
+		echo "[heal] Stream scan complete\n";
+	}
 }
+
 
 // adapters
 
@@ -429,6 +455,10 @@ EOT;
  */
 $image = AI_Image::create($imageAdapter);
 $llm   = $llmAdapter ? AI_LLM::create($llmAdapter) : null;
+if ($llmAdapter && (!$llm || !AI_LLM::observations('Streams/image', 'holiday'))) {
+	fwrite(STDERR, "[error] Missing LLM adapter or holiday observations. Check AI configuration.\n");
+	exit(2);
+}
 
 if (!$image) {
 	die("[error] Missing image adapter: {$imageAdapter}\n");
@@ -479,8 +509,14 @@ $stats = array(
 $langInfo = Q_Text::languagesInfo();
 
 echo "[loop] ========== GENERATION RUN ==========\n";
+ksort($globalHolidays, SORT_STRING);
+$seenRanges = array();
 foreach ($globalHolidays as $date => $entries) {
-
+	if ($dates && !isset($dates[$date])) continue;
+	if ($date > $maxDate) {
+		$stats['dates_skipped_future']++;
+		continue;
+	}
 	$stats['dates_processed']++;
 	echo "[date] Considering {$date}\n";
 	$year = substr($date, 0, 4);
@@ -497,7 +533,8 @@ foreach ($globalHolidays as $date => $entries) {
 		foreach ($entry as $culture => $holidays) {
 			foreach ($holidays as $holiday) {
 
-				if (!isHolidayActiveOrUpcoming($culture, $holiday, $year, $today, $maxDate, $holidaysWithDates)) {
+				$range = holidayImageRange($holidaysWithDates, $culture, $holiday, $date, $today, $maxDate);
+				if (!$range) {
 					echo "[skip] '{$holiday}' ({$culture}) not active or upcoming\n";
 					continue;
 				}
@@ -505,8 +542,16 @@ foreach ($globalHolidays as $date => $entries) {
 
 				$key = Q_Utils::normalize($holiday);
 				$tier = festivenessTier($key, $festivenessMap);
+				list($startDate, $endDate) = $range;
+				$year = substr($startDate, 0, 4);
+				$id = "$culture/$holiday/$startDate/$endDate";
+				if (isset($seenRanges[$id])) continue;
+				$seenRanges[$id] = true;
 				$importance = Q::ifset($holidayImportance, $key, 0);
 
+				if ($key === 'new_years_day' && !isset($holidayImportance[$key])) {
+					$importance = Q::ifset($holidayImportance, 'new_year_s_day', 0);
+				}
 				// Apply CLI holiday filters
 
 				if ($onlyList && !in_array($key, $onlyList, true)) {
@@ -526,7 +571,7 @@ foreach ($globalHolidays as $date => $entries) {
 					echo "[skip] '{$holiday}' importance={$importance} < {$MORE_LANGUAGES_MIN_IMPORTANCE} for --more-languages\n";
 					continue;
 				}
-				
+
 				if ($importance < $minImportance) {
 					echo "[skip] '{$holiday}' importance={$importance} < {$minImportance}\n";
 					$stats['holidays_skipped_importance']++;
@@ -597,46 +642,30 @@ foreach ($globalHolidays as $date => $entries) {
 				@sort($dirs, SORT_NATURAL);
 
 
-				$hasHealthyVersion = false;
-				$healthyDir = null;
-
-				foreach ($dirs as $d) {
-					foreach (glob($d . DS . '*', GLOB_ONLYDIR) ?: array() as $langDir) {
-						if (!isBrokenHolidayDir($langDir)) {
-							$hasHealthyVersion = true;
-							$healthyDir = $d;
-							break 2;
-						}
-					}
-				}
-
-				if ($onlyFillMissing && $hasHealthyVersion && empty($HEAL_EMPTY[$culture][$key][$year])) {
-					echo "[skip] Healthy version exists for {$culture}/{$key}/{$year}, only-fill-missing enabled\n";
-					continue;
-				}
-
-				// Try to reuse latest broken version
+				rsort($dirs, SORT_NATURAL);
 				$reuseDir = null;
-				$dirs = glob($base . DS . $year . '-*', GLOB_ONLYDIR) ?: array();
-				@rsort($dirs, SORT_NATURAL);
-
-				foreach ($dirs as $d) {
-					$hasHealthy = false;
-					foreach (glob($d . DS . '*', GLOB_ONLYDIR) ?: array() as $langDir) {
-						if (!isBrokenHolidayDir($langDir)) {
-							$hasHealthy = true;
-							break;
+				if ($onlyFillMissing && $dirs) {
+					// A partially completed batch can already have some healthy languages.
+					$reuseDir = $dirs[0];
+					foreach ($dirs as $version) {
+						foreach ($languages as $index => $lang) {
+							$candidate = $version . DS . $lang;
+							if (is_dir($candidate) && !isBrokenHolidayDir($candidate)) {
+								unset($languages[$index]);
+								$stats['images_skipped_exists']++;
+							}
 						}
 					}
-					if (!$hasHealthy) {
-						// only reuse if adapter not failing
-						global $IMAGE_FAILS;
-						if (empty($IMAGE_FAILS)) {
-							$reuseDir = $d;
-							echo "[heal] Reusing fully broken dir {$d}\n";
-						} else {
-							echo "[heal] Adapter unhealthy, not reusing {$d}\n";
+					if (!$languages) {
+						echo "[skip] All languages covered for $culture/$key/$year\n";
+						continue;
+					}
+				} else {
+					foreach ($dirs as $version) {
+						foreach (glob($version . DS . '*', GLOB_ONLYDIR) ?: array() as $candidate) {
+							if (!isBrokenHolidayDir($candidate)) continue 2;
 						}
+						$reuseDir = $version;
 						break;
 					}
 				}
@@ -650,6 +679,14 @@ foreach ($globalHolidays as $date => $entries) {
 					}
 				}
 
+				if (!$languages) {
+					echo "[skip] No supported languages for $culture/$key\n";
+					continue;
+				}
+				if ($preview) {
+					echo "[dry-run] $startDate..$endDate $culture/$key languages=" . implode(',', $languages) . "\n";
+					continue;
+				}
 				if ($reuseDir) {
 					$outDir = $reuseDir;
 				} else {
@@ -698,7 +735,7 @@ foreach ($globalHolidays as $date => $entries) {
 					if (is_dir($langDir) && isBrokenHolidayDir($langDir)) {
 						echo "[heal] Incomplete language dir detected: {$langDir}\n";
 					}
-					
+
 					if (!is_dir($langDir)) {
 						mkdir($langDir, 0755, true);
 						echo "[mkdir] Created {$langDir}\n";
@@ -724,23 +761,6 @@ foreach ($globalHolidays as $date => $entries) {
 					echo "[gen] Target: {$path}\n";
 					echo "[prompt] " . substr(str_replace("\n", " ", $prompt), 0, 120) . "...\n";
 
-					// Resolve canonical multi-day ranges (do not simply use $date for multi-day holidays)
-					$canonicalRanges = Q::ifset($holidaysWithDates, $culture, $holiday, array());
-
-					$startDate = $date;
-					$endDate   = $date;
-
-					// Pick the canonical range that intersects [today, maxDate]
-					if (!empty($canonicalRanges)) {
-						foreach ($canonicalRanges as $range) {
-							list($s, $e) = $range;
-							if ($e >= $today && $s <= $maxDate) {
-								$startDate = $s;
-								$endDate   = $e;
-								break;
-							}
-						}
-					}
 
 					$attributes = array(
 						// semanticExtraction
@@ -753,7 +773,7 @@ foreach ($globalHolidays as $date => $entries) {
 						'culture' => $culture,
 
 						// holidayAnalysis
-						'holidayImportance' => Q::ifset($holidayImportance, $key, null),
+						'holidayImportance' => $importance,
 
 						// languageQuality
 						'language' => $lang,
@@ -792,39 +812,18 @@ foreach ($globalHolidays as $date => $entries) {
 							$streamType,
 							$observationsType,
 							$attributes,
-							$prompt
+							$imageAdapter
 						) {
-							global $IMAGE_FAILS, $IMAGE_FAILS_MAX, $RETRY_QUEUE;
-
+							global $IMAGE_FAILS, $IMAGE_FAILS_MAX, $pendingImages;
+							if (!isset($pendingImages[$path])) return;
+							unset($pendingImages[$path]);
 							if (empty($r['data'])) {
 								$IMAGE_FAILS++;
-								echo "[callback] ERROR: empty image result for {$path} (fails={$IMAGE_FAILS})\n";
-
-								@unlink($path);
-								@rmdir(dirname($path));
-
-								// enqueue retry once
-								static $retried = array();
-								if (isset($retried[$path])) {
-									echo "[retry] Already retried {$path}, skipping requeue\n";
-									return;
-								}
-								$retried[$path] = true;
-
-								$RETRY_QUEUE[] = array($prompt, $options, $path, array(
-									'llm' => $llm,
-									'streamType' => $streamType,
-									'observationsType' => $observationsType,
-									'attributes' => $attributes
-								));
-
-								// hard-stop this adapter if consistently failing
-								if ($IMAGE_FAILS >= $IMAGE_FAILS_MAX) {
-									die("[fatal] Image adapter is returning empty results. Aborting run.\n");
-								}
+								$reason = holidayImageError(isset($r['error']) ? $r['error'] : null);
+								fwrite(STDERR, "[image error] $imageAdapter $path $reason\n");
+								if ($IMAGE_FAILS >= $IMAGE_FAILS_MAX) exit(1);
 								return;
 							}
-
 							processGeneratedImage($r, $path, $llm, $streamType, $observationsType, $attributes);
 						}
 					);
@@ -839,6 +838,7 @@ foreach ($globalHolidays as $date => $entries) {
 							break;
 
 						case 'openai':
+						$options['timeout'] = $timeout;
 							$options['size'] = $size;
 							$options['quality'] = 'hd';
 							echo "[adapter] OpenAI: size={$size}, quality=hd\n";
@@ -852,10 +852,22 @@ foreach ($globalHolidays as $date => $entries) {
 					}
 
 					echo "[api] Requesting image generation...\n";
-					$image->generate($prompt, $options);
+					$pendingImages[$path] = true;
+					try {
+						$result = $image->generate($prompt, $options);
+					} catch (Throwable $e) {
+						fwrite(STDERR, "[generation] " . holidayImageError($e->getMessage()) . "\n");
+						exit(1);
+					}
+					// Some adapters return immediate failures without invoking the callback.
+					if (isset($pendingImages[$path]) && is_array($result)
+						&& (!empty($result['error']) || !empty($result['data']))) {
+						$options['callback']($result);
+					}
 					$stats['images_requested']++;
 
 					batchCommit('image');
+					if ($stats['images_requested'] >= $limit) break 5;
 				}
 			}
 		}
@@ -874,18 +886,9 @@ if ($BATCH_SIZE) {
 	}
 }
 
-if ($RETRY_QUEUE) {
-	echo "[retry] Retrying " . count($RETRY_QUEUE) . " failed image(s)\n";
-	foreach ($RETRY_QUEUE as $job) {
-		list($prompt, $options, $path, $meta) = $job;
-
-		// ensure dir exists again
-		if (!is_dir(dirname($path))) {
-			mkdir(dirname($path), 0755, true);
-		}
-
-		$image->generate($prompt, $options);
-	}
+foreach (array_merge(array_keys($pendingImages), array_keys($pendingVision)) as $missing) {
+	fwrite(STDERR, "[error] Missing image or vision callback for $missing\n");
+	$IMAGE_FAILS++;
 }
 
 echo "\n[stats] ========== GENERATION COMPLETE ==========\n";
@@ -896,6 +899,10 @@ echo "[stats] Holidays processed: {$stats['holidays_processed']}\n";
 echo "[stats] Holidays skipped (importance): {$stats['holidays_skipped_importance']}\n";
 echo "[stats] Images requested: {$stats['images_requested']}\n";
 echo "[stats] Images skipped (exists): {$stats['images_skipped_exists']}\n";
+if ($IMAGE_FAILS) {
+	fwrite(STDERR, "[error] $IMAGE_FAILS failure(s). Check the messages above.\n");
+	exit(1);
+}
 echo "[done] Holiday image generation complete\n";
 
 
@@ -923,7 +930,11 @@ function processGeneratedImage(
 
 	echo "[callback] Image generated successfully\n";
 	echo "[callback] Writing to: {$path}\n";
-	file_put_contents($path, $data);
+	if (file_put_contents($path, $data, LOCK_EX) !== strlen($data)) {
+		$GLOBALS['IMAGE_FAILS']++;
+		fwrite(STDERR, "[error] Could not write $path\n");
+		return;
+	}
 	echo "[callback] File size: " . strlen($data) . " bytes\n";
 
 	if (!$llm) {
@@ -932,6 +943,7 @@ function processGeneratedImage(
 		return;
 	}
 
+	$GLOBALS['pendingVision'][$path] = true;
 	batchUse('llm');
 
 	echo "[llm] Processing observations for generated image\n";
@@ -948,6 +960,7 @@ function processGeneratedImage(
 				$path,
 				$data
 			) {
+				unset($GLOBALS['pendingVision'][$path]);
 				echo "[llm] Observations processing complete\n";
 				$llmAttrs = AI_LLM::attributesFromObservationResults(
 					$results,
@@ -971,11 +984,11 @@ function processGeneratedImage(
 
 function finalizeStream($streamType, $observationsType, $path, $attributes, $data) {
 	echo "[finalize] Starting finalization for {$path}\n";
-	
+
 	$icon = str_replace(array(DS, APP_WEB_DIR . '/'), array('/', ''), dirname($path));
 	$icon = str_replace('Q/plugins/Calendars/', '{{Calendars}}/', $icon);
 	echo "[finalize] Icon path: {$icon}\n";
-	
+
 	$ok = AI_LLM::createStream(
 		$streamType,
 		$observationsType,
@@ -999,10 +1012,16 @@ function finalizeStream($streamType, $observationsType, $path, $attributes, $dat
 			'save' => 'Streams/image',
 			'skipAccess' => true
 		));
+		if (!$paths) {
+			$GLOBALS['IMAGE_FAILS']++;
+			fwrite(STDERR, "[error] Q_Image::save failed. Keeping $path\n");
+			return;
+		}
 		echo "[finalize] Image saved, unlinking temp file: {$path}\n";
 		@unlink($path);
 		echo "[finalize] Finalization complete\n";
 	} else {
+		$GLOBALS['IMAGE_FAILS']++;
 		echo "[finalize] ERROR: Stream creation failed for {$path}\n";
 	}
 }
@@ -1090,31 +1109,37 @@ function isBrokenHolidayDir($dir)
 	return false;
 }
 
-function isHolidayActiveOrUpcoming($culture, $holiday, $year, $today, $maxDate, $holidaysWithDates)
+// Tie both eligibility and metadata to the same occurrence, including multi-day holidays.
+function holidayImageRange($calendar, $culture, $holiday, $date, $today, $maxDate)
 {
-	if (empty($holidaysWithDates[$culture])) {
-		echo "[debug] No culture '{$culture}' in holidaysWithDates\n";
-		return false;
-	}
-
-	// Use the holiday name EXACTLY as provided (no normalization)
-	$key = trim($holiday);
-
-	if (!array_key_exists($key, $holidaysWithDates[$culture])) {
-		echo "[debug] No date ranges for {$culture}/{$key}\n";
-		return false;
-	}
-
-	foreach ($holidaysWithDates[$culture][$key] as $range) {
+	$name = trim($holiday);
+	if (empty($calendar[$culture][$name])) return false;
+	foreach ($calendar[$culture][$name] as $range) {
+		if (!isset($range[0], $range[1])) continue;
 		list($start, $end) = $range;
-
-		// intersects [today, maxDate] OR currently active
-		if ($end >= $today && $start <= $maxDate) {
-			return true;
+		if ($start <= $date && $date <= $end && $end >= $today && $start <= $maxDate) {
+			return array($start, $end);
 		}
 	}
-
 	return false;
+}
+
+// Only log diagnostic fields. Never dump image bytes or request headers.
+function holidayImageError($error)
+{
+	if (is_array($error) && isset($error['error'])) $error = $error['error'];
+	$parts = array();
+	if (is_array($error)) {
+		foreach (array('status', 'type', 'code', 'param', 'message') as $key) {
+			if (isset($error[$key]) && is_scalar($error[$key])) $parts[] = "$key=" . $error[$key];
+		}
+	} elseif (is_string($error)) {
+		$parts[] = $error;
+	}
+	$msg = trim(implode(' ', $parts));
+	if ($msg === '') return 'No adapter error details. Check API logs and transport timeout.';
+	$msg = preg_replace('/Bearer\s+\S+|sk-[^\s,]+/i', '[redacted]', $msg);
+	return substr(preg_replace('/[[:cntrl:]]+/', ' ', $msg), 0, 800);
 }
 
 function getAppleLanguages()
