@@ -1,0 +1,66 @@
+/* Calendars/program: the rounds of an online event (breakouts, speed dating, roaming). Colors fall back to neutral ones, so a site
+ * can set --accent, --accent-soft, --ink, --muted and --line to match its own theme. */
+.Calendars_program_tool { margin: 12px 10px; }
+.Calendars_program_tool[data-state=hidden] { display: none; }
+.Calendars_program_tool:not([data-state=hidden]) {
+	padding: 12px 14px;
+	background: var(--accent-soft, #eef3f8);
+	border-radius: var(--radius-sm, 10px);
+	text-align: left;
+}
+.Calendars_program_tool[data-state=running] { border: 1px solid var(--accent, #3b6fb6); }
+.Calendars_program_title { margin: 0 0 8px; font-size: 16px; }
+.Calendars_program_clock { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+.Calendars_program_presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.Calendars_program_preset { padding: 6px 10px; font-size: 14px; }
+/* a choice that is not the chosen one is an outline, so that the chosen one is seen */
+.Calendars_program_preset:not(.Q_selected), .Calendars_program_yes:not(.Q_selected), .Calendars_program_no:not(.Q_selected) {
+	background: #fff;
+	color: var(--accent, #0f766e);
+	border: 1px solid var(--accent, #0f766e);
+}
+.Calendars_program_preset.Q_selected, .Calendars_program_yes.Q_selected, .Calendars_program_no.Q_selected {
+	background: var(--accent, #0f766e);
+	color: #fff;
+	border: 1px solid var(--accent, #0f766e);
+}
+.Calendars_program_field { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 6px 0; font-size: 14px; }
+.Calendars_program_field input[type=number] { width: 84px; padding: 6px; box-sizing: border-box; }
+.Calendars_program_field select { max-width: 60%; padding: 6px; }
+.Calendars_program_start { display: block; width: 100%; margin-top: 10px; padding: 12px 14px; font-size: 16px; font-weight: 600; }
+.Calendars_program_controls { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.Calendars_program_controls .Q_button { padding: 8px 10px; font-size: 14px; }
+.Calendars_program_mine { margin: 0; padding: 0; list-style: none; }
+.Calendars_program_round { padding: 8px 0; border-top: 1px solid var(--line, #d5dbe3); }
+.Calendars_program_round[data-started=false] { color: var(--muted, #667085); }
+.Calendars_program_round_head { font-weight: 600; font-size: 14px; }
+.Calendars_program_partners { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.Calendars_program_partner { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+.Calendars_program_partner .Q_button { padding: 4px 10px; font-size: 13px; }
+.Calendars_program_tables ul { margin: 0; padding: 0; list-style: none; }
+.Calendars_program_table { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid var(--line, #d5dbe3); font-size: 14px; }
+.Calendars_program_table_title { flex: 1; }
+.Calendars_program_table_count { color: var(--muted, #667085); min-width: 24px; text-align: right; }
+.Calendars_program_main { margin-top: 8px; }
+.Calendars_program_matches { margin-top: 10px; }
+.Calendars_program_matches_list { margin: 8px 0 0; padding-left: 18px; }
+.Calendars_program_celebrate { margin: 8px 0 0; font-weight: 600; color: #1a7f37; }
+.Calendars_program_error { margin: 8px 0 0; color: #b42318; font-size: 14px; }
+/* the countdown and the offer, over the conference, which covers the page */
+.Calendars_program_overlay {
+	position: fixed;
+	left: 50%;
+	top: 16px;
+	transform: translateX(-50%);
+	z-index: 2147483000;
+	max-width: calc(100vw - 24px);
+	padding: 14px 20px;
+	background: rgba(20, 24, 33, 0.92);
+	color: #fff;
+	border-radius: 14px;
+	text-align: center;
+	box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}
+.Calendars_program_overlay_title { font-size: 16px; font-weight: 600; }
+.Calendars_program_overlay_count { font-size: 44px; font-weight: 700; line-height: 1.1; margin-top: 4px; }
+.Calendars_program_overlay_go { margin-top: 10px; padding: 10px 16px; font-size: 16px; }

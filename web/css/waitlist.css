@@ -1,0 +1,51 @@
+/* Calendars/waitlist: under a full event. Colors fall back to neutral ones, so a site can set
+ * --accent, --accent-soft, --ink, --muted and --line to match its own theme. */
+.Calendars_waitlist_tool { margin: 12px 0; }
+.Calendars_waitlist_tool[data-state=hidden] { display: none; }
+.Calendars_waitlist_tool.Q_working { opacity: 0.6; pointer-events: none; }
+.Calendars_waitlist_tool:not([data-state=hidden]) {
+	padding: 12px 14px;
+	background: var(--accent-soft, #eef3f8);
+	border-radius: var(--radius-sm, 10px);
+	text-align: left;
+}
+.Calendars_waitlist_tool[data-state=held] {
+	background: #e8f6ec;
+	border: 1px solid #2eab4f;
+}
+.Calendars_waitlist_message {
+	margin: 0 0 8px;
+	color: var(--ink, inherit);
+}
+.Calendars_waitlist_places {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 10px;
+	color: var(--muted, #667085);
+}
+.Calendars_waitlist_places select {
+	min-height: 40px;
+	padding: 0 10px;
+	border: 1px solid var(--line, #d0d5dd);
+	border-radius: 8px;
+	background: #fff;
+}
+.Calendars_waitlist_primary,
+.Calendars_waitlist_secondary {
+	min-height: 44px;
+	padding: 0 18px;
+	border-radius: 22px;
+	font-weight: 600;
+	cursor: pointer;
+}
+.Calendars_waitlist_primary {
+	border: 1px solid var(--accent, #2d6cdf);
+	background: var(--accent, #2d6cdf);
+	color: #fff;
+}
+.Calendars_waitlist_secondary {
+	border: 1px solid var(--line, #d0d5dd);
+	background: #fff;
+	color: var(--ink, #1d2939);
+}

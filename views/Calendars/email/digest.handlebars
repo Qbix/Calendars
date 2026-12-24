@@ -1,0 +1,8 @@
+<p>{{intro}}</p>
+<ul>
+{{#each items}}
+	<li><a href="{{url}}">{{title}}</a> from {{providerName}} ({{price}})</li>
+{{/each}}
+</ul>
+{{#if more}}<p>{{moreText}} <a href="{{url}}">{{seeAll}}</a></p>{{/if}}
+<p>{{settings}}</p>

@@ -1,0 +1,101 @@
+/* Calendars/provider: a provider's page. The element around it, .Calendars_provider_page, carries the provider's
+ * colors and font as --accent, --accent-soft, --on-accent, --ink, --muted, --surface and --font. They apply here and
+ * nowhere else. Without them the page uses neutral colors. */
+.Calendars_provider_page {
+	background: var(--surface, transparent);
+	color: var(--ink, inherit);
+	font-family: var(--font, inherit);
+	max-width: 100%;
+	box-sizing: border-box;
+}
+.Calendars_provider_page *, .Calendars_provider_page *::before, .Calendars_provider_page *::after { box-sizing: border-box; }
+.Calendars_provider_tool { display: block; max-width: 980px; margin: 0 auto; padding-bottom: 32px; }
+.Calendars_provider_tool.Q_working { opacity: 0.6; }
+.Calendars_provider_cover {
+	height: 180px; background: var(--accent-soft, #eef3f8) center / cover no-repeat;
+	border-radius: 0 0 14px 14px;
+}
+.Calendars_provider_cover[data-has-cover=true] { height: 220px; }
+.Calendars_provider_head {
+	display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 18px; padding: 0 16px; margin-top: -44px;
+}
+.Calendars_provider_logo {
+	flex: 0 0 auto; width: 96px; height: 96px; border-radius: 20px; overflow: hidden; display: flex; align-items: center; justify-content: center;
+	background: var(--accent, #2d6cdf); color: var(--on-accent, #fff); font-size: 44px; font-weight: 700;
+	border: 4px solid var(--surface, #fff); box-shadow: 0 1px 3px rgba(16, 24, 40, 0.2);
+}
+.Calendars_provider_logo img { width: 100%; height: 100%; object-fit: contain; background: var(--surface, #fff); }
+.Calendars_provider_who { flex: 1 1 240px; min-width: 0; padding-top: 48px; }
+.Calendars_provider_name { margin: 0; font-size: 28px; line-height: 1.2; color: var(--ink, inherit); overflow-wrap: anywhere; }
+.Calendars_provider_tagline { margin: 4px 0 0; color: var(--muted, #667085); font-size: 16px; }
+.Calendars_provider_facts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.Calendars_provider_rating { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted, #667085); }
+.Calendars_provider_stars { color: var(--accent, #e0a800); letter-spacing: 1px; }
+.Calendars_provider_actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 48px; }
+.Calendars_provider_edit_button {
+	min-height: 40px; padding: 0 16px; border-radius: 20px; border: 1px solid var(--accent, #2d6cdf);
+	background: var(--surface, #fff); color: var(--accent, #2d6cdf); font-weight: 600; cursor: pointer;
+}
+.Calendars_provider_tool section { padding: 0 16px; margin-top: 24px; }
+.Calendars_provider_tool h2 { margin: 0 0 10px; font-size: 20px; color: var(--ink, inherit); }
+.Calendars_provider_about p { margin: 0 0 10px; line-height: 1.55; overflow-wrap: anywhere; }
+.Calendars_provider_none, .Calendars_provider_more { color: var(--muted, #667085); }
+.Calendars_provider_review { padding: 12px 0; border-top: 1px solid rgba(0, 0, 0, 0.1); }
+.Calendars_provider_review_line { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.Calendars_provider_reviewer { font-weight: 600; }
+.Calendars_provider_review_title { color: var(--muted, #667085); font-size: 14px; }
+.Calendars_provider_review_text { margin: 6px 0 0; line-height: 1.5; overflow-wrap: anywhere; }
+
+/* the editor, in a dialog */
+.Calendars_provider_form { display: flex; flex-direction: column; gap: 14px; padding: 4px 4px 12px; max-width: 520px; margin: 0 auto; }
+.Calendars_provider_row { display: flex; flex-direction: column; gap: 4px; }
+.Calendars_provider_row_label, .Calendars_provider_image_label { font-size: 14px; font-weight: 600; }
+.Calendars_provider_form input[type=text], .Calendars_provider_form input[type=url], .Calendars_provider_form textarea, .Calendars_provider_form select {
+	width: 100%; padding: 8px 10px; font-size: 16px; border: 1px solid #cfd6df; border-radius: 8px; background: #fff; color: #1d2939; font-family: inherit;
+}
+.Calendars_provider_colors { display: flex; flex-wrap: wrap; gap: 12px 18px; border: 1px solid #e4e8ee; border-radius: 10px; padding: 10px 12px; }
+.Calendars_provider_color { display: flex; align-items: center; gap: 8px; }
+.Calendars_provider_color label { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.Calendars_provider_color input[type=color] { width: 44px; height: 36px; padding: 0; border: 1px solid #cfd6df; border-radius: 6px; background: none; }
+.Calendars_provider_color input[type=color][data-set=false] { opacity: 0.45; }
+.Calendars_provider_color_clear, .Calendars_provider_image_remove {
+	min-height: 32px; padding: 0 10px; border: 0; background: none; color: #667085; cursor: pointer; text-decoration: underline; font-size: 13px;
+}
+.Calendars_provider_image { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.Calendars_provider_image_preview {
+	width: 64px; height: 64px; border-radius: 12px; border: 1px solid #cfd6df; background: #f4f6f9 center / cover no-repeat;
+}
+.Calendars_provider_image[data-field=cover] .Calendars_provider_image_preview { width: 120px; height: 56px; }
+.Calendars_provider_choose { position: relative; overflow: hidden; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; cursor: pointer; }
+.Calendars_provider_choose input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.Calendars_provider_suggest { align-self: flex-start; min-height: 36px; padding: 0 14px; }
+.Calendars_provider_message { min-height: 20px; margin: 0; color: #667085; font-size: 14px; }
+.Calendars_provider_buttons { display: flex; gap: 10px; }
+.Calendars_provider_save { min-height: 42px; padding: 0 22px; }
+.Calendars_provider_cancel { min-height: 42px; padding: 0 18px; }
+@media (max-width: 520px) {
+	.Calendars_provider_cover { height: 130px; }
+	.Calendars_provider_cover[data-has-cover=true] { height: 160px; }
+	.Calendars_provider_logo { width: 80px; height: 80px; font-size: 36px; }
+	.Calendars_provider_head { margin-top: -36px; }
+	.Calendars_provider_name { font-size: 24px; }
+}
+
+/* The follow button is a Q_button, and the Communities plugin colors every Q_button inside #page with a gradient from
+ * --button-bg-color, which is the app's color and is already worked out at the root. A selector with an id beats any
+ * selector made of classes, so these rules are important to keep the button in the page's own colors. */
+.Calendars_provider_page .Calendars_follow_button {
+	background: var(--accent, #2d6cdf) !important;
+	background-image: none !important;
+	border-color: var(--accent, #2d6cdf) !important;
+	color: var(--on-accent, #fff) !important;
+}
+.Calendars_provider_page .Calendars_follow_tool[data-following=true] .Calendars_follow_button {
+	background: var(--accent-soft, #eef3f8) !important;
+	color: var(--ink, #1d2939) !important;
+}
+
+/* on a narrow screen the actions wrap under the name, so they need no room for the logo that hangs over the cover */
+@media (max-width: 640px) {
+	.Calendars_provider_actions { padding-top: 0; }
+}

@@ -1,0 +1,50 @@
+/* Calendars/deal: on an event that runs only if enough people book it. Colors fall back to neutral ones, so a site
+ * can set --accent, --accent-soft, --ink, --muted and --line to match its own theme. */
+.Calendars_deal_tool { margin: 12px 0; }
+.Calendars_deal_tool[data-state=hidden] { display: none; }
+.Calendars_deal_tool:not([data-state=hidden]) {
+	padding: 12px 14px;
+	background: var(--accent-soft, #eef3f8);
+	border-radius: var(--radius-sm, 10px);
+	text-align: left;
+}
+.Calendars_deal_tool[data-state=confirmed] {
+	background: #e8f6ec;
+	border: 1px solid #2eab4f;
+}
+.Calendars_deal_tool[data-state=failed] {
+	background: #fdecea;
+	border: 1px solid #d64545;
+}
+.Calendars_deal_progress {
+	margin: 0 0 6px;
+	font-weight: 600;
+	color: var(--ink, inherit);
+}
+.Calendars_deal_message {
+	margin: 6px 0 0;
+	color: var(--ink, inherit);
+}
+.Calendars_deal_hint {
+	margin: 6px 0 0;
+	font-size: 14px;
+	line-height: 1.4;
+	color: var(--muted, #667085);
+}
+.Calendars_deal_going {
+	margin: 8px 0 0;
+	font-weight: 600;
+	color: var(--ink, inherit);
+}
+.Calendars_deal_bar {
+	height: 8px;
+	border-radius: 4px;
+	background: rgba(0, 0, 0, 0.1);
+	overflow: hidden;
+}
+.Calendars_deal_bar_fill {
+	height: 100%;
+	background: var(--accent, #0f766e);
+	border-radius: 4px;
+	transition: width 0.3s ease;
+}
