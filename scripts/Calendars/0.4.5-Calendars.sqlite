@@ -1,7 +1,0 @@
-CREATE TABLE IF NOT EXISTS "{{prefix}}event" (
-  "publisherId" TEXT NOT NULL,
-  "streamName" TEXT NOT NULL,
-  "interests" TEXT,
-  "location" TEXT,
-  PRIMARY KEY ("publisherId", "streamName")
-);
