@@ -46,6 +46,75 @@
 		"Sat": "sobota"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Upravit",
+			"Save": "Ulo\u017eit",
+			"Cancel": "Zru\u0161it",
+			"Change": "Zm\u011bnit",
+			"ConfirmTitle": "Upozornit hosty?",
+			"Confirm": "Upozorn\u011bn\u00ed dostanou lid\u00e9: {{count}}.",
+			"ConfirmOne": "Upozorn\u011bn\u00ed dostane 1 \u010dlov\u011bk.",
+			"Locked": "Hostitel sl\u00edbil, \u017ee se toto nezm\u011bn\u00ed: {{section}}",
+			"BadCapacity": "Maximum mus\u00ed b\u00fdt v\u011bt\u0161\u00ed ne\u017e minimum a alespo\u0148 tolik, kolik lid\u00ed u\u017e jde ({{going}}).",
+			"Start": "Za\u010d\u00e1tek",
+			"Hours": "Hodiny",
+			"Minutes": "Minuty",
+			"Min": "Minimum",
+			"Max": "Maximum",
+			"Link": "Odkaz",
+			"InfoLink": "Odkaz na informace o akci",
+			"TicketsLink": "Odkaz na vstupenky",
+			"HostTools": "Zm\u011bnit tuto akci",
+			"LockMore": "Sl\u00edbit, \u017ee se nezm\u011bn\u00ed",
+			"Reconfirm": "Zm\u011bnil se \u010das nebo m\u00edsto. P\u0159ijdete i tak?",
+			"StillComing": "Ano, p\u0159ijdu",
+			"CantCome": "Ne, nem\u016f\u017eu",
+			"sections": {
+				"time": "\u010cas",
+				"location": "M\u00edsto",
+				"online": "Online odkaz",
+				"links": "Odkazy na informace a vstupenky",
+				"capacity": "Velikost skupiny",
+				"title": "N\u00e1zev",
+				"description": "Popis"
+			}
+		},
+		"extensions": {
+			"Add": "P\u0159idat",
+			"Settings": "Nastaven\u00ed",
+			"TurnOff": "Vypnout",
+			"TurnOffConfirm": "Vypnout? Volby host\u016f budou odstran\u011bny a p\u0159\u00edsp\u011bvky vr\u00e1ceny.",
+			"BadItems": "Uve\u010fte 1 a\u017e {{max}} polo\u017eek.",
+			"BadGoal": "Zadejte c\u00edl v kreditech.",
+			"BadAmount": "Zadejte, kolik kredit\u016f chcete d\u00e1t.",
+			"HostCannotContribute": "Hostitel nem\u016f\u017ee p\u0159isp\u00edvat do vlastn\u00ed sb\u00edrky.",
+			"ItemGone": "Tato polo\u017eka u\u017e na seznamu nen\u00ed.",
+			"ItemTaken": "N\u011bkdo jin\u00fd si u\u017e vzal: {{item}}",
+			"ChooseAtLeast": "Vyberte alespo\u0148 tolik polo\u017eek: {{count}}",
+			"RsvpFirst": "Nejd\u0159\u00edv potvr\u010fte \u00fa\u010dast.",
+			"bring": {
+				"Title": "Co p\u0159in\u00e9st",
+				"MinPerPerson": "Ka\u017ed\u00fd host p\u0159inese alespo\u0148",
+				"AllowGuestItems": "Host\u00e9 mohou p\u0159id\u00e1vat polo\u017eky",
+				"Items": "Jedna polo\u017eka na \u0159\u00e1dek. P\u0159idejte x2, chcete-li dv\u011b.",
+				"Choose": "Vyberte, co p\u0159inesete",
+				"Note": "Jak\u00fd druh? (nepovinn\u00e9)",
+				"AddOwn": "N\u011bco dal\u0161\u00edho, co p\u0159inesete",
+				"Count": "{{claimed}} z {{howMany}}",
+				"Full": "Obsazeno"
+			},
+			"fundraise": {
+				"Title": "Sb\u00edrka",
+				"Goal": "C\u00edl v kreditech",
+				"Purpose": "Na co to je?",
+				"Raised": "Vybr\u00e1no {{raised}} z {{goal}} kredit\u016f",
+				"Contribute": "P\u0159isp\u011bt",
+				"Amount": "Kredity",
+				"Confirm": "D\u00e1t hostiteli {{amount}} kredit\u016f?",
+				"Yours": "V\u00e1\u0161 p\u0159\u00edsp\u011bvek v kreditech: {{amount}}",
+				"Balance": "M\u00e1te kredit\u016f: {{balance}}"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Napl\u00e1nujte novou ud\u00e1lost"
 		},
@@ -141,10 +210,21 @@
 			"updateTeleconference": "Aktualizace telekonference",
 			"CancelRequest": "Zru\u0161it po\u017eadavek",
 			"Join": "P\u0159ipojit se",
+			"rsvpMessage": {
+				"Title": "Va\u0161e zpr\u00e1va",
+				"Prompt": "Co p\u0159inesete? Nebo nechte vzkaz ostatn\u00edm.",
+				"Placeholder": "nap\u0159. p\u0159inesu z\u00e1kusek",
+				"Save": "Ulo\u017eit",
+				"Add": "P\u0159idat zpr\u00e1vu",
+				"Edit": "Upravit"
+			},
 			"Close": "Bl\u00edzko",
 			"NotGoing": "Nep\u016fjdu"
 		},
 		"composer": {
+			"Locks": "Toto se nezm\u011bn\u00ed",
+			"Addons": "Dopl\u0148ky",
+			"AskRsvpMessage": "Po\u017e\u00e1dat o zpr\u00e1vu p\u0159i potvrzen\u00ed \u00fa\u010dasti",
 			"SetLocation": "Nastavte moji polohu",
 			"ChooseActivity": "Vyberte Aktivitu",
 			"ChoosePublisher": "Vyberte Vydavatel",
@@ -237,6 +317,8 @@
 		"UserAlreadyCheckedIn": "{{1}} u\u017e bylo zaregistrov\u00e1no u\u017eivatelem {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "Podrobnosti se zm\u011bnily: {{{stream.fields.title}}}",
+		"ItemRemoved": "\u201e{{{call 'message.getInstruction' 'item'}}}\u201c bylo odebr\u00e1no ze seznamu pro {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Aktivita ud\u00e1losti v {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Opakovan\u00e1 pravidla zm\u011bn\u011bna pro ud\u00e1lost {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "spravovat sv\u00e9 odb\u011bry e-mail\u016f",

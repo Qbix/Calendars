@@ -46,10 +46,87 @@
         "Sat": "Sabatu"
     },
     "event": {
+    	"edit": {
+    		"Edit": "Mudificà",
+    		"Save": "Arregistrà",
+    		"Cancel": "Abbandunà",
+    		"Change": "Cambià",
+    		"ConfirmTitle": "Avisà l'invitati?",
+    		"Confirm": "Questu avviserà {{count}} persone.",
+    		"ConfirmOne": "Questu avviserà 1 persona.",
+    		"Locked": "L'ospite hà prumessu chì questu ùn cambierà micca: {{section}}",
+    		"BadCapacity": "U massimu deve esse più grande chè u minimu, è almenu e {{going}} persone chì venenu digià.",
+    		"Start": "Principia",
+    		"Hours": "Ore",
+    		"Minutes": "Minuti",
+    		"Min": "Minimu",
+    		"Max": "Massimu",
+    		"Link": "Liame",
+    		"InfoLink": "Liame d'infurmazione di l'evenimentu",
+    		"TicketsLink": "Liame di i biglietti",
+    		"HostTools": "Cambià st'evenimentu",
+    		"LockMore": "Prumette di ùn cambià",
+    		"Reconfirm": "L'ora o u locu hè cambiatu. Venite sempre?",
+    		"StillComing": "Iè, vengu sempre",
+    		"CantCome": "Innò, ùn possu micca",
+    		"sections": {
+    			"time": "Ora",
+    			"location": "Locu",
+    			"online": "Liame in linea",
+    			"links": "Liami d'infurmazione è di biglietti",
+    			"capacity": "Grandezza di u gruppu",
+    			"title": "Titulu",
+    			"description": "Descrizzione"
+    		}
+    	},
+    	"extensions": {
+    		"Add": "Aghjunghje",
+    		"Settings": "Parametri",
+    		"TurnOff": "Disattivà",
+    		"TurnOffConfirm": "Disattivà? E scelte di l'invitati seranu cacciate è i cuntributi resi.",
+    		"BadItems": "Listate trà 1 è {{max}} elementi.",
+    		"BadGoal": "Entrate un scopu in crediti.",
+    		"BadAmount": "Entrate quanti crediti dà.",
+    		"HostCannotContribute": "L'ospite ùn pò micca cuntribuisce à a so propria culletta.",
+    		"ItemGone": "St'elementu ùn hè più nant'à a lista.",
+    		"ItemTaken": "Qualchissia l'hà digià pigliatu: {{item}}",
+    		"ChooseAtLeast": "Sceglite almenu tanti elementi: {{count}}",
+    		"RsvpFirst": "Dite prima chì vo venite.",
+    		"bring": {
+    			"Title": "Cose da purtà",
+    			"MinPerPerson": "Ogni invitatu porta almenu",
+    			"AllowGuestItems": "L'invitati ponu aghjunghje elementi",
+    			"Items": "Un elementu per linea. Aghjunghjite x2 per dumandà ne dui.",
+    			"Choose": "Sceglite ciò chì vo purterete",
+    			"Note": "Chì tippu? (facultativu)",
+    			"AddOwn": "Qualcosa d'altru chì vo purterete",
+    			"Count": "{{claimed}} di {{howMany}}",
+    			"Full": "Pigliatu"
+    		},
+    		"fundraise": {
+    			"Title": "Cullettà",
+    			"Goal": "Scopu in crediti",
+    			"Purpose": "Per chì hè?",
+    			"Raised": "{{raised}} di {{goal}} crediti raccolti",
+    			"Contribute": "Cuntribuisce",
+    			"Amount": "Crediti",
+    			"Confirm": "Dà {{amount}} crediti à l'ospite?",
+    			"Yours": "Avete datu {{amount}} crediti",
+    			"Balance": "Avete {{balance}} crediti"
+    		}
+    	},
         "preview": {
             "EventComposerDialogTitle": "Pianu Novu Eventu"
         },
         "tool": {
+        	"rsvpMessage": {
+        		"Title": "U vostru messaghju",
+        		"Prompt": "Chì purtate? O lasciate una nota per l'altri.",
+        		"Placeholder": "es. Purteraghju u dessert",
+        		"Save": "Arregistrà",
+        		"Add": "Aghjunghje un messaghju",
+        		"Edit": "Mudificà"
+        	},
             "HostedBy": "Ospitatu da {{name}}",
             "Name": "Nome",
             "AreYouIn": "Ne stai?",
@@ -127,6 +204,9 @@
             "WebRTCEnded": "A teleconferenza hè finita"
         },
         "composer": {
+        	"Locks": "Questi ùn cambieranu micca",
+        	"Addons": "Estensioni",
+        	"AskRsvpMessage": "Dumandà un messaghju quandu a ghjente risponde",
             "SetLocation": "Set My Location",
             "SetInfoLink": "Set Link à l&#39;infurmazioni supplementari",
             "ChooseAvailability": "Sceglite u serviziu dispunibule",
@@ -252,6 +332,8 @@
         "confirmNo": "Innò"
     },
     "notifications": {
+    	"EventChanged": "I detaglii sò cambiati: {{{stream.fields.title}}}",
+    	"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" hè statu cacciatu da a lista di {{{call 'message.getInstruction' 'eventTitle'}}}",
         "EventActivityIn": "Attività di l&#39;avvenimentu in {{{stream.fields.title}}}",
         "RecurringRulesChanged": "E regule recurrenti cambiate per l&#39;avvenimentu {{{call 'message.getInstruction' 'eventTitle'}}}",
         "ManageEmailSubscriptions": "gestisce i vostri abbonamenti email",

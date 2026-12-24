@@ -46,10 +46,87 @@
         "Sat": "sabtu"
     },
     "event": {
+    	"edit": {
+    		"Edit": "Besut",
+    		"Save": "Simpen",
+    		"Cancel": "Batal",
+    		"Change": "Ganti",
+    		"ConfirmTitle": "Kabari tamu?",
+    		"Confirm": "Iki bakal ngabari wong {{count}}.",
+    		"ConfirmOne": "Iki bakal ngabari wong 1.",
+    		"Locked": "Sing duwe omah janji iki ora bakal owah: {{section}}",
+    		"BadCapacity": "Maksimum kudu luwih gedhe tinimbang minimum, lan paling ora {{going}} wong sing wis arep teka.",
+    		"Start": "Diwiwiti",
+    		"Hours": "Jam",
+    		"Minutes": "Menit",
+    		"Min": "Minimum",
+    		"Max": "Maksimum",
+    		"Link": "Pranala",
+    		"InfoLink": "Pranala info acara",
+    		"TicketsLink": "Pranala tiket",
+    		"HostTools": "Owahi acara iki",
+    		"LockMore": "Janji ora ngowahi",
+    		"Reconfirm": "Wektu utawa panggonane owah. Sampeyan isih arep teka?",
+    		"StillComing": "Ya, isih teka",
+    		"CantCome": "Ora, aku ora bisa",
+    		"sections": {
+    			"time": "Wektu",
+    			"location": "Panggonan",
+    			"online": "Pranala online",
+    			"links": "Pranala info lan tiket",
+    			"capacity": "Ukuran klompok",
+    			"title": "Irah-irahan",
+    			"description": "Katrangan"
+    		}
+    	},
+    	"extensions": {
+    		"Add": "Tambah",
+    		"Settings": "Setelan",
+    		"TurnOff": "Pateni",
+    		"TurnOffConfirm": "Pateni iki? Pilihane tamu bakal dibusak lan sumbangan dibalekake.",
+    		"BadItems": "Tulisen antarane 1 lan {{max}} barang.",
+    		"BadGoal": "Lebokna target ing kredit.",
+    		"BadAmount": "Lebokna pirang kredit sing arep diwenehake.",
+    		"HostCannotContribute": "Sing duwe omah ora bisa nyumbang menyang iurane dhewe.",
+    		"ItemGone": "Barang kuwi wis ora ana ing daptar.",
+    		"ItemTaken": "Wis dijupuk wong liya: {{item}}",
+    		"ChooseAtLeast": "Pilih paling ora samene barang: {{count}}",
+    		"RsvpFirst": "Kandhaa dhisik yen sampeyan teka.",
+    		"bring": {
+    			"Title": "Barang sing digawa",
+    			"MinPerPerson": "Saben tamu nggawa paling ora",
+    			"AllowGuestItems": "Tamu bisa nambah barang",
+    			"Items": "Siji barang saben baris. Tambahi x2 kanggo njaluk loro.",
+    			"Choose": "Pilih apa sing bakal sampeyan gawa",
+    			"Note": "Jinis apa? (ora wajib)",
+    			"AddOwn": "Liyane sing bakal sampeyan gawa",
+    			"Count": "{{claimed}} saka {{howMany}}",
+    			"Full": "Wis dijupuk"
+    		},
+    		"fundraise": {
+    			"Title": "Iuran dana",
+    			"Goal": "Target ing kredit",
+    			"Purpose": "Kanggo apa iki?",
+    			"Raised": "{{raised}} saka {{goal}} kredit kaklumpuk",
+    			"Contribute": "Nyumbang",
+    			"Amount": "Kredit",
+    			"Confirm": "Wenehi sing duwe omah {{amount}} kredit?",
+    			"Yours": "Sampeyan menehi {{amount}} kredit",
+    			"Balance": "Sampeyan duwe {{balance}} kredit"
+    		}
+    	},
         "preview": {
             "EventComposerDialogTitle": "Rencana Acara Anyar"
         },
         "tool": {
+        	"rsvpMessage": {
+        		"Title": "Pesen sampeyan",
+        		"Prompt": "Sampeyan nggawa apa? Utawa tinggalana cathetan kanggo liyane.",
+        		"Placeholder": "upamane: Aku nggawa panganan legi",
+        		"Save": "Simpen",
+        		"Add": "Tambah pesen",
+        		"Edit": "Besut"
+        	},
             "HostedBy": "Tuan rumah dening {{name}}",
             "Name": "jeneng",
             "AreYouIn": "Apa sampeyan mlebu?",
@@ -127,6 +204,9 @@
             "WebRTCEnded": "Teleconference rampung"
         },
         "composer": {
+        	"Locks": "Iki ora bakal owah",
+        	"Addons": "Tambahan",
+        	"AskRsvpMessage": "Njaluk pesen nalika wong mangsuli",
             "SetLocation": "Setel Lokasiku",
             "SetInfoLink": "Setel Link kanggo informasi tambahan",
             "ChooseAvailability": "Pilih Layanan sing kasedhiya",
@@ -252,6 +332,8 @@
         "confirmNo": "Ora"
     },
     "notifications": {
+    	"EventChanged": "Rincian owah: {{{stream.fields.title}}}",
+    	"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" wis dibusak saka daptar kanggo {{{call 'message.getInstruction' 'eventTitle'}}}",
         "EventActivityIn": "Kegiatan acara ing {{{stream.fields.title}}}",
         "RecurringRulesChanged": "Aturan ambalan diganti kanggo acara {{{call 'message.getInstruction' 'eventTitle'}}}",
         "ManageEmailSubscriptions": "ngatur langganan email",

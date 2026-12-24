@@ -46,6 +46,75 @@
 		"Sat": "is-Sibt"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Editja",
+			"Save": "Issejvja",
+			"Cancel": "Ikkan\u010bella",
+			"Change": "Ibdel",
+			"ConfirmTitle": "Tinnotifika lill-mistednin?",
+			"Confirm": "Dan se jinnotifika {{count}} persuni.",
+			"ConfirmOne": "Dan se jinnotifika persuna wa\u0127da.",
+			"Locked": "L-ospitanti wieg\u0127ed li dan mhux se jinbidel: {{section}}",
+			"BadCapacity": "Il-massimu jrid ikun akbar mill-minimu, u mill-inqas daqs il-{{going}} li di\u0121\u00e0 \u0121ejjin.",
+			"Start": "Jibda",
+			"Hours": "Sig\u0127at",
+			"Minutes": "Minuti",
+			"Min": "Minimu",
+			"Max": "Massimu",
+			"Link": "Link",
+			"InfoLink": "Link tal-informazzjoni tal-avveniment",
+			"TicketsLink": "Link tal-biljetti",
+			"HostTools": "Ibdel dan l-avveniment",
+			"LockMore": "Wieg\u0127ed li ma tbiddilx",
+			"Reconfirm": "Il-\u0127in jew il-post inbidlu. G\u0127adek \u0121ej?",
+			"StillComing": "Iva, g\u0127adni \u0121ej",
+			"CantCome": "Le, ma nistax",
+			"sections": {
+				"time": "\u0126in",
+				"location": "Post",
+				"online": "Link onlajn",
+				"links": "Links tal-informazzjoni u tal-biljetti",
+				"capacity": "Daqs tal-grupp",
+				"title": "Titlu",
+				"description": "Deskrizzjoni"
+			}
+		},
+		"extensions": {
+			"Add": "\u017bid",
+			"Settings": "Settings",
+			"TurnOff": "Itfi",
+			"TurnOffConfirm": "Titfi dan? L-g\u0127a\u017cliet tal-mistednin jitne\u0127\u0127ew u l-kontribuzzjonijiet jintraddu lura.",
+			"BadItems": "Ni\u017c\u017cel bejn 1 u {{max}} o\u0121\u0121etti.",
+			"BadGoal": "Da\u0127\u0127al mira fi krediti.",
+			"BadAmount": "Da\u0127\u0127al kemm-il kreditu se tag\u0127ti.",
+			"HostCannotContribute": "L-ospitanti ma jistax jikkontribwixxi g\u0127all-\u0121abra tieg\u0127u stess.",
+			"ItemGone": "Dak l-o\u0121\u0121ett m'g\u0127adux fil-lista.",
+			"ItemTaken": "Xi \u0127add ie\u0127or di\u0121\u00e0 \u0127adu: {{item}}",
+			"ChooseAtLeast": "Ag\u0127\u017cel mill-inqas dan l-g\u0127add ta' o\u0121\u0121etti: {{count}}",
+			"RsvpFirst": "L-ewwel g\u0127id li \u0121ej.",
+			"bring": {
+				"Title": "Affarijiet biex i\u0121\u0121ib",
+				"MinPerPerson": "Kull mistieden i\u0121ib mill-inqas",
+				"AllowGuestItems": "Il-mistednin jistg\u0127u j\u017cidu o\u0121\u0121etti",
+				"Items": "O\u0121\u0121ett wie\u0127ed f'kull linja. \u017bid x2 biex titlob tnejn.",
+				"Choose": "Ag\u0127\u017cel x'se \u0121\u0121ib",
+				"Note": "Liema tip? (mhux obbligatorju)",
+				"AddOwn": "Xi \u0127a\u0121a o\u0127ra li se \u0121\u0121ib",
+				"Count": "{{claimed}} minn {{howMany}}",
+				"Full": "Me\u0127ud"
+			},
+			"fundraise": {
+				"Title": "\u0120bir ta' fondi",
+				"Goal": "Mira fi krediti",
+				"Purpose": "G\u0127al xiex hu?",
+				"Raised": "In\u0121abru {{raised}} minn {{goal}} krediti",
+				"Contribute": "Ikkontribwixxi",
+				"Amount": "Krediti",
+				"Confirm": "Tag\u0127ti {{amount}} krediti lill-ospitanti?",
+				"Yours": "Tajt {{amount}} krediti",
+				"Balance": "G\u0127andek {{balance}} krediti"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Ippjana Avveniment \u0120did"
 		},
@@ -140,10 +209,21 @@
 			"updateTeleconference": "A\u0121\u0121ornament tat-Telekonferenza",
 			"CancelRequest": "Talba g\u0127all-Ikkan\u010bellazzjoni",
 			"Join": "Ing\u0127aqad",
+			"rsvpMessage": {
+				"Title": "Il-messa\u0121\u0121 tieg\u0127ek",
+				"Prompt": "X'se \u0121\u0121ib? Jew \u0127alli nota g\u0127all-o\u0127rajn.",
+				"Placeholder": "e\u017c. Se n\u0121ib id-de\u017certa",
+				"Save": "Issejvja",
+				"Add": "\u017bid messa\u0121\u0121",
+				"Edit": "Editja"
+			},
 			"Close": "Ag\u0127laq",
 			"NotGoing": "Mhux sejjer"
 		},
 		"composer": {
+			"Locks": "Dawn mhux se jinbidlu",
+			"Addons": "Add-ons",
+			"AskRsvpMessage": "Itlob messa\u0121\u0121 meta n-nies iwie\u0121bu",
 			"SetLocation": "Issettja l-Post Tieg\u0127i",
 			"SetInfoLink": "Issettja Link g\u0127al informazzjoni addizzjonali",
 			"ChooseAvailability": "Ag\u0127\u017cel Servizz Disponibbli",
@@ -271,6 +351,8 @@
 		"UserAlreadyCheckedIn": "{{1}} di\u0121\u00e0 \u0121ie \u010b\u010bekkjat minn {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "Id-dettalji nbidlu: {{{stream.fields.title}}}",
+		"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" tne\u0127\u0127a mil-lista g\u0127al {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Attivit\u00e0 tal-avveniment fi {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Ir-regoli rikorrenti mibdula g\u0127all-avveniment {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "immani\u0121\u0121ja l-abbonamenti tal-email tieg\u0127ek",

@@ -46,6 +46,75 @@
 		"Sat": "Saturday"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Edit",
+			"Save": "Save",
+			"Cancel": "Cancel",
+			"Change": "Change",
+			"ConfirmTitle": "Notify guests?",
+			"Confirm": "This will notify {{count}} people.",
+			"ConfirmOne": "This will notify 1 person.",
+			"Locked": "The host promised this will not change: {{section}}",
+			"BadCapacity": "The maximum must be larger than the minimum, and at least the {{going}} people already going.",
+			"Start": "Starts",
+			"Hours": "Hours",
+			"Minutes": "Minutes",
+			"Min": "Minimum",
+			"Max": "Maximum",
+			"Link": "Link",
+			"InfoLink": "Event info link",
+			"TicketsLink": "Ticket link",
+			"HostTools": "Change this event",
+			"LockMore": "Promise not to change",
+			"Reconfirm": "The time or place changed. Are you still coming?",
+			"StillComing": "Yes, still coming",
+			"CantCome": "No, I can't",
+			"sections": {
+				"time": "Time",
+				"location": "Location",
+				"online": "Online link",
+				"links": "Info and ticket links",
+				"capacity": "Group size",
+				"title": "Title",
+				"description": "Description"
+			}
+		},
+		"extensions": {
+			"Add": "Add",
+			"Settings": "Settings",
+			"TurnOff": "Turn off",
+			"TurnOffConfirm": "Turn this off? Guests' choices will be removed and contributions returned.",
+			"BadItems": "List between 1 and {{max}} items.",
+			"BadGoal": "Enter a goal in credits.",
+			"BadAmount": "Enter how many credits to give.",
+			"HostCannotContribute": "The host cannot contribute to their own fundraiser.",
+			"ItemGone": "That item is no longer on the list.",
+			"ItemTaken": "Someone else already took: {{item}}",
+			"ChooseAtLeast": "Choose at least this many items: {{count}}",
+			"RsvpFirst": "Say you are coming first.",
+			"bring": {
+				"Title": "Things to bring",
+				"MinPerPerson": "Each guest brings at least",
+				"AllowGuestItems": "Guests can add items",
+				"Items": "One item per line. Add x2 to ask for two.",
+				"Choose": "Choose what you'll bring",
+				"Note": "Which kind? (optional)",
+				"AddOwn": "Something else you'll bring",
+				"Count": "{{claimed}} of {{howMany}}",
+				"Full": "Taken"
+			},
+			"fundraise": {
+				"Title": "Fundraiser",
+				"Goal": "Goal in credits",
+				"Purpose": "What is it for?",
+				"Raised": "{{raised}} of {{goal}} credits raised",
+				"Contribute": "Contribute",
+				"Amount": "Credits",
+				"Confirm": "Give {{amount}} credits to the host?",
+				"Yours": "You gave {{amount}} credits",
+				"Balance": "You have {{balance}} credits"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Plan New Event"
 		},
@@ -141,9 +210,20 @@
 			"Prepayment": "Prepayment",
 			"PrepaymentConfirm": "We'll charge a nominal fee of $1. You'll receive the corresponding number of credits. These credits will be applied toward your full payment for the event.",
 			"Join": "Join",
+			"rsvpMessage": {
+				"Title": "Your message",
+				"Prompt": "What are you bringing? Or leave a note for the others.",
+				"Placeholder": "e.g. I'll bring dessert",
+				"Save": "Save",
+				"Add": "Add a message",
+				"Edit": "Edit"
+			},
 			"Close": "Close"
 		},
 		"composer": {
+			"Locks": "These will not change",
+			"Addons": "Add-ons",
+			"AskRsvpMessage": "Ask people for a message when they RSVP",
 			"SetLocation": "Set My Location",
 			"Locally": "locally",
 			"EventInfoLink": "Event Info Link",
@@ -280,6 +360,8 @@
 		"confirmNo": "No"
 	},
 	"notifications": {
+		"EventChanged": "Details changed: {{{stream.fields.title}}}",
+		"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" was removed from the list for {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Event activity in {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Recurring rules changed for event {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "manage your email subscriptions",

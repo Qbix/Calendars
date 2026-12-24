@@ -46,6 +46,75 @@
 		"Sat": "sobota"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Upravi\u0165",
+			"Save": "Ulo\u017ei\u0165",
+			"Cancel": "Zru\u0161i\u0165",
+			"Change": "Zmeni\u0165",
+			"ConfirmTitle": "Upozorni\u0165 host\u00ed?",
+			"Confirm": "Upozornenie dostan\u00fa \u013eudia: {{count}}.",
+			"ConfirmOne": "Upozornenie dostane 1 \u010dlovek.",
+			"Locked": "Hostite\u013e s\u013e\u00fabil, \u017ee sa toto nezmen\u00ed: {{section}}",
+			"BadCapacity": "Maximum mus\u00ed by\u0165 v\u00e4\u010d\u0161ie ako minimum a aspo\u0148 to\u013eko, ko\u013eko \u013eud\u00ed u\u017e ide ({{going}}).",
+			"Start": "Za\u010diatok",
+			"Hours": "Hodiny",
+			"Minutes": "Min\u00faty",
+			"Min": "Minimum",
+			"Max": "Maximum",
+			"Link": "Odkaz",
+			"InfoLink": "Odkaz na inform\u00e1cie o akcii",
+			"TicketsLink": "Odkaz na vstupenky",
+			"HostTools": "Zmeni\u0165 t\u00fato akciu",
+			"LockMore": "S\u013e\u00fabi\u0165, \u017ee sa nezmen\u00ed",
+			"Reconfirm": "Zmenil sa \u010das alebo miesto. Pr\u00eddete aj tak?",
+			"StillComing": "\u00c1no, pr\u00eddem",
+			"CantCome": "Nie, nem\u00f4\u017eem",
+			"sections": {
+				"time": "\u010cas",
+				"location": "Miesto",
+				"online": "Online odkaz",
+				"links": "Odkazy na inform\u00e1cie a vstupenky",
+				"capacity": "Ve\u013ekos\u0165 skupiny",
+				"title": "N\u00e1zov",
+				"description": "Popis"
+			}
+		},
+		"extensions": {
+			"Add": "Prida\u0165",
+			"Settings": "Nastavenia",
+			"TurnOff": "Vypn\u00fa\u0165",
+			"TurnOffConfirm": "Vypn\u00fa\u0165? Vo\u013eby host\u00ed sa odstr\u00e1nia a pr\u00edspevky sa vr\u00e1tia.",
+			"BadItems": "Uve\u010fte 1 a\u017e {{max}} polo\u017eiek.",
+			"BadGoal": "Zadajte cie\u013e v kreditoch.",
+			"BadAmount": "Zadajte, ko\u013eko kreditov chcete da\u0165.",
+			"HostCannotContribute": "Hostite\u013e nem\u00f4\u017ee prispieva\u0165 do vlastnej zbierky.",
+			"ItemGone": "T\u00e1to polo\u017eka u\u017e nie je na zozname.",
+			"ItemTaken": "Niekto in\u00fd si u\u017e vzal: {{item}}",
+			"ChooseAtLeast": "Vyberte aspo\u0148 to\u013eko polo\u017eiek: {{count}}",
+			"RsvpFirst": "Najprv potvr\u010fte \u00fa\u010das\u0165.",
+			"bring": {
+				"Title": "\u010co prinies\u0165",
+				"MinPerPerson": "Ka\u017ed\u00fd hos\u0165 prinesie aspo\u0148",
+				"AllowGuestItems": "Hostia m\u00f4\u017eu prid\u00e1va\u0165 polo\u017eky",
+				"Items": "Jedna polo\u017eka na riadok. Pridajte x2, ak chcete dve.",
+				"Choose": "Vyberte, \u010do prinesiete",
+				"Note": "Ak\u00fd druh? (nepovinn\u00e9)",
+				"AddOwn": "Nie\u010do \u010fal\u0161ie, \u010do prinesiete",
+				"Count": "{{claimed}} z {{howMany}}",
+				"Full": "Obsaden\u00e9"
+			},
+			"fundraise": {
+				"Title": "Zbierka",
+				"Goal": "Cie\u013e v kreditoch",
+				"Purpose": "Na \u010do to je?",
+				"Raised": "Vyzbieran\u00e9 {{raised}} z {{goal}} kreditov",
+				"Contribute": "Prispie\u0165",
+				"Amount": "Kredity",
+				"Confirm": "Da\u0165 hostite\u013eovi {{amount}} kreditov?",
+				"Yours": "V\u00e1\u0161 pr\u00edspevok v kreditoch: {{amount}}",
+				"Balance": "M\u00e1te kreditov: {{balance}}"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Napl\u00e1nujte si nov\u00fa udalos\u0165"
 		},
@@ -140,10 +209,21 @@
 			"updateTeleconference": "Aktualiz\u00e1cia telekonferencie",
 			"CancelRequest": "Zru\u0161i\u0165 \u017eiados\u0165",
 			"Join": "Pripoji\u0165 sa",
+			"rsvpMessage": {
+				"Title": "Va\u0161a spr\u00e1va",
+				"Prompt": "\u010co prinesiete? Alebo nechajte odkaz ostatn\u00fdm.",
+				"Placeholder": "napr. prinesiem z\u00e1kusok",
+				"Save": "Ulo\u017ei\u0165",
+				"Add": "Prida\u0165 spr\u00e1vu",
+				"Edit": "Upravi\u0165"
+			},
 			"Close": "Zatvori\u0165",
 			"NotGoing": "Nejdem"
 		},
 		"composer": {
+			"Locks": "Toto sa nezmen\u00ed",
+			"Addons": "Doplnky",
+			"AskRsvpMessage": "\u017diada\u0165 spr\u00e1vu pri potvrden\u00ed \u00fa\u010dasti",
 			"SetLocation": "Nastavi\u0165 moju polohu",
 			"SetInfoLink": "Nastavte odkaz na \u010fal\u0161ie inform\u00e1cie",
 			"ChooseAvailability": "Vyberte Dostupn\u00fa slu\u017ebu",
@@ -271,6 +351,8 @@
 		"UserAlreadyCheckedIn": "{{1}} u\u017e bolo zaregistrovan\u00fdch pou\u017e\u00edvate\u013eom {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "Podrobnosti sa zmenili: {{{stream.fields.title}}}",
+		"ItemRemoved": "\u201e{{{call 'message.getInstruction' 'item'}}}\u201c bolo odstr\u00e1nen\u00e9 zo zoznamu pre {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Aktivita udalosti v {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Opakuj\u00face sa pravidl\u00e1 sa zmenili pre udalos\u0165 {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "spravujte svoje odbery e-mailov",

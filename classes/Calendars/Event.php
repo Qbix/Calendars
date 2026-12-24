@@ -353,7 +353,10 @@ class Calendars_Event extends Base_Calendars_Event
 			'payment' => null,
 			'icon' => null,
 			'contact' => null,
-			'description' => ""
+			'description' => "",
+			'askRsvpMessage' => null,
+			'lockedFields' => null,
+			'extensions' => null
 		));
 
         $timezoneName = Q::ifset($r, 'timezoneName', Q_Config::get('Calendars', 'events', 'defaults', 'timezoneName', null));
@@ -576,6 +579,19 @@ class Calendars_Event extends Base_Calendars_Event
 			),
 			'skipAccess' => $skipAccess
 		), $defaultAccess);
+		if (filter_var($r['askRsvpMessage'], FILTER_VALIDATE_BOOLEAN)) {
+			$fields['attributes']['askRsvpMessage'] = true;
+		}
+		if ($locks = Calendars_Edit::sanitizeLocks($r['lockedFields'])) {
+			$fields['attributes']['lockedFields'] = $locks;
+		}
+		// check extension settings before anything is created
+		$extensions = is_string($r['extensions'])
+			? Q::json_decode($r['extensions'], true)
+			: (array)$r['extensions'];
+		foreach ($extensions as $name => $settings) {
+			Calendars_Extension::get($name)->sanitize($settings);
+		}
 		if ($r['labels']) {
 			$fields['readLevel'] = 0;
 			$fields['writeLevel'] = 0;
@@ -629,15 +645,65 @@ class Calendars_Event extends Base_Calendars_Event
 		$o = array('skipAccess' => true, 'weight' => $startTime);
 		$relationType = "Calendars/event";
 
-		if ($locationStream) {
-			$event->relateTo($locationStream, $relationType, null, $o);
-		}
-
 		foreach ($interestStreams as $interest) {
 			$event->relateTo($interest, $relationType, null, $o);
 		}
 
-		// relate to Places/area stream
+		// relate to the location, area and nearby streams, so it can be found
+		self::relateToPlaces($event, $locationStream, $areaSelected,
+			Q::ifset($interests, 0, 'title', null),
+			Q::ifset($r, 'experienceId', 'main'),
+			$startTime
+		);
+
+		// save interests info to extended table
+		$event->interests = Q::json_encode(self::getInterests($event));
+
+		// save location info to extended table
+		$location = self::getLocation($event);
+		$event->location = $location ? Q::json_encode($location) : null;
+
+		//create WebRTC stream if teleconference checkbox is checked
+		if($r['teleconference'] && class_exists('Media_WebRTC') && method_exists('Media_WebRTC', 'scheduleOrUpdateRoomStream')) {
+			$webrtcAndLivestream = Media_WebRTC::scheduleOrUpdateRoomStream(null, null, $r['teleconferenceData']);
+			if(isset($webrtcAndLivestream['livestreamStream'])) {
+				$webrtcAndLivestream['livestreamStream']->relateTo($event, 'Media/livestream', null, $o);
+			}
+			if(isset($webrtcAndLivestream['webrtcStream'])) {
+				$webrtcAndLivestream['webrtcStream']->relateTo($event, 'Calendars/event/webrtc', null, $o);
+			}
+		}
+
+		$event->changed();
+
+		foreach ($extensions as $name => $settings) {
+			Calendars_Extension::get($name)->enable($event, $settings, $asUserId, true);
+		}
+
+		return $event;
+	}
+	/**
+	 * Relate an event to the streams for its place: the location, the area,
+	 * and the geohash-based interest and "nearby" streams around it.
+	 * @method relateToPlaces
+	 * @static
+	 * @param {Streams_Stream} $event
+	 * @param {Streams_Stream|null} $locationStream
+	 * @param {object|array|null} $areaSelected with publisherId and streamName
+	 * @param {string|null} $firstInterestTitle
+	 * @param {string|array} $experienceId
+	 * @param {integer} $startTime used as the relation weight
+	 */
+	static function relateToPlaces($event, $locationStream, $areaSelected, $firstInterestTitle, $experienceId, $startTime)
+	{
+		$o = array('skipAccess' => true, 'weight' => $startTime);
+		$relationType = "Calendars/event";
+
+		if ($locationStream) {
+			$event->relateTo($locationStream, $relationType, null, $o);
+		}
+
+		$areaSelected = (object)$areaSelected;
 		$areaPublisherId = Q::ifset($areaSelected, 'publisherId', null);
 		$areaStreamName = Q::ifset($areaSelected, 'streamName', null);
 		if ($areaPublisherId && $areaStreamName) {
@@ -652,15 +718,14 @@ class Calendars_Event extends Base_Calendars_Event
 			);
 		}
 
-		$firstInterestTitle = Q::ifset($interests, 0, 'title', null);
 		if ($firstInterestTitle && $locationStream) {
-			$experienceId = Q::ifset($r, 'experienceId', 'main');
+			$mainCommunityId = Users::communityId();
 			$experienceIds = is_array($experienceId) ? $experienceId : array($experienceId);
 			$streamNames = array();
 			foreach ($experienceIds as $experienceId) {
 				$co = array('skipAccess' => true, 'experienceId' => $experienceId);
-				$latitude = $lat;
-				$longitude = $lng;
+				$latitude = $locationStream->getAttribute('latitude');
+				$longitude = $locationStream->getAttribute('longitude');
 				Places_Interest::streams(
 					$mainCommunityId,
 					$latitude,
@@ -687,28 +752,6 @@ class Calendars_Event extends Base_Calendars_Event
 				$o
 			);
 		}
-
-		// save interests info to extended table
-		$event->interests = Q::json_encode(self::getInterests($event));
-
-		// save location info to extended table
-		$location = self::getLocation($event);
-		$event->location = $location ? Q::json_encode($location) : null;
-
-		//create WebRTC stream if teleconference checkbox is checked
-		if($r['teleconference'] && class_exists('Media_WebRTC') && method_exists('Media_WebRTC', 'scheduleOrUpdateRoomStream')) {
-			$webrtcAndLivestream = Media_WebRTC::scheduleOrUpdateRoomStream(null, null, $r['teleconferenceData']);
-			if(isset($webrtcAndLivestream['livestreamStream'])) {
-				$webrtcAndLivestream['livestreamStream']->relateTo($event, 'Media/livestream', null, $o);
-			}
-			if(isset($webrtcAndLivestream['webrtcStream'])) {
-				$webrtcAndLivestream['webrtcStream']->relateTo($event, 'Calendars/event/webrtc', null, $o);
-			}
-		}
-
-		$event->changed();
-
-		return $event;
 	}
 	/**
 	 * Relate event to community Calendars/calendar/main category
@@ -1216,6 +1259,42 @@ class Calendars_Event extends Base_Calendars_Event
 
 		return $_return($participant);
 	}
+
+	/**
+	 * Save the message a participant left when RSVPing, in the participant's
+	 * "content" extra, and let everyone watching the event know about it.
+	 * Does nothing unless the event has the "askRsvpMessage" attribute.
+	 * @method setRsvpMessage
+	 * @static
+	 * @param {Streams_Stream} $stream The event stream
+	 * @param {Streams_Participant} $participant Updated in place
+	 * @param {string} $message Pass an empty string to clear the message
+	 */
+	static function setRsvpMessage($stream, &$participant, $message)
+	{
+		if (!$participant or !$stream->getAttribute('askRsvpMessage')) {
+			return;
+		}
+		$message = trim((string)$message);
+		$message = mb_substr($message, 0, self::RSVP_MESSAGE_MAX_LENGTH, 'UTF-8');
+		// participant extra is a small column and stores non-ASCII characters
+		// as \uXXXX escapes, so limit the encoded size too
+		while (strlen(Q::json_encode($message)) > self::RSVP_MESSAGE_MAX_BYTES) {
+			$message = mb_substr($message, 0, -1, 'UTF-8');
+		}
+		if ($message === (string)$participant->getExtra('content', '')) {
+			return;
+		}
+		$participant->setExtra('content', $message);
+		$participant->save();
+		$stream->post($participant->userId, array(
+			'type' => 'Streams/extra/changed',
+			'content' => $message
+		), true);
+	}
+
+	const RSVP_MESSAGE_MAX_LENGTH = 100;
+	const RSVP_MESSAGE_MAX_BYTES = 610;
 
     /**
      * Grant roles to Calendars/event participants. Some roles can be grouped. Grouped roles excludes siblings.

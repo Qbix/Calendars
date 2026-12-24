@@ -7,6 +7,8 @@
  * @param {string} [$params.publisherId] Required. The id of the event's publisher
  * @param {string} [$params.eventId] Required. The id of the event.
  * @param {string} [$params.going] Required. Can be one of "no", "maybe" or "yes"
+ * @param {string} [$params.message] Optional. Saved only if the event has the "askRsvpMessage" attribute.
+ * @param {array} [$params.extensions] Optional. What the guest chose for each extension, by name.
  */
 function Calendars_going_post($params)
 {
@@ -34,6 +36,19 @@ function Calendars_going_post($params)
 	$stream = Streams_Stream::fetch($user->id, $publisherId, $streamName, true);
 	if (!$stream->testWriteLevel('join')) {
 		throw new Users_Exception_NotAuthorized();
+	}
+
+	// let every extension refuse the answer before anything is saved
+	$extensions = $going === 'no' ? array() : Calendars_Extension::enabled($stream);
+	$data = Q::ifset($r, 'extensions', array());
+	if (is_string($data)) {
+		$data = Q::json_decode($data, true);
+	}
+	$previous = Calendars_Event::getGoing($stream, $user->id);
+	foreach ($extensions as $name => $pair) {
+		if (isset($data[$name]) or $going !== $previous) {
+			$pair[0]->validateRsvp($stream, $pair[1], $user->id, Q::ifset($data, $name, null), $going);
+		}
 	}
 
 	$location = Places_Location::fromStream($stream);
@@ -68,6 +83,24 @@ function Calendars_going_post($params)
 		case 'yes':
 			$participant = Calendars_Event::going($stream, $user->id, $going, array("autoCharge" => true));
 			break;
+	}
+
+	if ($going !== 'no' and isset($r['message'])) {
+		Calendars_Event::setRsvpMessage($stream, $participant, $r['message']);
+	}
+	foreach ($extensions as $name => $pair) {
+		$pair[0]->saveRsvp($stream, $pair[1], $user->id, Q::ifset($data, $name, null), $going);
+	}
+
+	// answering again confirms that a new time or place still suits them
+	$row = new Streams_Participant();
+	$row->publisherId = $stream->publisherId;
+	$row->streamName = $stream->name;
+	$row->userId = $user->id;
+	if ($row->retrieve() and $row->getExtra('reconfirm')) {
+		$row->setExtra('reconfirm', false);
+		$row->save();
+		$participant = $row;
 	}
 
 	Q_Response::setSlot('stream', $stream->exportArray());

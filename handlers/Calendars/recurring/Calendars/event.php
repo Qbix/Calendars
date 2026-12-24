@@ -109,6 +109,8 @@ function Calendars_recurring_Calendars_event($params) {
 		"peopleMin" => $eventStream->getAttribute("peopleMin"),
 		"peopleMax" => $eventStream->getAttribute("peopleMax"),
 		"experienceId" => null,
+		"askRsvpMessage" => $eventStream->getAttribute("askRsvpMessage"),
+		"lockedFields" => $eventStream->getAttribute("lockedFields"),
 		"recurring" => $recurringInfo,
 		"icon" => $eventStream->icon
 	);
@@ -117,6 +119,9 @@ function Calendars_recurring_Calendars_event($params) {
 	}
 
 	$newEvent = Calendars_Event::create($fields, true);
+	if ($newEvent instanceof Streams_Stream) {
+		Calendars_Extension::copyAll($eventStream, $newEvent, $eventStream->publisherId);
+	}
 
 	processRecurringEvent ($newEvent, $recurringStream);
 

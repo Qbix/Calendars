@@ -46,6 +46,75 @@
 		"Sat": "sobota"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Uredi",
+			"Save": "Shrani",
+			"Cancel": "Prekli\u010di",
+			"Change": "Spremeni",
+			"ConfirmTitle": "Obvestim goste?",
+			"Confirm": "Obve\u0161\u010denih bo {{count}} oseb.",
+			"ConfirmOne": "Obve\u0161\u010dena bo 1 oseba.",
+			"Locked": "Gostitelj je obljubil, da se to ne bo spremenilo: {{section}}",
+			"BadCapacity": "Najve\u010dje \u0161tevilo mora biti ve\u010dje od najmanj\u0161ega in vsaj enako \u0161tevilu tistih, ki \u017ee pridejo ({{going}}).",
+			"Start": "Za\u010detek",
+			"Hours": "Ure",
+			"Minutes": "Minute",
+			"Min": "Najmanj",
+			"Max": "Najve\u010d",
+			"Link": "Povezava",
+			"InfoLink": "Povezava do informacij o dogodku",
+			"TicketsLink": "Povezava do vstopnic",
+			"HostTools": "Spremeni ta dogodek",
+			"LockMore": "Obljubi, da ne bo\u0161 spreminjal",
+			"Reconfirm": "\u010cas ali kraj se je spremenil. Ali \u0161e pridete?",
+			"StillComing": "Da, \u0161e pridem",
+			"CantCome": "Ne, ne morem",
+			"sections": {
+				"time": "\u010cas",
+				"location": "Lokacija",
+				"online": "Spletna povezava",
+				"links": "Povezave do informacij in vstopnic",
+				"capacity": "Velikost skupine",
+				"title": "Naslov",
+				"description": "Opis"
+			}
+		},
+		"extensions": {
+			"Add": "Dodaj",
+			"Settings": "Nastavitve",
+			"TurnOff": "Izklopi",
+			"TurnOffConfirm": "Izklopim? Izbire gostov bodo odstranjene, prispevki pa vrnjeni.",
+			"BadItems": "Navedite od 1 do {{max}} predmetov.",
+			"BadGoal": "Vnesite cilj v kreditih.",
+			"BadAmount": "Vnesite, koliko kreditov dajete.",
+			"HostCannotContribute": "Gostitelj ne more prispevati v svojo zbirko.",
+			"ItemGone": "Tega predmeta ni ve\u010d na seznamu.",
+			"ItemTaken": "To je \u017ee vzel nekdo drug: {{item}}",
+			"ChooseAtLeast": "Izberite vsaj toliko predmetov: {{count}}",
+			"RsvpFirst": "Najprej potrdite, da pridete.",
+			"bring": {
+				"Title": "Kaj prinesti",
+				"MinPerPerson": "Vsak gost prinese vsaj",
+				"AllowGuestItems": "Gostje lahko dodajajo predmete",
+				"Items": "En predmet na vrstico. Za dva dodajte x2.",
+				"Choose": "Izberite, kaj boste prinesli",
+				"Note": "Katera vrsta? (neobvezno)",
+				"AddOwn": "\u0160e kaj, kar boste prinesli",
+				"Count": "{{claimed}} od {{howMany}}",
+				"Full": "Zasedeno"
+			},
+			"fundraise": {
+				"Title": "Zbiranje sredstev",
+				"Goal": "Cilj v kreditih",
+				"Purpose": "\u010cemu je namenjeno?",
+				"Raised": "Zbranih {{raised}} od {{goal}} kreditov",
+				"Contribute": "Prispevaj",
+				"Amount": "Krediti",
+				"Confirm": "Dam gostitelju {{amount}} kreditov?",
+				"Yours": "Dali ste {{amount}} kreditov",
+				"Balance": "Imate {{balance}} kreditov"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Na\u010drtujte nov dogodek"
 		},
@@ -140,10 +209,21 @@
 			"updateTeleconference": "Posodobitev telekonference",
 			"CancelRequest": "Prekli\u010di zahtevo",
 			"Join": "Pridru\u017ei se",
+			"rsvpMessage": {
+				"Title": "Va\u0161e sporo\u010dilo",
+				"Prompt": "Kaj boste prinesli? Ali pustite sporo\u010dilo drugim.",
+				"Placeholder": "npr. Prinesel bom sladico",
+				"Save": "Shrani",
+				"Add": "Dodaj sporo\u010dilo",
+				"Edit": "Uredi"
+			},
 			"Close": "Zapri",
 			"NotGoing": "Ne grem"
 		},
 		"composer": {
+			"Locks": "To se ne bo spremenilo",
+			"Addons": "Dodatki",
+			"AskRsvpMessage": "Ob potrditvi udele\u017ebe prosi za sporo\u010dilo",
 			"SetLocation": "Nastavite mojo lokacijo",
 			"SetInfoLink": "Nastavite povezavo na dodatne informacije",
 			"ChooseAvailability": "Izberite storitev, ki je na voljo",
@@ -271,6 +351,8 @@
 		"UserAlreadyCheckedIn": "{{1}} je \u017ee prijavil {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "Podrobnosti so spremenjene: {{{stream.fields.title}}}",
+		"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" je odstranjeno s seznama za {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Dejavnost dogodka v {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Ponavljajo\u010da se pravila so spremenjena za dogodek {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "upravljajte svoje e-po\u0161tne naro\u010dnine",

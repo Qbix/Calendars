@@ -46,10 +46,87 @@
 		"Sat": "R\u0101horoi"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Whakatika",
+			"Save": "Tiaki",
+			"Cancel": "Whakakore",
+			"Change": "Huri",
+			"ConfirmTitle": "Me whakam\u014dhio ng\u0101 manuhiri?",
+			"Confirm": "Ka whakam\u014dhiotia ng\u0101 t\u0101ngata {{count}}.",
+			"ConfirmOne": "Ka whakam\u014dhiotia te tangata 1.",
+			"Locked": "I oati te kaiwhakahaere k\u0101ore t\u0113nei e rerek\u0113: {{section}}",
+			"BadCapacity": "Me nui ake te m\u014drahi i te m\u014dkito, \u0101, kia kaua e iti iho i te {{going}} e haere mai ana.",
+			"Start": "Ka t\u012bmata",
+			"Hours": "Haora",
+			"Minutes": "Meneti",
+			"Min": "M\u014dkito",
+			"Max": "M\u014drahi",
+			"Link": "Hononga",
+			"InfoLink": "Hononga m\u014dhiohio takahanga",
+			"TicketsLink": "Hononga t\u012bkiti",
+			"HostTools": "Huria t\u0113nei takahanga",
+			"LockMore": "Oatitia kia kaua e huri",
+			"Reconfirm": "Kua rerek\u0113 te w\u0101, te w\u0101hi r\u0101nei. Kei te haere mai tonu koe?",
+			"StillComing": "\u0100e, kei te haere mai tonu",
+			"CantCome": "K\u0101o, k\u0101ore e taea",
+			"sections": {
+				"time": "W\u0101",
+				"location": "W\u0101hi",
+				"online": "Hononga tuihono",
+				"links": "Hononga m\u014dhiohio me te t\u012bkiti",
+				"capacity": "Rahi o te r\u014dp\u016b",
+				"title": "Taitara",
+				"description": "Whakaahuatanga"
+			}
+		},
+		"extensions": {
+			"Add": "T\u0101piri",
+			"Settings": "Tautuhinga",
+			"TurnOff": "Whakaweto",
+			"TurnOffConfirm": "Me whakaweto t\u0113nei? Ka tangohia ng\u0101 k\u014dwhiringa manuhiri, ka whakahokia ng\u0101 takoha.",
+			"BadItems": "R\u0101rangitia kia 1 ki te {{max}} ng\u0101 t\u016bemi.",
+			"BadGoal": "T\u0101urua he wh\u0101inga ki ng\u0101 whiwhinga.",
+			"BadAmount": "T\u0101urua te maha o ng\u0101 whiwhinga hei hoatu.",
+			"HostCannotContribute": "K\u0101ore e taea e te kaiwhakahaere te takoha ki t\u0101na ake kohinga.",
+			"ItemGone": "Kua kore taua t\u016bemi i te r\u0101rangi.",
+			"ItemTaken": "Kua tangohia k\u0113tia e t\u0113tahi atu: {{item}}",
+			"ChooseAtLeast": "K\u014dwhiria kia p\u0113nei rawa te maha o ng\u0101 t\u016bemi: {{count}}",
+			"RsvpFirst": "Me k\u012b tuatahi kei te haere mai koe.",
+			"bring": {
+				"Title": "Ng\u0101 mea hei mauria mai",
+				"MinPerPerson": "Ka mauria mai e ia manuhiri te iti rawa",
+				"AllowGuestItems": "Ka taea e ng\u0101 manuhiri te t\u0101piri t\u016bemi",
+				"Items": "Kotahi te t\u016bemi i ia r\u0101rangi. T\u0101pirihia x2 hei tono i te rua.",
+				"Choose": "K\u014dwhiria t\u0101u e mauria mai ai",
+				"Note": "He aha te momo? (k\u014dwhiringa)",
+				"AddOwn": "T\u0113tahi atu mea ka mauria e koe",
+				"Count": "{{claimed}} o te {{howMany}}",
+				"Full": "Kua tangohia"
+			},
+			"fundraise": {
+				"Title": "Kohi p\u016btea",
+				"Goal": "Wh\u0101inga ki ng\u0101 whiwhinga",
+				"Purpose": "M\u014d te aha?",
+				"Raised": "Kua kohia {{raised}} o te {{goal}} whiwhinga",
+				"Contribute": "Takoha",
+				"Amount": "Whiwhinga",
+				"Confirm": "Me hoatu {{amount}} whiwhinga ki te kaiwhakahaere?",
+				"Yours": "I hoatu e koe {{amount}} whiwhinga",
+				"Balance": "He {{balance}} \u0101u whiwhinga"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Whakamahere Hui Hou"
 		},
 		"tool": {
+			"rsvpMessage": {
+				"Title": "T\u014d karere",
+				"Prompt": "He aha t\u0101u e mauria mai ana? Waiho r\u0101nei he tuhipoka m\u0101 \u0113tahi atu.",
+				"Placeholder": "hei tauira: Ka mauria e au he wai reka",
+				"Save": "Tiaki",
+				"Add": "T\u0101pirihia he karere",
+				"Edit": "Whakatika"
+			},
 			"HostedBy": "I manaakihia e {{name}}",
 			"Name": "Ingoa",
 			"AreYouIn": "Kei roto koe?",
@@ -129,6 +206,9 @@
 			"PrepaymentConfirm": "Ka utua e m\u0101tou he utu iti o te $1. Ka whiwhi koe i te maha o ng\u0101 whiwhinga e rite ana. Ka whakamahia \u0113nei whiwhinga hei utu katoa m\u014d te huihuinga."
 		},
 		"composer": {
+			"Locks": "K\u0101ore \u0113nei e rerek\u0113",
+			"Addons": "T\u0101piritanga",
+			"AskRsvpMessage": "Tonoa he karere ina whakautu ng\u0101 t\u0101ngata",
 			"SetLocation": "Tautuhi Taku Tauw\u0101hi",
 			"SetInfoLink": "Tautuhi Hononga ki etahi atu korero",
 			"ChooseAvailability": "K\u014dwhiri Ratonga W\u0101tea",
@@ -255,6 +335,8 @@
 		"UserAlreadyCheckedIn": "Kua tirohia k\u0113tia {{1}} e te {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "Kua rerek\u0113 ng\u0101 taipitopito: {{{stream.fields.title}}}",
+		"ItemRemoved": "Kua tangohia a \"{{{call 'message.getInstruction' 'item'}}}\" i te r\u0101rangi m\u014d {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Mahi takahanga i {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "I hurihia nga ture auau mo te takahanga {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "whakahaere i o ohaurunga imeera",

@@ -46,10 +46,87 @@
         "Sat": "sneon"
     },
     "event": {
+    	"edit": {
+    		"Edit": "Bewurkje",
+    		"Save": "Bewarje",
+    		"Cancel": "Annulearje",
+    		"Change": "Feroarje",
+    		"ConfirmTitle": "Gasten op 'e hichte bringe?",
+    		"Confirm": "Dit bringt {{count}} minsken op 'e hichte.",
+    		"ConfirmOne": "Dit bringt 1 persoan op 'e hichte.",
+    		"Locked": "De gasthear hat tasein dat dit net feroaret: {{section}}",
+    		"BadCapacity": "It maksimum moat grutter wêze as it minimum, en op syn minst de {{going}} dy't al komme.",
+    		"Start": "Begjint",
+    		"Hours": "Oeren",
+    		"Minutes": "Minuten",
+    		"Min": "Minimum",
+    		"Max": "Maksimum",
+    		"Link": "Keppeling",
+    		"InfoLink": "Ynformaasjekeppeling fan it barren",
+    		"TicketsLink": "Kaartsjekeppeling",
+    		"HostTools": "Dit barren feroarje",
+    		"LockMore": "Tasizze net te feroarjen",
+    		"Reconfirm": "De tiid of it plak is feroare. Komsto noch?",
+    		"StillComing": "Ja, ik kom noch",
+    		"CantCome": "Nee, ik kin net",
+    		"sections": {
+    			"time": "Tiid",
+    			"location": "Lokaasje",
+    			"online": "Online keppeling",
+    			"links": "Keppelingen foar ynformaasje en kaartsjes",
+    			"capacity": "Groepsgrutte",
+    			"title": "Titel",
+    			"description": "Beskriuwing"
+    		}
+    	},
+    	"extensions": {
+    		"Add": "Tafoegje",
+    		"Settings": "Ynstellingen",
+    		"TurnOff": "Utsette",
+    		"TurnOffConfirm": "Dit útsette? Karren fan gasten wurde fuorthelle en bydragen weromjûn.",
+    		"BadItems": "Neam tusken 1 en {{max}} dingen.",
+    		"BadGoal": "Fier in doel yn kredyten yn.",
+    		"BadAmount": "Fier yn hoefolle kredyten jo jaan wolle.",
+    		"HostCannotContribute": "De gasthear kin net bydrage oan syn eigen ynsamling.",
+    		"ItemGone": "Dat ding stiet net mear op 'e list.",
+    		"ItemTaken": "In oar hat it al nommen: {{item}}",
+    		"ChooseAtLeast": "Kies op syn minst safolle dingen: {{count}}",
+    		"RsvpFirst": "Sis earst datsto komst.",
+    		"bring": {
+    			"Title": "Dingen om mei te nimmen",
+    			"MinPerPerson": "Elke gast nimt op syn minst mei",
+    			"AllowGuestItems": "Gasten kinne dingen tafoegje",
+    			"Items": "Ien ding per rigel. Foegje x2 ta om twa te freegjen.",
+    			"Choose": "Kies watsto meinimst",
+    			"Note": "Hokker soarte? (opsjoneel)",
+    			"AddOwn": "Wat oars datsto meinimst",
+    			"Count": "{{claimed}} fan {{howMany}}",
+    			"Full": "Nommen"
+    		},
+    		"fundraise": {
+    			"Title": "Ynsamling",
+    			"Goal": "Doel yn kredyten",
+    			"Purpose": "Wêr is it foar?",
+    			"Raised": "{{raised}} fan {{goal}} kredyten ynsammele",
+    			"Contribute": "Bydrage",
+    			"Amount": "Kredyten",
+    			"Confirm": "{{amount}} kredyten oan de gasthear jaan?",
+    			"Yours": "Do hast {{amount}} kredyten jûn",
+    			"Balance": "Do hast {{balance}} kredyten"
+    		}
+    	},
         "preview": {
             "EventComposerDialogTitle": "Plan nij evenemint"
         },
         "tool": {
+        	"rsvpMessage": {
+        		"Title": "Dyn berjocht",
+        		"Prompt": "Wat nimsto mei? Of lit in notysje foar de oaren achter.",
+        		"Placeholder": "bgl. Ik nim in neigesetsje mei",
+        		"Save": "Bewarje",
+        		"Add": "In berjocht tafoegje",
+        		"Edit": "Bewurkje"
+        	},
             "HostedBy": "Hosted by {{name}}",
             "Name": "Namme",
             "AreYouIn": "Dochst mei?",
@@ -127,6 +204,9 @@
             "WebRTCEnded": "Telekonferinsje einige"
         },
         "composer": {
+        	"Locks": "Dizze feroarje net",
+        	"Addons": "Tafoegings",
+        	"AskRsvpMessage": "Freegje om in berjocht as minsken antwurdzje",
             "SetLocation": "Myn lokaasje ynstelle",
             "SetInfoLink": "Set Link nei oanfoljende ynformaasje",
             "ChooseAvailability": "Kies Beskikbere tsjinst",
@@ -252,6 +332,8 @@
         "confirmNo": "Nee"
     },
     "notifications": {
+    	"EventChanged": "Details feroare: {{{stream.fields.title}}}",
+    	"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" is fan 'e list foar {{{call 'message.getInstruction' 'eventTitle'}}} helle",
         "EventActivityIn": "Evenemintenaktiviteit yn {{{stream.fields.title}}}",
         "RecurringRulesChanged": "Weromkommende regels feroare foar evenemint {{{call 'message.getInstruction' 'eventTitle'}}}",
         "ManageEmailSubscriptions": "beheare jo e-postabonneminten",

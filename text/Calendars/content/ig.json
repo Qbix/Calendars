@@ -46,10 +46,87 @@
         "Sat": "Satọde"
     },
     "event": {
+    	"edit": {
+    		"Edit": "Dezie",
+    		"Save": "Chekwaa",
+    		"Cancel": "Kagbuo",
+    		"Change": "Gbanwee",
+    		"ConfirmTitle": "Gwa ndị ọbịa?",
+    		"Confirm": "Nke a ga-agwa mmadụ {{count}}.",
+    		"ConfirmOne": "Nke a ga-agwa otu onye.",
+    		"Locked": "Onye na-anabata ndị ọbịa kwere nkwa na nke a agaghị agbanwe: {{section}}",
+    		"BadCapacity": "Ọnụọgụ kacha ukwuu ga-aka nke kacha nta, ọ gaghị erukwa n'okpuru mmadụ {{going}} na-abịa.",
+    		"Start": "Ọ na-amalite",
+    		"Hours": "Awa",
+    		"Minutes": "Nkeji",
+    		"Min": "Nke kacha nta",
+    		"Max": "Nke kacha ukwuu",
+    		"Link": "Njikọ",
+    		"InfoLink": "Njikọ ozi mmemme",
+    		"TicketsLink": "Njikọ tiketi",
+    		"HostTools": "Gbanwee mmemme a",
+    		"LockMore": "Kwee nkwa na ị gaghị agbanwe",
+    		"Reconfirm": "Oge ma ọ bụ ebe agbanweela. Ị ka na-abịa?",
+    		"StillComing": "Ee, m ka na-abịa",
+    		"CantCome": "Mba, agaghị m enwe ike",
+    		"sections": {
+    			"time": "Oge",
+    			"location": "Ebe",
+    			"online": "Njikọ n'ịntanetị",
+    			"links": "Njikọ ozi na tiketi",
+    			"capacity": "Ogo otu",
+    			"title": "Aha",
+    			"description": "Nkọwa"
+    		}
+    	},
+    	"extensions": {
+    		"Add": "Tinye",
+    		"Settings": "Ntọala",
+    		"TurnOff": "Gbanyụọ",
+    		"TurnOffConfirm": "Gbanyụọ nke a? A ga-ewepụ nhọrọ ndị ọbịa ma weghachi onyinye.",
+    		"BadItems": "Depụta ihe site na 1 ruo {{max}}.",
+    		"BadGoal": "Tinye ebumnuche na kredit.",
+    		"BadAmount": "Tinye kredit ole ị ga-enye.",
+    		"HostCannotContribute": "Onye na-anabata ndị ọbịa enweghị ike inye onyinye na nchịkọta nke ya.",
+    		"ItemGone": "Ihe ahụ anọghịzi na ndepụta.",
+    		"ItemTaken": "Onye ọzọ ewerela ya: {{item}}",
+    		"ChooseAtLeast": "Họrọ ọ dịkarịa ala ihe ole a: {{count}}",
+    		"RsvpFirst": "Buru ụzọ kwuo na ị na-abịa.",
+    		"bring": {
+    			"Title": "Ihe ndị a ga-eweta",
+    			"MinPerPerson": "Onye ọbịa ọ bụla ga-eweta ọ dịkarịa ala",
+    			"AllowGuestItems": "Ndị ọbịa nwere ike ịtinye ihe",
+    			"Items": "Otu ihe n'ahịrị. Tinye x2 ịjụ abụọ.",
+    			"Choose": "Họrọ ihe ị ga-eweta",
+    			"Note": "Ụdị olee? (ọ bụghị iwu)",
+    			"AddOwn": "Ihe ọzọ ị ga-eweta",
+    			"Count": "{{claimed}} n'ime {{howMany}}",
+    			"Full": "E werela ya"
+    		},
+    		"fundraise": {
+    			"Title": "Nchịkọta ego",
+    			"Goal": "Ebumnuche na kredit",
+    			"Purpose": "Gịnị ka ọ bụ maka ya?",
+    			"Raised": "Anakọtala kredit {{raised}} n'ime {{goal}}",
+    			"Contribute": "Nye onyinye",
+    			"Amount": "Kredit",
+    			"Confirm": "Nye onye nabatara gị kredit {{amount}}?",
+    			"Yours": "I nyere kredit {{amount}}",
+    			"Balance": "Ị nwere kredit {{balance}}"
+    		}
+    	},
         "preview": {
             "EventComposerDialogTitle": "Hazie Mmemme Ọhụrụ"
         },
         "tool": {
+        	"rsvpMessage": {
+        		"Title": "Ozi gị",
+        		"Prompt": "Gịnị ka ị ga-eweta? Ma ọ bụ hapụrụ ndị ọzọ ozi.",
+        		"Placeholder": "dịka: Aga m eweta ihe ụtọ",
+        		"Save": "Chekwaa",
+        		"Add": "Tinye ozi",
+        		"Edit": "Dezie"
+        	},
             "HostedBy": "{{name}} kwadoro ya",
             "Name": "Aha",
             "AreYouIn": "Ị nọ?",
@@ -127,6 +204,9 @@
             "WebRTCEnded": "Ekwentị ekwensu kwụsịrị"
         },
         "composer": {
+        	"Locks": "Ihe ndị a agaghị agbanwe",
+        	"Addons": "Mgbakwunye",
+        	"AskRsvpMessage": "Rịọ ozi mgbe ndị mmadụ na-aza",
             "SetLocation": "Tọọ ebe m",
             "SetInfoLink": "Tọọ njikọ maka ozi ndị ọzọ",
             "ChooseAvailability": "Họrọ Ọrụ Dị",
@@ -252,6 +332,8 @@
         "confirmNo": "Mba"
     },
     "notifications": {
+    	"EventChanged": "Nkọwa agbanweela: {{{stream.fields.title}}}",
+    	"ItemRemoved": "Ewepụla \"{{{call 'message.getInstruction' 'item'}}}\" na ndepụta nke {{{call 'message.getInstruction' 'eventTitle'}}}",
         "EventActivityIn": "Ihe omume na {{{stream.fields.title}}}",
         "RecurringRulesChanged": "Agbanwere iwu ugboro ugboro maka mmemme {{{call 'message.getInstruction' 'eventTitle'}}}",
         "ManageEmailSubscriptions": "jikwaa ndebanye aha email gị",

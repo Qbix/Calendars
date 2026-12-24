@@ -1285,6 +1285,12 @@ Q.Text.addFor(
 	'Calendars/', ["Calendars/content"]
 );
 Q.Tool.define({
+	"Calendars/event/edit": {
+		js: "{{Calendars}}/js/tools/event/edit.js"
+	},
+	"Calendars/event/extensions": {
+		js: "{{Calendars}}/js/tools/event/extensions.js"
+	},
 	"Calendars/event": {
 		js: "{{Calendars}}/js/tools/event.js",
 		css: "{{Calendars}}/css/event.css"

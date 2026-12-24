@@ -46,10 +46,87 @@
         "Sat": "Samschdeg"
     },
     "event": {
+    	"edit": {
+    		"Edit": "Änneren",
+    		"Save": "Späicheren",
+    		"Cancel": "Ofbriechen",
+    		"Change": "Wiesselen",
+    		"ConfirmTitle": "D'Gäscht informéieren?",
+    		"Confirm": "Dëst informéiert {{count}} Leit.",
+    		"ConfirmOne": "Dëst informéiert 1 Persoun.",
+    		"Locked": "De Gaaschtgeber huet versprach, datt dëst net ännert: {{section}}",
+    		"BadCapacity": "De Maximum muss méi grouss si wéi de Minimum a mindestens déi {{going}} Leit, déi scho kommen.",
+    		"Start": "Fänkt un",
+    		"Hours": "Stonnen",
+    		"Minutes": "Minutten",
+    		"Min": "Minimum",
+    		"Max": "Maximum",
+    		"Link": "Link",
+    		"InfoLink": "Link mat Informatiounen zum Evenement",
+    		"TicketsLink": "Ticketlink",
+    		"HostTools": "Dësen Evenement änneren",
+    		"LockMore": "Verspriechen, net z'änneren",
+    		"Reconfirm": "D'Zäit oder d'Plaz huet geännert. Kënns du nach ëmmer?",
+    		"StillComing": "Jo, ech kommen nach",
+    		"CantCome": "Nee, ech kann net",
+    		"sections": {
+    			"time": "Zäit",
+    			"location": "Plaz",
+    			"online": "Online-Link",
+    			"links": "Info- an Ticketlinken",
+    			"capacity": "Gruppegréisst",
+    			"title": "Titel",
+    			"description": "Beschreiwung"
+    		}
+    	},
+    	"extensions": {
+    		"Add": "Derbäisetzen",
+    		"Settings": "Astellungen",
+    		"TurnOff": "Ausschalten",
+    		"TurnOffConfirm": "Dëst ausschalten? D'Wiel vun de Gäscht gëtt ewechgeholl an d'Bäiträg zréckbezuelt.",
+    		"BadItems": "Gitt tëscht 1 a {{max}} Saachen un.",
+    		"BadGoal": "Gitt en Zil a Kreditter un.",
+    		"BadAmount": "Gitt un, wéi vill Kreditter.",
+    		"HostCannotContribute": "De Gaaschtgeber kann net fir seng eege Sammlung spenden.",
+    		"ItemGone": "Dës Saach steet net méi op der Lëscht.",
+    		"ItemTaken": "En aneren huet dat scho geholl: {{item}}",
+    		"ChooseAtLeast": "Wielt op d'mannst esou vill Saachen: {{count}}",
+    		"RsvpFirst": "Sot fir d'éischt, datt Dir kommt.",
+    		"bring": {
+    			"Title": "Saache fir matzebréngen",
+    			"MinPerPerson": "All Gaascht bréngt op d'mannst",
+    			"AllowGuestItems": "Gäscht kënne Saachen derbäisetzen",
+    			"Items": "Eng Saach pro Zeil. Setzt x2 derbäi, fir zwou ze froen.",
+    			"Choose": "Wielt, wat Dir matbréngt",
+    			"Note": "Wéi eng Zort? (fakultativ)",
+    			"AddOwn": "Soss eppes, wat Dir matbréngt",
+    			"Count": "{{claimed}} vu(n) {{howMany}}",
+    			"Full": "Verginn"
+    		},
+    		"fundraise": {
+    			"Title": "Spendesammlung",
+    			"Goal": "Zil a Kreditter",
+    			"Purpose": "Fir wat ass et?",
+    			"Raised": "{{raised}} vu(n) {{goal}} Kreditter gesammelt",
+    			"Contribute": "Bäidroen",
+    			"Amount": "Kreditter",
+    			"Confirm": "Dem Gaaschtgeber {{amount}} Kreditter ginn?",
+    			"Yours": "Dir hutt {{amount}} Kreditter ginn",
+    			"Balance": "Dir hutt {{balance}} Kreditter"
+    		}
+    	},
         "preview": {
             "EventComposerDialogTitle": "Plan New Event"
         },
         "tool": {
+        	"rsvpMessage": {
+        		"Title": "Äre Message",
+        		"Prompt": "Wat bréngt Dir mat? Oder loosst eng Notiz fir déi aner.",
+        		"Placeholder": "z. B. Ech bréngen Dessert mat",
+        		"Save": "Späicheren",
+        		"Add": "Message derbäisetzen",
+        		"Edit": "Änneren"
+        	},
             "HostedBy": "Hostéiert vum {{name}}",
             "Name": "Numm",
             "AreYouIn": "Bass du do?",
@@ -127,6 +204,9 @@
             "WebRTCEnded": "D&#39;Telekonferenz ass eriwwer"
         },
         "composer": {
+        	"Locks": "Dës Saachen änneren net",
+        	"Addons": "Zousätz",
+        	"AskRsvpMessage": "Ëm e Message froen, wann d'Leit äntweren",
             "SetLocation": "Set Meng Location",
             "SetInfoLink": "Setzt Link op zousätzlech Informatioun",
             "ChooseAvailability": "Wielt verfügbare Service",
@@ -252,6 +332,8 @@
         "confirmNo": "Nee"
     },
     "notifications": {
+    	"EventChanged": "Detailer geännert: {{{stream.fields.title}}}",
+    	"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" gouf vun der Lëscht fir {{{call 'message.getInstruction' 'eventTitle'}}} ewechgeholl",
         "EventActivityIn": "Eventaktivitéit am {{{stream.fields.title}}}",
         "RecurringRulesChanged": "Widderhuelend Regele geännert fir Event {{{call 'message.getInstruction' 'eventTitle'}}}",
         "ManageEmailSubscriptions": "verwalten Är E-Mail Abonnementer",

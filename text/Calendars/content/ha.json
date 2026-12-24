@@ -46,10 +46,87 @@
         "Sat": "Asabar"
     },
     "event": {
+    	"edit": {
+    		"Edit": "Gyara",
+    		"Save": "Ajiye",
+    		"Cancel": "Soke",
+    		"Change": "Canza",
+    		"ConfirmTitle": "A sanar da baƙi?",
+    		"Confirm": "Wannan zai sanar da mutane {{count}}.",
+    		"ConfirmOne": "Wannan zai sanar da mutum 1.",
+    		"Locked": "Mai masaukin ya yi alkawarin ba za a canza wannan ba: {{section}}",
+    		"BadCapacity": "Dole mafi yawa ya fi mafi ƙanƙanta, kuma kada ya gaza mutane {{going}} da za su zo.",
+    		"Start": "Farawa",
+    		"Hours": "Awanni",
+    		"Minutes": "Mintoci",
+    		"Min": "Mafi ƙanƙanta",
+    		"Max": "Mafi yawa",
+    		"Link": "Mahaɗi",
+    		"InfoLink": "Mahaɗin bayanin taron",
+    		"TicketsLink": "Mahaɗin tikiti",
+    		"HostTools": "Canza wannan taron",
+    		"LockMore": "Yi alkawarin ba za a canza ba",
+    		"Reconfirm": "Lokaci ko wuri ya canza. Har yanzu za ka zo?",
+    		"StillComing": "Eh, zan zo",
+    		"CantCome": "A'a, ba zan iya ba",
+    		"sections": {
+    			"time": "Lokaci",
+    			"location": "Wuri",
+    			"online": "Mahaɗin yanar gizo",
+    			"links": "Mahaɗan bayani da tikiti",
+    			"capacity": "Girman rukuni",
+    			"title": "Take",
+    			"description": "Bayani"
+    		}
+    	},
+    	"extensions": {
+    		"Add": "Ƙara",
+    		"Settings": "Saituna",
+    		"TurnOff": "Kashe",
+    		"TurnOffConfirm": "A kashe wannan? Za a cire zaɓin baƙi kuma a mayar da gudummawa.",
+    		"BadItems": "Lissafa abubuwa tsakanin 1 da {{max}}.",
+    		"BadGoal": "Shigar da buri a cikin kiredit.",
+    		"BadAmount": "Shigar da adadin kiredit da za a bayar.",
+    		"HostCannotContribute": "Mai masaukin ba zai iya ba da gudummawa ga tarin kansa ba.",
+    		"ItemGone": "Wannan abin ba ya cikin jerin yanzu.",
+    		"ItemTaken": "Wani ya riga ya ɗauka: {{item}}",
+    		"ChooseAtLeast": "Zaɓi aƙalla abubuwa da yawa haka: {{count}}",
+    		"RsvpFirst": "Da farko ka ce za ka zo.",
+    		"bring": {
+    			"Title": "Abubuwan da za a kawo",
+    			"MinPerPerson": "Kowane baƙo ya kawo aƙalla",
+    			"AllowGuestItems": "Baƙi za su iya ƙara abubuwa",
+    			"Items": "Abu ɗaya a kowane layi. Ƙara x2 don neman biyu.",
+    			"Choose": "Zaɓi abin da za ka kawo",
+    			"Note": "Wane iri? (na zaɓi)",
+    			"AddOwn": "Wani abu daban da za ka kawo",
+    			"Count": "{{claimed}} cikin {{howMany}}",
+    			"Full": "An ɗauka"
+    		},
+    		"fundraise": {
+    			"Title": "Tara kuɗi",
+    			"Goal": "Buri a kiredit",
+    			"Purpose": "Don me ake yi?",
+    			"Raised": "An tara kiredit {{raised}} cikin {{goal}}",
+    			"Contribute": "Ba da gudummawa",
+    			"Amount": "Kiredit",
+    			"Confirm": "A ba mai masauki kiredit {{amount}}?",
+    			"Yours": "Ka ba da kiredit {{amount}}",
+    			"Balance": "Kana da kiredit {{balance}}"
+    		}
+    	},
         "preview": {
             "EventComposerDialogTitle": "Tsara Sabon Lamari"
         },
         "tool": {
+        	"rsvpMessage": {
+        		"Title": "Saƙonka",
+        		"Prompt": "Me za ka kawo? Ko ka bar saƙo ga sauran.",
+        		"Placeholder": "misali: Zan kawo kayan zaƙi",
+        		"Save": "Ajiye",
+        		"Add": "Ƙara saƙo",
+        		"Edit": "Gyara"
+        	},
             "HostedBy": "{{name}} ne ya shirya",
             "Name": "Suna",
             "AreYouIn": "Kuna ciki?",
@@ -127,6 +204,9 @@
             "WebRTCEnded": "Teleconference ya ƙare"
         },
         "composer": {
+        	"Locks": "Waɗannan ba za su canza ba",
+        	"Addons": "Ƙarin abubuwa",
+        	"AskRsvpMessage": "Nemi saƙo idan mutane suna amsawa",
             "SetLocation": "Saita Wurina",
             "SetInfoLink": "Saita hanyar haɗi zuwa ƙarin bayani",
             "ChooseAvailability": "Zaɓi Sabis Akwai",
@@ -252,6 +332,8 @@
         "confirmNo": "A&#39;a"
     },
     "notifications": {
+    	"EventChanged": "Bayanai sun canza: {{{stream.fields.title}}}",
+    	"ItemRemoved": "An cire \"{{{call 'message.getInstruction' 'item'}}}\" daga jerin {{{call 'message.getInstruction' 'eventTitle'}}}",
         "EventActivityIn": "Ayyukan abubuwan da suka faru a {{{stream.fields.title}}}",
         "RecurringRulesChanged": "An canza dokoki masu maimaitawa don taron {{{call 'message.getInstruction' 'eventTitle'}}}",
         "ManageEmailSubscriptions": "sarrafa biyan kuɗin imel ɗin ku",

@@ -46,6 +46,75 @@
 		"Sat": "l\u00f8rdag"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Rediger",
+			"Save": "Gem",
+			"Cancel": "Annuller",
+			"Change": "Skift",
+			"ConfirmTitle": "Giv g\u00e6sterne besked?",
+			"Confirm": "Dette giver {{count}} personer besked.",
+			"ConfirmOne": "Dette giver 1 person besked.",
+			"Locked": "V\u00e6rten har lovet, at dette ikke \u00e6ndres: {{section}}",
+			"BadCapacity": "Maksimum skal v\u00e6re st\u00f8rre end minimum og mindst rumme de {{going}}, der allerede kommer.",
+			"Start": "Starter",
+			"Hours": "Timer",
+			"Minutes": "Minutter",
+			"Min": "Minimum",
+			"Max": "Maksimum",
+			"Link": "Link",
+			"InfoLink": "Link til info om begivenheden",
+			"TicketsLink": "Billetlink",
+			"HostTools": "\u00c6ndr begivenheden",
+			"LockMore": "Lov ikke at \u00e6ndre",
+			"Reconfirm": "Tid eller sted er \u00e6ndret. Kommer du stadig?",
+			"StillComing": "Ja, jeg kommer stadig",
+			"CantCome": "Nej, jeg kan ikke",
+			"sections": {
+				"time": "Tid",
+				"location": "Sted",
+				"online": "Onlinelink",
+				"links": "Info- og billetlinks",
+				"capacity": "Gruppest\u00f8rrelse",
+				"title": "Titel",
+				"description": "Beskrivelse"
+			}
+		},
+		"extensions": {
+			"Add": "Tilf\u00f8j",
+			"Settings": "Indstillinger",
+			"TurnOff": "Sl\u00e5 fra",
+			"TurnOffConfirm": "Sl\u00e5 fra? G\u00e6sternes valg fjernes, og bidrag betales tilbage.",
+			"BadItems": "Angiv mellem 1 og {{max}} ting.",
+			"BadGoal": "Angiv et m\u00e5l i kreditter.",
+			"BadAmount": "Angiv, hvor mange kreditter du vil give.",
+			"HostCannotContribute": "V\u00e6rten kan ikke bidrage til sin egen indsamling.",
+			"ItemGone": "Den ting st\u00e5r ikke l\u00e6ngere p\u00e5 listen.",
+			"ItemTaken": "En anden har allerede taget: {{item}}",
+			"ChooseAtLeast": "V\u00e6lg mindst s\u00e5 mange ting: {{count}}",
+			"RsvpFirst": "Meld dig til f\u00f8rst.",
+			"bring": {
+				"Title": "Ting at tage med",
+				"MinPerPerson": "Hver g\u00e6st tager mindst med",
+				"AllowGuestItems": "G\u00e6ster kan tilf\u00f8je ting",
+				"Items": "\u00c9n ting pr. linje. Tilf\u00f8j x2 for at bede om to.",
+				"Choose": "V\u00e6lg, hvad du tager med",
+				"Note": "Hvilken slags? (valgfrit)",
+				"AddOwn": "Noget andet, du tager med",
+				"Count": "{{claimed}} af {{howMany}}",
+				"Full": "Taget"
+			},
+			"fundraise": {
+				"Title": "Indsamling",
+				"Goal": "M\u00e5l i kreditter",
+				"Purpose": "Hvad g\u00e5r det til?",
+				"Raised": "{{raised}} af {{goal}} kreditter indsamlet",
+				"Contribute": "Bidrag",
+				"Amount": "Kreditter",
+				"Confirm": "Giv {{amount}} kreditter til v\u00e6rten?",
+				"Yours": "Du gav {{amount}} kreditter",
+				"Balance": "Du har {{balance}} kreditter"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Planl\u00e6g ny begivenhed"
 		},
@@ -141,10 +210,21 @@
 			"updateTeleconference": "Opdater telekonference",
 			"CancelRequest": "Annuller anmodning",
 			"Join": "Deltag",
+			"rsvpMessage": {
+				"Title": "Din besked",
+				"Prompt": "Hvad tager du med? Eller skriv en hilsen til de andre.",
+				"Placeholder": "f.eks. Jeg tager dessert med",
+				"Save": "Gem",
+				"Add": "Tilf\u00f8j en besked",
+				"Edit": "Rediger"
+			},
 			"Close": "T\u00e6t",
 			"NotGoing": "G\u00e5r ikke"
 		},
 		"composer": {
+			"Locks": "Dette \u00e6ndres ikke",
+			"Addons": "Tilf\u00f8jelser",
+			"AskRsvpMessage": "Bed om en besked ved tilmelding",
 			"SetLocation": "Indstil min placering",
 			"ChooseActivity": "V\u00e6lg en aktivitet",
 			"ChoosePublisher": "V\u00e6lg Udgiver",
@@ -237,6 +317,8 @@
 		"UserAlreadyCheckedIn": "{{1}} var allerede tjekket ind af {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "Detaljer \u00e6ndret: {{{stream.fields.title}}}",
+		"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" blev fjernet fra listen til {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Begivenhedsaktivitet i {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Tilbagevendende regler \u00e6ndret for begivenheden {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "administrere dine e-mail-abonnementer",

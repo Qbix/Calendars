@@ -46,10 +46,87 @@
         "Sat": "uMgqibelo"
     },
     "event": {
+    	"edit": {
+    		"Edit": "Hlela",
+    		"Save": "Gcina",
+    		"Cancel": "Rhoxisa",
+    		"Change": "Tshintsha",
+    		"ConfirmTitle": "Kwaziswe iindwendwe?",
+    		"Confirm": "Oku kuza kwazisa abantu abayi-{{count}}.",
+    		"ConfirmOne": "Oku kuza kwazisa umntu om-1.",
+    		"Locked": "Umamkeli-ndwendwe uthembise ukuba oku akuzutshintsha: {{section}}",
+    		"BadCapacity": "Elona nani liphezulu malibe likhulu kunelona liphantsi, lingabi ngaphantsi kwabayi-{{going}} abazayo.",
+    		"Start": "Iqala",
+    		"Hours": "Iiyure",
+    		"Minutes": "Imizuzu",
+    		"Min": "Ubuncinane",
+    		"Max": "Ubuninzi",
+    		"Link": "Ikhonkco",
+    		"InfoLink": "Ikhonkco leenkcukacha zomsitho",
+    		"TicketsLink": "Ikhonkco lamatikiti",
+    		"HostTools": "Tshintsha lo msitho",
+    		"LockMore": "Thembisa ukungatshintshi",
+    		"Reconfirm": "Ixesha okanye indawo itshintshile. Usaza na?",
+    		"StillComing": "Ewe, ndisaza",
+    		"CantCome": "Hayi, andikwazi",
+    		"sections": {
+    			"time": "Ixesha",
+    			"location": "Indawo",
+    			"online": "Ikhonkco le-intanethi",
+    			"links": "Amakhonkco eenkcukacha namatikiti",
+    			"capacity": "Ubungakanani beqela",
+    			"title": "Isihloko",
+    			"description": "Inkcazelo"
+    		}
+    	},
+    	"extensions": {
+    		"Add": "Yongeza",
+    		"Settings": "Iisetingi",
+    		"TurnOff": "Cima",
+    		"TurnOffConfirm": "Kucinywe oku? Ukhetho lweendwendwe luza kususwa neminikelo ibuyiswe.",
+    		"BadItems": "Bhala izinto eziphakathi ko-1 no-{{max}}.",
+    		"BadGoal": "Faka usukelwano ngeekhredithi.",
+    		"BadAmount": "Faka inani leekhredithi oza kulinika.",
+    		"HostCannotContribute": "Umamkeli-ndwendwe akakwazi ukunikela kwingqokelela yakhe.",
+    		"ItemGone": "Loo nto ayisekho kuluhlu.",
+    		"ItemTaken": "Omnye umntu sele eyithathile: {{item}}",
+    		"ChooseAtLeast": "Khetha ubuncinane izinto ezingaka: {{count}}",
+    		"RsvpFirst": "Qala uthi uyeza.",
+    		"bring": {
+    			"Title": "Izinto zokuphatha",
+    			"MinPerPerson": "Undwendwe ngalunye luzisa ubuncinane",
+    			"AllowGuestItems": "Iindwendwe zinokongeza izinto",
+    			"Items": "Into enye kumgca. Yongeza u-x2 ukucela ezimbini.",
+    			"Choose": "Khetha oza kukuzisa",
+    			"Note": "Luhlobo luni? (ukuba uyafuna)",
+    			"AddOwn": "Enye into oza kuyizisa",
+    			"Count": "{{claimed}} kwezi-{{howMany}}",
+    			"Full": "Ithathiwe"
+    		},
+    		"fundraise": {
+    			"Title": "Ukuqokelelwa kwemali",
+    			"Goal": "Usukelwano ngeekhredithi",
+    			"Purpose": "Yeyantoni?",
+    			"Raised": "Kuqokelelwe iikhredithi eziyi-{{raised}} kwezi-{{goal}}",
+    			"Contribute": "Nikela",
+    			"Amount": "Iikhredithi",
+    			"Confirm": "Unike umamkeli-ndwendwe iikhredithi eziyi-{{amount}}?",
+    			"Yours": "Unikele ngeekhredithi eziyi-{{amount}}",
+    			"Balance": "Uneekhredithi eziyi-{{balance}}"
+    		}
+    	},
         "preview": {
             "EventComposerDialogTitle": "Cwangcisa uMnyhadala oMtsha"
         },
         "tool": {
+        	"rsvpMessage": {
+        		"Title": "Umyalezo wakho",
+        		"Prompt": "Uzisa ntoni? Okanye shiyela abanye inqaku.",
+        		"Placeholder": "umz. Ndiza kuzisa isimuncumuncu",
+        		"Save": "Gcina",
+        		"Add": "Yongeza umyalezo",
+        		"Edit": "Hlela"
+        	},
             "HostedBy": "Ibanjwe ngu {{name}}",
             "Name": "Igama",
             "AreYouIn": "Uyangena?",
@@ -127,6 +204,9 @@
             "WebRTCEnded": "I-Teleconference iphelile"
         },
         "composer": {
+        	"Locks": "Ezi azizutshintsha",
+        	"Addons": "Izongezo",
+        	"AskRsvpMessage": "Cela umyalezo xa abantu bephendula",
             "SetLocation": "Seta Indawo yam",
             "SetInfoLink": "Cwangcisa unxulumaniso kulwazi olongezelelweyo",
             "ChooseAvailability": "Khetha iNkonzo ekhoyo",
@@ -252,6 +332,8 @@
         "confirmNo": "Hayi"
     },
     "notifications": {
+    	"EventChanged": "Iinkcukacha zitshintshile: {{{stream.fields.title}}}",
+    	"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" isusiwe kuluhlu lwe-{{{call 'message.getInstruction' 'eventTitle'}}}",
         "EventActivityIn": "Umsebenzi wesiganeko kwi {{{stream.fields.title}}}",
         "RecurringRulesChanged": "Imigaqo eqhubekayo itshintshiwe yomsitho {{{call 'message.getInstruction' 'eventTitle'}}}",
         "ManageEmailSubscriptions": "lawula imirhumo yakho ye-imeyile",

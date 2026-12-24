@@ -46,6 +46,75 @@
 		"Sat": "e shtun\u00eb"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Ndrysho",
+			"Save": "Ruaj",
+			"Cancel": "Anulo",
+			"Change": "Ndrysho",
+			"ConfirmTitle": "T\u00eb njoftohen t\u00eb ftuarit?",
+			"Confirm": "Do t\u00eb njoftohen {{count}} persona.",
+			"ConfirmOne": "Do t\u00eb njoftohet 1 person.",
+			"Locked": "Nikoqiri premtoi se kjo nuk do t\u00eb ndryshoj\u00eb: {{section}}",
+			"BadCapacity": "Maksimumi duhet t\u00eb jet\u00eb m\u00eb i madh se minimumi dhe t\u00eb pakt\u00ebn sa {{going}} personat q\u00eb po vijn\u00eb.",
+			"Start": "Fillon",
+			"Hours": "Or\u00eb",
+			"Minutes": "Minuta",
+			"Min": "Minimumi",
+			"Max": "Maksimumi",
+			"Link": "Lidhje",
+			"InfoLink": "Lidhja e informacionit t\u00eb eventit",
+			"TicketsLink": "Lidhja e biletave",
+			"HostTools": "Ndrysho k\u00ebt\u00eb event",
+			"LockMore": "Premto t\u00eb mos ndryshosh",
+			"Reconfirm": "Koha ose vendi ndryshoi. A do t\u00eb vini ende?",
+			"StillComing": "Po, do t\u00eb vij",
+			"CantCome": "Jo, nuk mundem",
+			"sections": {
+				"time": "Koha",
+				"location": "Vendndodhja",
+				"online": "Lidhje online",
+				"links": "Lidhjet p\u00ebr informacion dhe bileta",
+				"capacity": "Madh\u00ebsia e grupit",
+				"title": "Titulli",
+				"description": "P\u00ebrshkrimi"
+			}
+		},
+		"extensions": {
+			"Add": "Shto",
+			"Settings": "Cil\u00ebsimet",
+			"TurnOff": "\u00c7aktivizo",
+			"TurnOffConfirm": "T\u00eb \u00e7aktivizohet? Zgjedhjet e t\u00eb ftuarve do t\u00eb hiqen dhe kontributet do t\u00eb kthehen.",
+			"BadItems": "Sh\u00ebnoni nga 1 deri n\u00eb {{max}} artikuj.",
+			"BadGoal": "Vendosni nj\u00eb synim n\u00eb kredite.",
+			"BadAmount": "Vendosni sa kredite do t\u00eb jepni.",
+			"HostCannotContribute": "Nikoqiri nuk mund t\u00eb kontribuoj\u00eb n\u00eb mbledhjen e vet.",
+			"ItemGone": "Ai artikull nuk \u00ebsht\u00eb m\u00eb n\u00eb list\u00eb.",
+			"ItemTaken": "Dikush tjet\u00ebr e ka marr\u00eb: {{item}}",
+			"ChooseAtLeast": "Zgjidhni t\u00eb pakt\u00ebn kaq artikuj: {{count}}",
+			"RsvpFirst": "Konfirmoni s\u00eb pari se do t\u00eb vini.",
+			"bring": {
+				"Title": "Gj\u00ebra p\u00ebr t\u00eb sjell\u00eb",
+				"MinPerPerson": "\u00c7do i ftuar sjell t\u00eb pakt\u00ebn",
+				"AllowGuestItems": "T\u00eb ftuarit mund t\u00eb shtojn\u00eb artikuj",
+				"Items": "Nj\u00eb artikull p\u00ebr rresht. Shtoni x2 p\u00ebr t\u00eb k\u00ebrkuar dy.",
+				"Choose": "Zgjidhni \u00e7far\u00eb do t\u00eb sillni",
+				"Note": "\u00c7far\u00eb lloji? (opsionale)",
+				"AddOwn": "Di\u00e7ka tjet\u00ebr q\u00eb do t\u00eb sillni",
+				"Count": "{{claimed}} nga {{howMany}}",
+				"Full": "E z\u00ebn\u00eb"
+			},
+			"fundraise": {
+				"Title": "Mbledhje fondesh",
+				"Goal": "Synimi n\u00eb kredite",
+				"Purpose": "P\u00ebr \u00e7far\u00eb \u00ebsht\u00eb?",
+				"Raised": "{{raised}} nga {{goal}} kredite t\u00eb mbledhura",
+				"Contribute": "Kontribuo",
+				"Amount": "Kredite",
+				"Confirm": "T'i jepni nikoqirit {{amount}} kredite?",
+				"Yours": "Dhat\u00eb {{amount}} kredite",
+				"Balance": "Keni {{balance}} kredite"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Planifikoni nj\u00eb ngjarje t\u00eb re"
 		},
@@ -141,10 +210,21 @@
 			"updateTeleconference": "P\u00ebrdit\u00ebsoni Telekonferenc\u00ebn",
 			"CancelRequest": "K\u00ebrkes\u00eb p\u00ebr Anulo",
 			"Join": "Bashkohu",
+			"rsvpMessage": {
+				"Title": "Mesazhi juaj",
+				"Prompt": "\u00c7far\u00eb do t\u00eb sillni? Ose lini nj\u00eb sh\u00ebnim p\u00ebr t\u00eb tjer\u00ebt.",
+				"Placeholder": "p.sh. Do t\u00eb sjell \u00ebmb\u00eblsir\u00ebn",
+				"Save": "Ruaj",
+				"Add": "Shto nj\u00eb mesazh",
+				"Edit": "Ndrysho"
+			},
 			"Close": "Mbyll",
 			"NotGoing": "Nuk po shkoj"
 		},
 		"composer": {
+			"Locks": "K\u00ebto nuk do t\u00eb ndryshojn\u00eb",
+			"Addons": "Shtesa",
+			"AskRsvpMessage": "K\u00ebrko nj\u00eb mesazh kur njer\u00ebzit konfirmojn\u00eb",
 			"SetLocation": "Cakto vendndodhjen time",
 			"ChooseActivity": "Zgjidhni nj\u00eb aktivitet",
 			"ChoosePublisher": "Zgjidhni Publisher",
@@ -237,6 +317,8 @@
 		"UserAlreadyCheckedIn": "{{1}} tashm\u00eb \u00ebsht\u00eb regjistruar nga {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "Detajet ndryshuan: {{{stream.fields.title}}}",
+		"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" u hoq nga lista p\u00ebr {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Aktiviteti i ngjarjeve n\u00eb {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Rregullat e p\u00ebrs\u00ebritura ndryshuan p\u00ebr ngjarjen {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "menaxhoni abonimet tuaja me email",

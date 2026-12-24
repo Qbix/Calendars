@@ -229,6 +229,10 @@ Q.Tool.define("Calendars/event/composer", function(options) {
 			return;
 		}
 
+		if (!tool.element.querySelector('.Calendars_event_composer_extras')) {
+			tool._addExtras();
+		}
+
 		tool.$composer = tool.$('.Calendars_event_composer').plugin('Q/placeholders');
 		tool.$composer.children().not(':first-child').css({
 			'opacity': 0.2,
@@ -486,6 +490,27 @@ Q.Tool.define("Calendars/event/composer", function(options) {
 				peopleMax: tool.$('input[name=peopleMax]').val()
 			};
 
+			if (tool.$('input[name=askRsvpMessage]').prop('checked')) {
+				fields.askRsvpMessage = true;
+			}
+
+			var locks = tool.$('input[name=lockedFields]:checked').map(function () {
+				return this.value;
+			}).get();
+			if (locks.length) {
+				fields.lockedFields = locks.join(',');
+			}
+
+			var extensions = {};
+			Q.each(tool.extensionForms, function (name, form) {
+				if (tool.$('input[name=extension][value="' + name + '"]').prop('checked')) {
+					extensions[name] = form.getValue();
+				}
+			});
+			if (!Q.isEmpty(extensions)) {
+				fields.extensions = JSON.stringify(extensions);
+			}
+
 			// set local time zone
 			var intl = Q.Intl.calendar();
 			if (intl.timeZone) {
@@ -611,6 +636,52 @@ Q.Tool.define("Calendars/event/composer", function(options) {
 			});
 		}
 	},
+	/**
+	 * Add the "will not change" checkboxes and the add-ons to the composer
+	 */
+	_addExtras: function () {
+		var tool = this;
+		var $extras = $('<div class="Calendars_event_composer_extras">')
+			.appendTo(tool.$('.Calendars_event_composer_privacy'));
+		tool.extensionForms = {};
+		Q.addScript('{{Calendars}}/js/extensions.js', function () {
+			var E = Q.Calendars.Extensions;
+			E.text(function (text) {
+				var $locks = $('<fieldset class="Calendars_composer_locks">')
+					.append($('<legend>').text(text.composer.Locks)).appendTo($extras);
+				['time', 'location', 'online', 'links', 'capacity', 'title', 'description']
+				.forEach(function (section) {
+					$locks.append($('<label class="Calendars_check">').append(
+						$('<input type="checkbox" name="lockedFields">').val(section),
+						$('<span>').text(text.edit.sections[section])
+					));
+				});
+				var available = Q.getObject('Calendars.Event.extensions', Q) || {};
+				if (Q.isEmpty(available)) {
+					return;
+				}
+				var $addons = $('<fieldset class="Calendars_composer_addons">')
+					.append($('<legend>').text(text.composer.Addons)).appendTo($extras);
+				Q.each(available, function (name) {
+					var short = name.split('/').pop();
+					var form = E.form(name, null, text);
+					var $check = $('<input type="checkbox" name="extension">').val(name);
+					form.element.prop('hidden', true);
+					$check.on('change', function () {
+						form.element.prop('hidden', !this.checked);
+					});
+					tool.extensionForms[name] = form;
+					$addons.append(
+						$('<label class="Calendars_check">').append(
+							$check, $('<span>').text(text.extensions[short].Title)
+						),
+						form.element
+					);
+				});
+			});
+		});
+	},
+
 	prepareSteps: function () {
 		var tool = this;
 		var steps = [];

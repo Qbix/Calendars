@@ -46,6 +46,75 @@
 		"Sat": "lauantaina"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Muokkaa",
+			"Save": "Tallenna",
+			"Cancel": "Peruuta",
+			"Change": "Muuta",
+			"ConfirmTitle": "Ilmoitetaanko vieraille?",
+			"Confirm": "T\u00e4st\u00e4 ilmoitetaan {{count}} henkil\u00f6lle.",
+			"ConfirmOne": "T\u00e4st\u00e4 ilmoitetaan 1 henkil\u00f6lle.",
+			"Locked": "Is\u00e4nt\u00e4 lupasi, ettei t\u00e4m\u00e4 muutu: {{section}}",
+			"BadCapacity": "Enimm\u00e4ism\u00e4\u00e4r\u00e4n on oltava v\u00e4himm\u00e4ism\u00e4\u00e4r\u00e4\u00e4 suurempi ja v\u00e4hint\u00e4\u00e4n jo tulijoiden m\u00e4\u00e4r\u00e4 ({{going}}).",
+			"Start": "Alkaa",
+			"Hours": "Tunnit",
+			"Minutes": "Minuutit",
+			"Min": "V\u00e4hint\u00e4\u00e4n",
+			"Max": "Enint\u00e4\u00e4n",
+			"Link": "Linkki",
+			"InfoLink": "Tapahtuman tietolinkki",
+			"TicketsLink": "Lippulinkki",
+			"HostTools": "Muuta tapahtumaa",
+			"LockMore": "Lupaa olla muuttamatta",
+			"Reconfirm": "Aika tai paikka muuttui. Oletko yh\u00e4 tulossa?",
+			"StillComing": "Kyll\u00e4, tulen yh\u00e4",
+			"CantCome": "En p\u00e4\u00e4se",
+			"sections": {
+				"time": "Aika",
+				"location": "Paikka",
+				"online": "Verkkolinkki",
+				"links": "Tieto- ja lippulinkit",
+				"capacity": "Ryhm\u00e4n koko",
+				"title": "Otsikko",
+				"description": "Kuvaus"
+			}
+		},
+		"extensions": {
+			"Add": "Lis\u00e4\u00e4",
+			"Settings": "Asetukset",
+			"TurnOff": "Poista k\u00e4yt\u00f6st\u00e4",
+			"TurnOffConfirm": "Poistetaanko k\u00e4yt\u00f6st\u00e4? Vieraiden valinnat poistetaan ja maksut palautetaan.",
+			"BadItems": "Luettele 1\u2013{{max}} asiaa.",
+			"BadGoal": "Anna tavoite krediittein\u00e4.",
+			"BadAmount": "Anna krediittien m\u00e4\u00e4r\u00e4.",
+			"HostCannotContribute": "Is\u00e4nt\u00e4 ei voi osallistua omaan ker\u00e4ykseens\u00e4.",
+			"ItemGone": "T\u00e4t\u00e4 kohtaa ei ole en\u00e4\u00e4 listalla.",
+			"ItemTaken": "Joku muu otti jo: {{item}}",
+			"ChooseAtLeast": "Valitse v\u00e4hint\u00e4\u00e4n n\u00e4in monta asiaa: {{count}}",
+			"RsvpFirst": "Ilmoita ensin, ett\u00e4 tulet.",
+			"bring": {
+				"Title": "Tuotavat asiat",
+				"MinPerPerson": "Jokainen vieras tuo v\u00e4hint\u00e4\u00e4n",
+				"AllowGuestItems": "Vieraat voivat lis\u00e4t\u00e4 kohtia",
+				"Items": "Yksi asia rivi\u00e4 kohti. Lis\u00e4\u00e4 x2, jos haluat kaksi.",
+				"Choose": "Valitse, mit\u00e4 tuot",
+				"Note": "Millaista? (valinnainen)",
+				"AddOwn": "Jotain muuta, mit\u00e4 tuot",
+				"Count": "{{claimed}}/{{howMany}}",
+				"Full": "Varattu"
+			},
+			"fundraise": {
+				"Title": "Ker\u00e4ys",
+				"Goal": "Tavoite krediittein\u00e4",
+				"Purpose": "Mihin se menee?",
+				"Raised": "{{raised}}/{{goal}} krediitti\u00e4 ker\u00e4tty",
+				"Contribute": "Osallistu",
+				"Amount": "Krediitit",
+				"Confirm": "Annetaanko is\u00e4nn\u00e4lle {{amount}} krediitti\u00e4?",
+				"Yours": "Annoit {{amount}} krediitti\u00e4",
+				"Balance": "Sinulla on {{balance}} krediitti\u00e4"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Suunnittele uusi tapahtuma"
 		},
@@ -140,10 +209,21 @@
 			"updateTeleconference": "P\u00e4ivit\u00e4 puhelinkonferenssi",
 			"CancelRequest": "Peruuta pyynt\u00f6",
 			"Join": "Liity",
+			"rsvpMessage": {
+				"Title": "Viestisi",
+				"Prompt": "Mit\u00e4 tuot? Tai j\u00e4t\u00e4 viesti muille.",
+				"Placeholder": "esim. Tuon j\u00e4lkiruoan",
+				"Save": "Tallenna",
+				"Add": "Lis\u00e4\u00e4 viesti",
+				"Edit": "Muokkaa"
+			},
 			"Close": "L\u00e4hell\u00e4",
 			"NotGoing": "Ei mene"
 		},
 		"composer": {
+			"Locks": "N\u00e4m\u00e4 eiv\u00e4t muutu",
+			"Addons": "Lis\u00e4osat",
+			"AskRsvpMessage": "Pyyd\u00e4 viesti ilmoittautumisen yhteydess\u00e4",
 			"SetLocation": "Aseta Oma sijainti",
 			"SetInfoLink": "Aseta linkki lis\u00e4tietoihin",
 			"ChooseAvailability": "Valitse saatavilla oleva palvelu",
@@ -271,6 +351,8 @@
 		"UserAlreadyCheckedIn": "{{1}} on jo kirjautunut sis\u00e4\u00e4n {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "Tiedot muuttuivat: {{{stream.fields.title}}}",
+		"ItemRemoved": "\u201d{{{call 'message.getInstruction' 'item'}}}\u201d poistettiin listalta: {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Tapahtumatoiminta vuonna {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Tapahtuman {{{call 'message.getInstruction' 'eventTitle'}}} toistuvia s\u00e4\u00e4nt\u00f6j\u00e4 muutettu",
 		"ManageEmailSubscriptions": "hallita s\u00e4hk\u00f6postitilauksiasi",

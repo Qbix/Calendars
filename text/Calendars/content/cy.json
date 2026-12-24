@@ -46,6 +46,75 @@
 		"Sat": "dydd Sadwrn"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Golygu",
+			"Save": "Cadw",
+			"Cancel": "Canslo",
+			"Change": "Newid",
+			"ConfirmTitle": "Rhoi gwybod i westeion?",
+			"Confirm": "Bydd hyn yn rhoi gwybod i {{count}} o bobl.",
+			"ConfirmOne": "Bydd hyn yn rhoi gwybod i 1 person.",
+			"Locked": "Addawodd y gwesteiwr na fydd hyn yn newid: {{section}}",
+			"BadCapacity": "Rhaid i'r uchafswm fod yn fwy na'r isafswm, ac o leiaf y {{going}} sy'n dod eisoes.",
+			"Start": "Yn dechrau",
+			"Hours": "Oriau",
+			"Minutes": "Munudau",
+			"Min": "Isafswm",
+			"Max": "Uchafswm",
+			"Link": "Dolen",
+			"InfoLink": "Dolen gwybodaeth y digwyddiad",
+			"TicketsLink": "Dolen tocynnau",
+			"HostTools": "Newid y digwyddiad hwn",
+			"LockMore": "Addo peidio \u00e2 newid",
+			"Reconfirm": "Newidiodd yr amser neu'r lle. Ydych chi'n dal i ddod?",
+			"StillComing": "Ydw, dal i ddod",
+			"CantCome": "Na, alla i ddim",
+			"sections": {
+				"time": "Amser",
+				"location": "Lleoliad",
+				"online": "Dolen ar-lein",
+				"links": "Dolenni gwybodaeth a thocynnau",
+				"capacity": "Maint y gr\u0175p",
+				"title": "Teitl",
+				"description": "Disgrifiad"
+			}
+		},
+		"extensions": {
+			"Add": "Ychwanegu",
+			"Settings": "Gosodiadau",
+			"TurnOff": "Diffodd",
+			"TurnOffConfirm": "Diffodd hwn? Caiff dewisiadau gwesteion eu tynnu a'r cyfraniadau eu dychwelyd.",
+			"BadItems": "Rhestrwch rhwng 1 a {{max}} eitem.",
+			"BadGoal": "Rhowch nod mewn credydau.",
+			"BadAmount": "Rhowch faint o gredydau i'w rhoi.",
+			"HostCannotContribute": "Ni all y gwesteiwr gyfrannu at ei gronfa ei hun.",
+			"ItemGone": "Nid yw'r eitem honno ar y rhestr bellach.",
+			"ItemTaken": "Mae rhywun arall eisoes wedi'i chymryd: {{item}}",
+			"ChooseAtLeast": "Dewiswch o leiaf y nifer hwn o eitemau: {{count}}",
+			"RsvpFirst": "Dywedwch eich bod yn dod yn gyntaf.",
+			"bring": {
+				"Title": "Pethau i ddod gyda chi",
+				"MinPerPerson": "Mae pob gwestai yn dod ag o leiaf",
+				"AllowGuestItems": "Gall gwesteion ychwanegu eitemau",
+				"Items": "Un eitem i bob llinell. Ychwanegwch x2 i ofyn am ddau.",
+				"Choose": "Dewiswch beth fyddwch yn ei ddod",
+				"Note": "Pa fath? (dewisol)",
+				"AddOwn": "Rhywbeth arall y byddwch yn ei ddod",
+				"Count": "{{claimed}} o {{howMany}}",
+				"Full": "Wedi'i gymryd"
+			},
+			"fundraise": {
+				"Title": "Codi arian",
+				"Goal": "Nod mewn credydau",
+				"Purpose": "Beth yw ei ddiben?",
+				"Raised": "Codwyd {{raised}} o {{goal}} credyd",
+				"Contribute": "Cyfrannu",
+				"Amount": "Credydau",
+				"Confirm": "Rhoi {{amount}} credyd i'r gwesteiwr?",
+				"Yours": "Rhoesoch {{amount}} credyd",
+				"Balance": "Mae gennych {{balance}} credyd"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Cynllunio Digwyddiad Newydd"
 		},
@@ -140,10 +209,21 @@
 			"updateTeleconference": "Diweddaru Telegynhadledd",
 			"CancelRequest": "Canslo Cais",
 			"Join": "Ymunwch",
+			"rsvpMessage": {
+				"Title": "Eich neges",
+				"Prompt": "Beth fyddwch yn ei ddod? Neu gadewch nodyn i'r lleill.",
+				"Placeholder": "e.e. Fe ddof \u00e2 phwdin",
+				"Save": "Cadw",
+				"Add": "Ychwanegu neges",
+				"Edit": "Golygu"
+			},
 			"Close": "Cau",
 			"NotGoing": "Ddim yn Mynd"
 		},
 		"composer": {
+			"Locks": "Ni fydd y rhain yn newid",
+			"Addons": "Ychwanegion",
+			"AskRsvpMessage": "Gofyn am neges pan fydd pobl yn ateb",
 			"SetLocation": "Gosod Fy Lleoliad",
 			"SetInfoLink": "Gosod Dolen i wybodaeth ychwanegol",
 			"ChooseAvailability": "Dewiswch y Gwasanaeth sydd ar Gael",
@@ -271,6 +351,8 @@
 		"UserAlreadyCheckedIn": "{{1}} eisoes wedi cael ei gofrestru gan {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "Newidiodd y manylion: {{{stream.fields.title}}}",
+		"ItemRemoved": "Tynnwyd \"{{{call 'message.getInstruction' 'item'}}}\" o'r rhestr ar gyfer {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Gweithgarwch digwyddiad yn {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Newidiwyd rheolau cylchol ar gyfer digwyddiad {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "rheoli eich tanysgrifiadau e-bost",

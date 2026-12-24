@@ -46,6 +46,75 @@
 		"Sat": "dissabte"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Edita",
+			"Save": "Desa",
+			"Cancel": "Cancel\u00b7la",
+			"Change": "Canvia",
+			"ConfirmTitle": "Avisar els convidats?",
+			"Confirm": "S'avisar\u00e0 {{count}} persones.",
+			"ConfirmOne": "S'avisar\u00e0 1 persona.",
+			"Locked": "L'amfitri\u00f3 va prometre que aix\u00f2 no canviar\u00e0: {{section}}",
+			"BadCapacity": "El m\u00e0xim ha de ser superior al m\u00ednim i, com a m\u00ednim, les {{going}} persones que ja hi van.",
+			"Start": "Comen\u00e7a",
+			"Hours": "Hores",
+			"Minutes": "Minuts",
+			"Min": "M\u00ednim",
+			"Max": "M\u00e0xim",
+			"Link": "Enlla\u00e7",
+			"InfoLink": "Enlla\u00e7 d'informaci\u00f3 de l'esdeveniment",
+			"TicketsLink": "Enlla\u00e7 d'entrades",
+			"HostTools": "Canvia aquest esdeveniment",
+			"LockMore": "Promet no canviar-ho",
+			"Reconfirm": "Ha canviat l'hora o el lloc. Encara hi vindr\u00e0s?",
+			"StillComing": "S\u00ed, encara hi vinc",
+			"CantCome": "No, no puc",
+			"sections": {
+				"time": "Hora",
+				"location": "Ubicaci\u00f3",
+				"online": "Enlla\u00e7 en l\u00ednia",
+				"links": "Enlla\u00e7os d'informaci\u00f3 i entrades",
+				"capacity": "Mida del grup",
+				"title": "T\u00edtol",
+				"description": "Descripci\u00f3"
+			}
+		},
+		"extensions": {
+			"Add": "Afegeix",
+			"Settings": "Configuraci\u00f3",
+			"TurnOff": "Desactiva",
+			"TurnOffConfirm": "Desactivar-ho? S'eliminaran les eleccions dels convidats i es retornaran les aportacions.",
+			"BadItems": "Indica entre 1 i {{max}} elements.",
+			"BadGoal": "Introdueix un objectiu en cr\u00e8dits.",
+			"BadAmount": "Introdueix quants cr\u00e8dits vols donar.",
+			"HostCannotContribute": "L'amfitri\u00f3 no pot aportar a la seva pr\u00f2pia recaptaci\u00f3.",
+			"ItemGone": "Aquest element ja no \u00e9s a la llista.",
+			"ItemTaken": "Alg\u00fa altre ja ho ha agafat: {{item}}",
+			"ChooseAtLeast": "Tria com a m\u00ednim aquest nombre d'elements: {{count}}",
+			"RsvpFirst": "Primer confirma que hi vindr\u00e0s.",
+			"bring": {
+				"Title": "Coses per portar",
+				"MinPerPerson": "Cada convidat porta com a m\u00ednim",
+				"AllowGuestItems": "Els convidats poden afegir elements",
+				"Items": "Un element per l\u00ednia. Afegeix x2 per demanar-ne dos.",
+				"Choose": "Tria qu\u00e8 portar\u00e0s",
+				"Note": "Quin tipus? (opcional)",
+				"AddOwn": "Alguna altra cosa que portar\u00e0s",
+				"Count": "{{claimed}} de {{howMany}}",
+				"Full": "Agafat"
+			},
+			"fundraise": {
+				"Title": "Recaptaci\u00f3",
+				"Goal": "Objectiu en cr\u00e8dits",
+				"Purpose": "Per a qu\u00e8 \u00e9s?",
+				"Raised": "{{raised}} de {{goal}} cr\u00e8dits recaptats",
+				"Contribute": "Aporta",
+				"Amount": "Cr\u00e8dits",
+				"Confirm": "Donar {{amount}} cr\u00e8dits a l'amfitri\u00f3?",
+				"Yours": "Has donat {{amount}} cr\u00e8dits",
+				"Balance": "Tens {{balance}} cr\u00e8dits"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Planifica un nou esdeveniment"
 		},
@@ -141,10 +210,21 @@
 			"updateTeleconference": "Actualitzaci\u00f3 de la teleconfer\u00e8ncia",
 			"CancelRequest": "Cancel\u00b7la la sol\u00b7licitud",
 			"Join": "Uneix-te",
+			"rsvpMessage": {
+				"Title": "El teu missatge",
+				"Prompt": "Qu\u00e8 portar\u00e0s? O deixa una nota per als altres.",
+				"Placeholder": "p. ex. Portar\u00e9 les postres",
+				"Save": "Desa",
+				"Add": "Afegeix un missatge",
+				"Edit": "Edita"
+			},
 			"Close": "Tanca",
 			"NotGoing": "No hi anir\u00e9"
 		},
 		"composer": {
+			"Locks": "Aix\u00f2 no canviar\u00e0",
+			"Addons": "Complements",
+			"AskRsvpMessage": "Demana un missatge quan la gent confirmi",
 			"SetLocation": "Estableix la meva ubicaci\u00f3",
 			"ChooseActivity": "Trieu una activitat",
 			"ChoosePublisher": "Trieu Editor",
@@ -237,6 +317,8 @@
 		"UserAlreadyCheckedIn": "{{1}} ja ha estat registrat per {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "Han canviat els detalls: {{{stream.fields.title}}}",
+		"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" s'ha tret de la llista de {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Activitat de l&#39;esdeveniment a {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "S&#39;han canviat les regles recurrents per a l&#39;esdeveniment {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "gestionar les vostres subscripcions de correu electr\u00f2nic",

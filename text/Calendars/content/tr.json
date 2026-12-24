@@ -46,6 +46,75 @@
 		"Sat": "Cumartesi"
 	},
 	"event": {
+		"edit": {
+			"Edit": "D\u00fczenle",
+			"Save": "Kaydet",
+			"Cancel": "\u0130ptal",
+			"Change": "De\u011fi\u015ftir",
+			"ConfirmTitle": "Konuklara bildirilsin mi?",
+			"Confirm": "{{count}} ki\u015fiye bildirilecek.",
+			"ConfirmOne": "1 ki\u015fiye bildirilecek.",
+			"Locked": "Ev sahibi bunun de\u011fi\u015fmeyece\u011fine s\u00f6z verdi: {{section}}",
+			"BadCapacity": "\u00dcst s\u0131n\u0131r alt s\u0131n\u0131rdan b\u00fcy\u00fck olmal\u0131 ve en az kat\u0131lacak {{going}} ki\u015fiyi kapsamal\u0131.",
+			"Start": "Ba\u015flang\u0131\u00e7",
+			"Hours": "Saat",
+			"Minutes": "Dakika",
+			"Min": "En az",
+			"Max": "En \u00e7ok",
+			"Link": "Ba\u011flant\u0131",
+			"InfoLink": "Etkinlik bilgi ba\u011flant\u0131s\u0131",
+			"TicketsLink": "Bilet ba\u011flant\u0131s\u0131",
+			"HostTools": "Etkinli\u011fi de\u011fi\u015ftir",
+			"LockMore": "De\u011fi\u015fmeyece\u011fine s\u00f6z ver",
+			"Reconfirm": "Saat veya yer de\u011fi\u015fti. H\u00e2l\u00e2 geliyor musunuz?",
+			"StillComing": "Evet, geliyorum",
+			"CantCome": "Hay\u0131r, gelemem",
+			"sections": {
+				"time": "Zaman",
+				"location": "Konum",
+				"online": "\u00c7evrim i\u00e7i ba\u011flant\u0131",
+				"links": "Bilgi ve bilet ba\u011flant\u0131lar\u0131",
+				"capacity": "Grup b\u00fcy\u00fckl\u00fc\u011f\u00fc",
+				"title": "Ba\u015fl\u0131k",
+				"description": "A\u00e7\u0131klama"
+			}
+		},
+		"extensions": {
+			"Add": "Ekle",
+			"Settings": "Ayarlar",
+			"TurnOff": "Kapat",
+			"TurnOffConfirm": "Kapat\u0131ls\u0131n m\u0131? Konuklar\u0131n se\u00e7imleri silinecek ve katk\u0131lar iade edilecek.",
+			"BadItems": "1 ile {{max}} aras\u0131nda madde yaz\u0131n.",
+			"BadGoal": "Kredi olarak bir hedef girin.",
+			"BadAmount": "Ka\u00e7 kredi verece\u011finizi girin.",
+			"HostCannotContribute": "Ev sahibi kendi ba\u011f\u0131\u015f toplamas\u0131na katk\u0131da bulunamaz.",
+			"ItemGone": "Bu madde art\u0131k listede de\u011fil.",
+			"ItemTaken": "Ba\u015fkas\u0131 \u00e7oktan ald\u0131: {{item}}",
+			"ChooseAtLeast": "En az bu kadar madde se\u00e7in: {{count}}",
+			"RsvpFirst": "\u00d6nce gelece\u011finizi belirtin.",
+			"bring": {
+				"Title": "Getirilecekler",
+				"MinPerPerson": "Her konuk en az \u015fu kadar getirir",
+				"AllowGuestItems": "Konuklar madde ekleyebilir",
+				"Items": "Her sat\u0131ra bir madde. \u0130ki tane i\u00e7in x2 ekleyin.",
+				"Choose": "Ne getirece\u011finizi se\u00e7in",
+				"Note": "Hangi \u00e7e\u015fit? (iste\u011fe ba\u011fl\u0131)",
+				"AddOwn": "Getirece\u011finiz ba\u015fka bir \u015fey",
+				"Count": "{{claimed}} / {{howMany}}",
+				"Full": "Al\u0131nd\u0131"
+			},
+			"fundraise": {
+				"Title": "Ba\u011f\u0131\u015f toplama",
+				"Goal": "Kredi hedefi",
+				"Purpose": "Ne i\u00e7in?",
+				"Raised": "{{goal}} kredinin {{raised}} kadar\u0131 topland\u0131",
+				"Contribute": "Katk\u0131da bulun",
+				"Amount": "Kredi",
+				"Confirm": "Ev sahibine {{amount}} kredi verilsin mi?",
+				"Yours": "{{amount}} kredi verdiniz",
+				"Balance": "{{balance}} krediniz var"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Yeni Etkinlik Planla"
 		},
@@ -140,10 +209,21 @@
 			"updateTeleconference": "Telekonferans G\u00fcncellemesi",
 			"CancelRequest": "\u0130ptal Talebi",
 			"Join": "Kat\u0131lmak",
+			"rsvpMessage": {
+				"Title": "Mesaj\u0131n\u0131z",
+				"Prompt": "Ne getiriyorsunuz? Ya da di\u011ferlerine bir not b\u0131rak\u0131n.",
+				"Placeholder": "\u00f6r. Tatl\u0131 getirece\u011fim",
+				"Save": "Kaydet",
+				"Add": "Mesaj ekle",
+				"Edit": "D\u00fczenle"
+			},
 			"Close": "Kapal\u0131",
 			"NotGoing": "Gitmiyorum"
 		},
 		"composer": {
+			"Locks": "Bunlar de\u011fi\u015fmeyecek",
+			"Addons": "Ek \u00f6zellikler",
+			"AskRsvpMessage": "Kat\u0131l\u0131m yan\u0131t\u0131nda mesaj iste",
 			"SetLocation": "Konumumu Ayarla",
 			"SetInfoLink": "Ba\u011flant\u0131y\u0131 ek bilgilere ayarla",
 			"ChooseAvailability": "Mevcut Hizmeti Se\u00e7in",
@@ -271,6 +351,8 @@
 		"UserAlreadyCheckedIn": "{{2}} taraf\u0131ndan {{1}} zaten giri\u015f yapm\u0131\u015ft\u0131!"
 	},
 	"notifications": {
+		"EventChanged": "Ayr\u0131nt\u0131lar de\u011fi\u015fti: {{{stream.fields.title}}}",
+		"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\", {{{call 'message.getInstruction' 'eventTitle'}}} listesinden \u00e7\u0131kar\u0131ld\u0131",
 		"EventActivityIn": "{{{stream.fields.title}}} y\u0131l\u0131ndaki etkinlik etkinli\u011fi",
 		"RecurringRulesChanged": "{{{call 'message.getInstruction' 'eventTitle'}}} etkinli\u011fi i\u00e7in yinelenen kurallar de\u011fi\u015fti",
 		"ManageEmailSubscriptions": "e-posta aboneliklerinizi y\u00f6netin",

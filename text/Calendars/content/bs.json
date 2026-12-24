@@ -46,10 +46,87 @@
 		"Sat": "Subota"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Uredi",
+			"Save": "Sa\u010duvaj",
+			"Cancel": "Otka\u017ei",
+			"Change": "Promijeni",
+			"ConfirmTitle": "Obavijestiti goste?",
+			"Confirm": "Obavijest \u0107e dobiti {{count}} osoba.",
+			"ConfirmOne": "Obavijest \u0107e dobiti 1 osoba.",
+			"Locked": "Doma\u0107in je obe\u0107ao da se ovo ne\u0107e mijenjati: {{section}}",
+			"BadCapacity": "Maksimum mora biti ve\u0107i od minimuma i najmanje jednak broju onih koji ve\u0107 dolaze ({{going}}).",
+			"Start": "Po\u010dinje",
+			"Hours": "Sati",
+			"Minutes": "Minute",
+			"Min": "Minimum",
+			"Max": "Maksimum",
+			"Link": "Link",
+			"InfoLink": "Link s informacijama o doga\u0111aju",
+			"TicketsLink": "Link za ulaznice",
+			"HostTools": "Promijeni ovaj doga\u0111aj",
+			"LockMore": "Obe\u0107aj da ne\u0107e\u0161 mijenjati",
+			"Reconfirm": "Vrijeme ili mjesto su promijenjeni. Dolazite li i dalje?",
+			"StillComing": "Da, dolazim",
+			"CantCome": "Ne, ne mogu",
+			"sections": {
+				"time": "Vrijeme",
+				"location": "Lokacija",
+				"online": "Online link",
+				"links": "Linkovi za informacije i ulaznice",
+				"capacity": "Veli\u010dina grupe",
+				"title": "Naslov",
+				"description": "Opis"
+			}
+		},
+		"extensions": {
+			"Add": "Dodaj",
+			"Settings": "Postavke",
+			"TurnOff": "Isklju\u010di",
+			"TurnOffConfirm": "Isklju\u010diti ovo? Izbori gostiju bit \u0107e uklonjeni, a uplate vra\u0107ene.",
+			"BadItems": "Navedite izme\u0111u 1 i {{max}} stavki.",
+			"BadGoal": "Unesite cilj u kreditima.",
+			"BadAmount": "Unesite koliko kredita dajete.",
+			"HostCannotContribute": "Doma\u0107in ne mo\u017ee uplatiti u vlastitu akciju.",
+			"ItemGone": "Ta stavka vi\u0161e nije na popisu.",
+			"ItemTaken": "Neko je to ve\u0107 uzeo: {{item}}",
+			"ChooseAtLeast": "Odaberite barem ovoliko stavki: {{count}}",
+			"RsvpFirst": "Prvo potvrdite da dolazite.",
+			"bring": {
+				"Title": "\u0160ta ponijeti",
+				"MinPerPerson": "Svaki gost donosi najmanje",
+				"AllowGuestItems": "Gosti mogu dodavati stavke",
+				"Items": "Jedna stavka po redu. Dodajte x2 da tra\u017eite dvije.",
+				"Choose": "Odaberite \u0161ta \u0107ete donijeti",
+				"Note": "Koja vrsta? (neobavezno)",
+				"AddOwn": "Jo\u0161 ne\u0161to \u0161to \u0107ete donijeti",
+				"Count": "{{claimed}} od {{howMany}}",
+				"Full": "Zauzeto"
+			},
+			"fundraise": {
+				"Title": "Prikupljanje sredstava",
+				"Goal": "Cilj u kreditima",
+				"Purpose": "Za \u0161ta je namijenjeno?",
+				"Raised": "Prikupljeno {{raised}} od {{goal}} kredita",
+				"Contribute": "Doprinesi",
+				"Amount": "Krediti",
+				"Confirm": "Dati {{amount}} kredita doma\u0107inu?",
+				"Yours": "Dali ste {{amount}} kredita",
+				"Balance": "Imate {{balance}} kredita"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Planirajte novi doga\u0111aj"
 		},
 		"tool": {
+			"rsvpMessage": {
+				"Title": "Va\u0161a poruka",
+				"Prompt": "\u0160ta donosite? Ili ostavite poruku drugima.",
+				"Placeholder": "npr. Donijet \u0107u desert",
+				"Save": "Sa\u010duvaj",
+				"Add": "Dodaj poruku",
+				"Edit": "Uredi"
+			},
 			"HostedBy": "Doma\u0107in {{name}}",
 			"Name": "Ime",
 			"AreYouIn": "Jeste li za?",
@@ -129,6 +206,9 @@
 			"PrepaymentConfirm": "Naplatit \u0107emo nominalnu naknadu od 1 dolara. Dobit \u0107ete odgovaraju\u0107i broj kredita. Ovi krediti \u0107e biti primijenjeni na va\u0161u punu uplatu za doga\u0111aj."
 		},
 		"composer": {
+			"Locks": "Ovo se ne\u0107e mijenjati",
+			"Addons": "Dodaci",
+			"AskRsvpMessage": "Tra\u017eite poruku kada ljudi potvrde dolazak",
 			"SetLocation": "Postavite moju lokaciju",
 			"SetInfoLink": "Postavite Link na dodatne informacije",
 			"ChooseAvailability": "Odaberite Dostupna usluga",
@@ -255,6 +335,8 @@
 		"UserAlreadyCheckedIn": "{{1}} je ve\u0107 prijavljen od strane {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "Detalji su promijenjeni: {{{stream.fields.title}}}",
+		"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" je uklonjeno s popisa za {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Aktivnost doga\u0111aja u {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Pravila koja se ponavljaju promijenjena za doga\u0111aj {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "upravljajte svojim pretplatama na e-po\u0161tu",

@@ -46,6 +46,75 @@
 		"Sat": "laup\u00e4eval"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Muuda",
+			"Save": "Salvesta",
+			"Cancel": "T\u00fchista",
+			"Change": "Muuda",
+			"ConfirmTitle": "Teavitada k\u00fclalisi?",
+			"Confirm": "Teavitatakse {{count}} inimest.",
+			"ConfirmOne": "Teavitatakse 1 inimest.",
+			"Locked": "Korraldaja lubas, et see ei muutu: {{section}}",
+			"BadCapacity": "Maksimum peab olema miinimumist suurem ja v\u00e4hemalt juba tulijate arv ({{going}}).",
+			"Start": "Algus",
+			"Hours": "Tunnid",
+			"Minutes": "Minutid",
+			"Min": "Miinimum",
+			"Max": "Maksimum",
+			"Link": "Link",
+			"InfoLink": "\u00dcrituse info link",
+			"TicketsLink": "Piletilink",
+			"HostTools": "Muuda seda \u00fcritust",
+			"LockMore": "Luba mitte muuta",
+			"Reconfirm": "Aeg v\u00f5i koht muutus. Kas tuled ikka?",
+			"StillComing": "Jah, tulen ikka",
+			"CantCome": "Ei, ma ei saa",
+			"sections": {
+				"time": "Aeg",
+				"location": "Asukoht",
+				"online": "Veebilink",
+				"links": "Info- ja piletilingid",
+				"capacity": "Grupi suurus",
+				"title": "Pealkiri",
+				"description": "Kirjeldus"
+			}
+		},
+		"extensions": {
+			"Add": "Lisa",
+			"Settings": "Seaded",
+			"TurnOff": "L\u00fclita v\u00e4lja",
+			"TurnOffConfirm": "L\u00fclitada v\u00e4lja? K\u00fclaliste valikud eemaldatakse ja panused tagastatakse.",
+			"BadItems": "Loetle 1 kuni {{max}} asja.",
+			"BadGoal": "Sisesta eesm\u00e4rk krediitides.",
+			"BadAmount": "Sisesta, mitu krediiti annad.",
+			"HostCannotContribute": "Korraldaja ei saa oma korjandusse panustada.",
+			"ItemGone": "Seda asja pole enam nimekirjas.",
+			"ItemTaken": "Keegi teine juba v\u00f5ttis: {{item}}",
+			"ChooseAtLeast": "Vali v\u00e4hemalt nii mitu asja: {{count}}",
+			"RsvpFirst": "Kinnita k\u00f5igepealt, et tuled.",
+			"bring": {
+				"Title": "Mida kaasa v\u00f5tta",
+				"MinPerPerson": "Iga k\u00fclaline toob v\u00e4hemalt",
+				"AllowGuestItems": "K\u00fclalised saavad asju lisada",
+				"Items": "\u00dcks asi rea kohta. Kahe k\u00fcsimiseks lisa x2.",
+				"Choose": "Vali, mida tood",
+				"Note": "Mis sorti? (valikuline)",
+				"AddOwn": "Veel midagi, mida tood",
+				"Count": "{{claimed}} / {{howMany}}",
+				"Full": "V\u00f5etud"
+			},
+			"fundraise": {
+				"Title": "Korjandus",
+				"Goal": "Eesm\u00e4rk krediitides",
+				"Purpose": "Milleks see on?",
+				"Raised": "Kogutud {{raised}} / {{goal}} krediiti",
+				"Contribute": "Panusta",
+				"Amount": "Krediidid",
+				"Confirm": "Anda korraldajale {{amount}} krediiti?",
+				"Yours": "Andsid {{amount}} krediiti",
+				"Balance": "Sul on {{balance}} krediiti"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Planeerige uus s\u00fcndmus"
 		},
@@ -140,10 +209,21 @@
 			"updateTeleconference": "Telekonverentsi v\u00e4rskendus",
 			"CancelRequest": "T\u00fchista taotlus",
 			"Join": "Liitu",
+			"rsvpMessage": {
+				"Title": "Sinu s\u00f5num",
+				"Prompt": "Mida sa tood? V\u00f5i j\u00e4ta teistele m\u00e4rkus.",
+				"Placeholder": "nt Toon magustoidu",
+				"Save": "Salvesta",
+				"Add": "Lisa s\u00f5num",
+				"Edit": "Muuda"
+			},
 			"Close": "Sule",
 			"NotGoing": "Ei l\u00e4he"
 		},
 		"composer": {
+			"Locks": "Need ei muutu",
+			"Addons": "Lisad",
+			"AskRsvpMessage": "K\u00fcsi vastamisel inimestelt s\u00f5numit",
 			"SetLocation": "M\u00e4\u00e4ra Minu asukoht",
 			"SetInfoLink": "M\u00e4\u00e4ra link lisateabele",
 			"ChooseAvailability": "Valige Saadaolev teenus",
@@ -271,6 +351,8 @@
 		"UserAlreadyCheckedIn": "{{1}} on juba {{2}} poolt sisse registreerunud!"
 	},
 	"notifications": {
+		"EventChanged": "\u00dcksikasjad muutusid: {{{stream.fields.title}}}",
+		"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" eemaldati \u00fcrituse {{{call 'message.getInstruction' 'eventTitle'}}} nimekirjast",
 		"EventActivityIn": "S\u00fcndmused: {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "S\u00fcndmuse {{{call 'message.getInstruction' 'eventTitle'}}} korduvaid reegleid muudeti",
 		"ManageEmailSubscriptions": "hallata oma e-posti tellimusi",

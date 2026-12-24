@@ -46,6 +46,75 @@
 		"Sat": "sestdiena"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Redi\u0123\u0113t",
+			"Save": "Saglab\u0101t",
+			"Cancel": "Atcelt",
+			"Change": "Main\u012bt",
+			"ConfirmTitle": "Pazi\u0146ot viesiem?",
+			"Confirm": "Pazi\u0146ojumu sa\u0146ems {{count}} cilv\u0113ki.",
+			"ConfirmOne": "Pazi\u0146ojumu sa\u0146ems 1 cilv\u0113ks.",
+			"Locked": "R\u012bkot\u0101js apsol\u012bja, ka tas nemain\u012bsies: {{section}}",
+			"BadCapacity": "Maksimumam j\u0101b\u016bt liel\u0101kam par minimumu un ne maz\u0101kam par jau n\u0101ko\u0161o skaitu ({{going}}).",
+			"Start": "S\u0101kums",
+			"Hours": "Stundas",
+			"Minutes": "Min\u016btes",
+			"Min": "Minimums",
+			"Max": "Maksimums",
+			"Link": "Saite",
+			"InfoLink": "Pas\u0101kuma inform\u0101cijas saite",
+			"TicketsLink": "Bi\u013ce\u0161u saite",
+			"HostTools": "Main\u012bt \u0161o pas\u0101kumu",
+			"LockMore": "Apsol\u012bt nemain\u012bt",
+			"Reconfirm": "Main\u012bjies laiks vai vieta. Vai joproj\u0101m n\u0101ksiet?",
+			"StillComing": "J\u0101, n\u0101k\u0161u",
+			"CantCome": "N\u0113, netieku",
+			"sections": {
+				"time": "Laiks",
+				"location": "Vieta",
+				"online": "Tie\u0161saistes saite",
+				"links": "Inform\u0101cijas un bi\u013ce\u0161u saites",
+				"capacity": "Grupas lielums",
+				"title": "Nosaukums",
+				"description": "Apraksts"
+			}
+		},
+		"extensions": {
+			"Add": "Pievienot",
+			"Settings": "Iestat\u012bjumi",
+			"TurnOff": "Izsl\u0113gt",
+			"TurnOffConfirm": "Izsl\u0113gt? Viesu izv\u0113les tiks no\u0146emtas un iemaksas atmaks\u0101tas.",
+			"BadItems": "Uzskaitiet no 1 l\u012bdz {{max}} vien\u012bb\u0101m.",
+			"BadGoal": "Ievadiet m\u0113r\u0137i kred\u012btos.",
+			"BadAmount": "Ievadiet, cik kred\u012btu dot.",
+			"HostCannotContribute": "R\u012bkot\u0101js nevar ziedot sav\u0101 v\u0101kum\u0101.",
+			"ItemGone": "\u0160\u012bs vien\u012bbas sarakst\u0101 vairs nav.",
+			"ItemTaken": "To jau pa\u0146\u0113mis k\u0101ds cits: {{item}}",
+			"ChooseAtLeast": "Izv\u0113lieties vismaz tik vien\u012bbu: {{count}}",
+			"RsvpFirst": "Vispirms apstipriniet, ka n\u0101ksiet.",
+			"bring": {
+				"Title": "Ko \u0146emt l\u012bdzi",
+				"MinPerPerson": "Katrs viesis atnes vismaz",
+				"AllowGuestItems": "Viesi var pievienot vien\u012bbas",
+				"Items": "Viena vien\u012bba rind\u0101. Lai pras\u012btu divas, pievienojiet x2.",
+				"Choose": "Izv\u0113lieties, ko atnes\u012bsiet",
+				"Note": "K\u0101da veida? (neoblig\u0101ti)",
+				"AddOwn": "V\u0113l kaut kas, ko atnes\u012bsiet",
+				"Count": "{{claimed}} no {{howMany}}",
+				"Full": "Aiz\u0146emts"
+			},
+			"fundraise": {
+				"Title": "L\u012bdzek\u013cu v\u0101k\u0161ana",
+				"Goal": "M\u0113r\u0137is kred\u012btos",
+				"Purpose": "Kam tas paredz\u0113ts?",
+				"Raised": "Sav\u0101kti {{raised}} no {{goal}} kred\u012btiem",
+				"Contribute": "Ziedot",
+				"Amount": "Kred\u012bti",
+				"Confirm": "Dot r\u012bkot\u0101jam {{amount}} kred\u012btus?",
+				"Yours": "J\u016bs iedev\u0101t {{amount}} kred\u012btus",
+				"Balance": "Jums ir {{balance}} kred\u012bti"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Pl\u0101nojiet jaunu notikumu"
 		},
@@ -140,10 +209,21 @@
 			"updateTeleconference": "Atjaunin\u0101t telekonferenci",
 			"CancelRequest": "Atcelt piepras\u012bjumu",
 			"Join": "Pievienoties",
+			"rsvpMessage": {
+				"Title": "J\u016bsu zi\u0146a",
+				"Prompt": "Ko j\u016bs atnes\u012bsiet? Vai atst\u0101jiet piez\u012bmi p\u0101r\u0113jiem.",
+				"Placeholder": "piem., Atnes\u012b\u0161u desertu",
+				"Save": "Saglab\u0101t",
+				"Add": "Pievienot zi\u0146u",
+				"Edit": "Redi\u0123\u0113t"
+			},
 			"Close": "Aizv\u0113rt",
 			"NotGoing": "Neie\u0161u"
 		},
 		"composer": {
+			"Locks": "\u0160is nemain\u012bsies",
+			"Addons": "Papildin\u0101jumi",
+			"AskRsvpMessage": "Pras\u012bt zi\u0146u, kad cilv\u0113ki atbild uz iel\u016bgumu",
 			"SetLocation": "Iestat\u012bt manu atra\u0161an\u0101s vietu",
 			"SetInfoLink": "Iestat\u012bt saiti uz papildu inform\u0101ciju",
 			"ChooseAvailability": "Izv\u0113lieties Pieejamo pakalpojumu",
@@ -271,6 +351,8 @@
 		"UserAlreadyCheckedIn": "{{1}} jau ir re\u0123istr\u0113ju\u0161ies par {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "Main\u012bta inform\u0101cija: {{{stream.fields.title}}}",
+		"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" no\u0146emts no pas\u0101kuma {{{call 'message.getInstruction' 'eventTitle'}}} saraksta",
 		"EventActivityIn": "Pas\u0101kuma aktivit\u0101tes \u0161aj\u0101 period\u0101: {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Notikumam {{{call 'message.getInstruction' 'eventTitle'}}} ir main\u012bti periodiskie noteikumi",
 		"ManageEmailSubscriptions": "p\u0101rvald\u012bt savus e-pasta abonementus",

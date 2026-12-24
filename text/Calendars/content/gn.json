@@ -46,10 +46,87 @@
 		"Sat": "arapok\u00f5i"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Edit",
+			"Save": "Save",
+			"Cancel": "Cancel",
+			"Change": "Change",
+			"ConfirmTitle": "Notify guests?",
+			"Confirm": "This will notify {{count}} people.",
+			"ConfirmOne": "This will notify 1 person.",
+			"Locked": "The host promised this will not change: {{section}}",
+			"BadCapacity": "The maximum must be larger than the minimum, and at least the {{going}} people already going.",
+			"Start": "Starts",
+			"Hours": "Hours",
+			"Minutes": "Minutes",
+			"Min": "Minimum",
+			"Max": "Maximum",
+			"Link": "Link",
+			"InfoLink": "Event info link",
+			"TicketsLink": "Ticket link",
+			"HostTools": "Change this event",
+			"LockMore": "Promise not to change",
+			"Reconfirm": "The time or place changed. Are you still coming?",
+			"StillComing": "Yes, still coming",
+			"CantCome": "No, I can't",
+			"sections": {
+				"time": "Time",
+				"location": "Location",
+				"online": "Online link",
+				"links": "Info and ticket links",
+				"capacity": "Group size",
+				"title": "Title",
+				"description": "Description"
+			}
+		},
+		"extensions": {
+			"Add": "Add",
+			"Settings": "Settings",
+			"TurnOff": "Turn off",
+			"TurnOffConfirm": "Turn this off? Guests' choices will be removed and contributions returned.",
+			"BadItems": "List between 1 and {{max}} items.",
+			"BadGoal": "Enter a goal in credits.",
+			"BadAmount": "Enter how many credits to give.",
+			"HostCannotContribute": "The host cannot contribute to their own fundraiser.",
+			"ItemGone": "That item is no longer on the list.",
+			"ItemTaken": "Someone else already took: {{item}}",
+			"ChooseAtLeast": "Choose at least this many items: {{count}}",
+			"RsvpFirst": "Say you are coming first.",
+			"bring": {
+				"Title": "Things to bring",
+				"MinPerPerson": "Each guest brings at least",
+				"AllowGuestItems": "Guests can add items",
+				"Items": "One item per line. Add x2 to ask for two.",
+				"Choose": "Choose what you'll bring",
+				"Note": "Which kind? (optional)",
+				"AddOwn": "Something else you'll bring",
+				"Count": "{{claimed}} of {{howMany}}",
+				"Full": "Taken"
+			},
+			"fundraise": {
+				"Title": "Fundraiser",
+				"Goal": "Goal in credits",
+				"Purpose": "What is it for?",
+				"Raised": "{{raised}} of {{goal}} credits raised",
+				"Contribute": "Contribute",
+				"Amount": "Credits",
+				"Confirm": "Give {{amount}} credits to the host?",
+				"Yours": "You gave {{amount}} credits",
+				"Balance": "You have {{balance}} credits"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Eplanea Evento Pyahu"
 		},
 		"tool": {
+			"rsvpMessage": {
+				"Title": "Your message",
+				"Prompt": "What are you bringing? Or leave a note for the others.",
+				"Placeholder": "e.g. I'll bring dessert",
+				"Save": "Save",
+				"Add": "Add a message",
+				"Edit": "Edit"
+			},
 			"HostedBy": "Omotenond\u00e9va {{name}}",
 			"Name": "T\u00e9ra",
 			"AreYouIn": "\u00bfReime piko ipype?",
@@ -129,6 +206,9 @@
 			"PrepaymentConfirm": "Rokobr\u00e1ta pete\u0129 cuota nominal 1 d\u00f3lar. Rehupyt\u00fdta pe n\u00famero correspondiente de cr\u00e9ditos. Ko\u2019\u00e3 cr\u00e9dito ojeaplikava\u2019er\u00e3 nde pago completo gotyo pe evento rehe."
 		},
 		"composer": {
+			"Locks": "These will not change",
+			"Addons": "Add-ons",
+			"AskRsvpMessage": "Ask people for a message when they RSVP",
 			"SetLocation": "Emohenda Che Mo\u00f5pa",
 			"Locally": "localmente-pe",
 			"EventInfoLink": "Enlace Info Evento rehegua",
@@ -254,6 +334,8 @@
 		"confirmNo": "nah\u00e1niri"
 	},
 	"notifications": {
+		"EventChanged": "Details changed: {{{stream.fields.title}}}",
+		"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" was removed from the list for {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Actividad evento rehegua ary {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Umi norma ojejap\u00f3va jey jey o\u00f1emoambue evento {{{call 'message.getInstruction' 'eventTitle'}}} pe guar\u00e3",
 		"ManageEmailSubscriptions": "emohenda nde suscripci\u00f3n correo electr\u00f3nico rehegua",

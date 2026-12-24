@@ -46,10 +46,87 @@
         "Sat": "Aso Tonaʻi"
     },
     "event": {
+    	"edit": {
+    		"Edit": "Teuteu",
+    		"Save": "Teu",
+    		"Cancel": "Fa'aleaogaina",
+    		"Change": "Sui",
+    		"ConfirmTitle": "Logo le au valaaulia?",
+    		"Confirm": "O le a logoina tagata e {{count}}.",
+    		"ConfirmOne": "O le a logoina le tagata e 1.",
+    		"Locked": "Na folafola mai e le talimalo e le suia lenei mea: {{section}}",
+    		"BadCapacity": "E tatau ona sili atu le maualuga i le maualalo, ma ia le itiiti ifo i le {{going}} o loo o mai.",
+    		"Start": "Amata",
+    		"Hours": "Itula",
+    		"Minutes": "Minute",
+    		"Min": "Maualalo",
+    		"Max": "Maualuga",
+    		"Link": "Feso'ota'iga",
+    		"InfoLink": "Feso'ota'iga o fa'amatalaga o le mea na tupu",
+    		"TicketsLink": "Feso'ota'iga o pepa ulufale",
+    		"HostTools": "Sui lenei fa'atasiga",
+    		"LockMore": "Folafola e le suia",
+    		"Reconfirm": "Ua suia le taimi po o le nofoaga. E te sau lava?",
+    		"StillComing": "Ioe, ou te sau lava",
+    		"CantCome": "Leai, ou te le mafaia",
+    		"sections": {
+    			"time": "Taimi",
+    			"location": "Nofoaga",
+    			"online": "Feso'ota'iga i luga o le initaneti",
+    			"links": "Feso'ota'iga o fa'amatalaga ma pepa ulufale",
+    			"capacity": "Tele o le vaega",
+    			"title": "Ulutala",
+    			"description": "Fa'amatalaga"
+    		}
+    	},
+    	"extensions": {
+    		"Add": "Fa'aopoopo",
+    		"Settings": "Fa'atulagaga",
+    		"TurnOff": "Tape",
+    		"TurnOffConfirm": "Tape lenei mea? O le a aveese filifiliga a le au valaaulia ma toe faafoi fesoasoani.",
+    		"BadItems": "Lisi i le va o le 1 ma le {{max}} mea.",
+    		"BadGoal": "Tusi se sini i kuretiti.",
+    		"BadAmount": "Tusi le aofaiga o kuretiti e foai atu.",
+    		"HostCannotContribute": "E le mafai e le talimalo ona foai i lana lava tupe.",
+    		"ItemGone": "Ua le o i le lisi lena mea.",
+    		"ItemTaken": "Ua uma ona ave e se isi: {{item}}",
+    		"ChooseAtLeast": "Filifili ia le itiiti ifo i lenei aofai o mea: {{count}}",
+    		"RsvpFirst": "Muamua fai mai o le a e sau.",
+    		"bring": {
+    			"Title": "Mea e aumai",
+    			"MinPerPerson": "E aumai e le tagata valaaulia ia le itiiti ifo",
+    			"AllowGuestItems": "E mafai e le au valaaulia ona faaopoopo mea",
+    			"Items": "Tasi le mea i le laina. Faaopoopo x2 e talosagaina le lua.",
+    			"Choose": "Filifili le mea e te aumaia",
+    			"Note": "O le a le ituaiga? (e le faamalosia)",
+    			"AddOwn": "Se isi mea e te aumaia",
+    			"Count": "{{claimed}} o le {{howMany}}",
+    			"Full": "Ua ave"
+    		},
+    		"fundraise": {
+    			"Title": "Aoina o tupe",
+    			"Goal": "Sini i kuretiti",
+    			"Purpose": "O le a lona aoga?",
+    			"Raised": "Ua aoina {{raised}} o le {{goal}} kuretiti",
+    			"Contribute": "Foai",
+    			"Amount": "Kuretiti",
+    			"Confirm": "Avatu i le talimalo {{amount}} kuretiti?",
+    			"Yours": "Na e foai {{amount}} kuretiti",
+    			"Balance": "E iai au kuretiti e {{balance}}"
+    		}
+    	},
         "preview": {
             "EventComposerDialogTitle": "Fuafua Mea Fou"
         },
         "tool": {
+        	"rsvpMessage": {
+        		"Title": "Lau fe'au",
+        		"Prompt": "O le a lau mea e aumaia? Pe tuu se tusi mo isi.",
+        		"Placeholder": "faataitaiga: Ou te aumaia se meaai suamalie",
+        		"Save": "Teu",
+        		"Add": "Faaopoopo se fe'au",
+        		"Edit": "Teuteu"
+        	},
             "HostedBy": "Talia e {{name}}",
             "Name": "Igoa",
             "AreYouIn": "Ete fia auai iai?",
@@ -127,6 +204,9 @@
             "WebRTCEnded": "Na muta le teleconference"
         },
         "composer": {
+        	"Locks": "O nei mea e le suia",
+        	"Addons": "Mea faaopoopo",
+        	"AskRsvpMessage": "Ole atu mo se fe'au pe a tali tagata",
             "SetLocation": "Seti Lo&#39;u Nofoaga",
             "SetInfoLink": "Seti So&#39;oga i fa&#39;amatalaga fa&#39;aopoopo",
             "ChooseAvailability": "Filifili Avanoa Auaunaga",
@@ -252,6 +332,8 @@
         "confirmNo": "leai"
     },
     "notifications": {
+    	"EventChanged": "Ua suia faamatalaga: {{{stream.fields.title}}}",
+    	"ItemRemoved": "Ua aveese \"{{{call 'message.getInstruction' 'item'}}}\" mai le lisi mo {{{call 'message.getInstruction' 'eventTitle'}}}",
         "EventActivityIn": "Gaoioiga o mea na tupu i {{{stream.fields.title}}}",
         "RecurringRulesChanged": "Ua suia tulafono faifaipea mo mea na tupu {{{call 'message.getInstruction' 'eventTitle'}}}",
         "ManageEmailSubscriptions": "pulea au imeli imeli",

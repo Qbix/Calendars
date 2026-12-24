@@ -39,6 +39,7 @@ Q.Tool.define("Calendars/event", function (options) {
 	tool.element.setAttribute("data-mode", state.mode);
 
 	tool.avatarsToRefresh = [];
+	tool.rsvpMessages = {};
 	tool.closeEventConfirm = tool.text.event.tool.CloseEvent.confirm;
 
 	var pipe = new Q.Pipe(['appTexts'], tool.refresh.bind(tool));
@@ -66,6 +67,12 @@ Q.Tool.define("Calendars/event", function (options) {
 	}, tool);
 
 	Streams.Stream.onMessage(
+		state.publisherId, state.streamName, 'Calendars/event/changed'
+	).set(function () {
+		tool.reload();
+	}, tool);
+
+	Streams.Stream.onMessage(
 		state.publisherId, state.streamName, 'Calendars/going'
 	).set(function (message) {
 		if (message.byUserId !== userId) {
@@ -76,6 +83,12 @@ Q.Tool.define("Calendars/event", function (options) {
 		tool.stream.participant = new Streams.Participant(instructions.participant);
 		tool.refreshParticipants({ participant: instructions.participant });
 		tool.updateInterface(going);
+	}, tool);
+
+	Streams.Stream.onMessage(
+		state.publisherId, state.streamName, 'Streams/extra/changed'
+	).set(function (message) {
+		tool._setRsvpMessage(message.byUserId, message.content);
 	}, tool);
 
 	Streams.Stream.onMessage(
@@ -175,6 +188,7 @@ Q.Tool.define("Calendars/event", function (options) {
 
 				var participantsOrdering = [];
 				Q.each(tool.participants, function (userId, participant) {
+					tool.rsvpMessages[userId] = participant.getExtra('content') || '';
 					if (participant.testRoles(['leader', 'speaker', 'host', 'staff'])) {
 						participantsOrdering.push(userId);
 					}
@@ -251,7 +265,8 @@ Q.Tool.define("Calendars/event", function (options) {
 					text: tool.text,
 					icons: tool.icons,
 					hasTeleconference: !!state.teleconference,
-					hasLivestream: !!stream.getAttribute('livestream')
+					hasLivestream: !!stream.getAttribute('livestream'),
+					askRsvpMessage: !!stream.getAttribute('askRsvpMessage')
 				});
 
 				Q.Template.render('Calendars/event/tool', fields, function (err, html) {
@@ -288,9 +303,15 @@ Q.Tool.define("Calendars/event", function (options) {
 
 		tool.participantsTool = tool.child('Streams_participants');
 		if (tool.participantsTool) {
+			if (stream.getAttribute('askRsvpMessage')) {
+				tool.participantsTool.element.style.display = 'flex';
+			}
 			tool.participantsTool.Q.onStateChanged('count').add(function () {
 				var el = tool.participantsTool.element;
+				// messages are shown on the avatars, so events that ask for them
+				// always show who is going
 				if (state.hideParticipants === false
+				|| stream.getAttribute('askRsvpMessage')
 				|| this.state.count > (parseInt(state.hideParticipants) || 0)
 				|| stream.getAttribute("userId") === userId) {
 					el.style.display = 'flex';
@@ -320,6 +341,11 @@ Q.Tool.define("Calendars/event", function (options) {
 			}, 1000);
 		}
 
+		tool.$('.Calendars_rsvpMessage_edit').on(Q.Pointer.fastclick, function () {
+			tool.editRsvpMessage();
+			return false;
+		});
+
 		if (userId) {
 			stream.getParticipant(userId, function (err, participant) {
 				var msg = Q.firstErrorMessage(err);
@@ -327,6 +353,9 @@ Q.Tool.define("Calendars/event", function (options) {
 					console.warn(msg);
 					tool.updateInterface('no', true);
 				} else {
+					if (participant) {
+						tool._setRsvpMessage(userId, participant.getExtra('content'));
+					}
 					tool.updateInterface(
 						participant && participant.getExtra('going'), true
 					);
@@ -360,6 +389,7 @@ Q.Tool.define("Calendars/event", function (options) {
 				.html(eventType);
 		}
 
+		tool._setupEditing(stream);
 		tool._setupRecurring(eventStream);
 		tool._setupCloseEvent();
 		tool._setupRelatedParticipants(stream);
@@ -373,19 +403,66 @@ Q.Tool.define("Calendars/event", function (options) {
 		Q.handle(state.onRefresh, tool);
 	},
 
+	/**
+	 * Mount the host's editing controls and the event's extensions
+	 */
+	_setupEditing: function (stream) {
+		var tool = this;
+		var state = tool.state;
+		var locked = stream.getAttribute('lockedFields') || [];
+		if (locked.indexOf('title') >= 0) {
+			tool.$('.Calendars_event_title .Streams_inplace_tool').css('pointer-events', 'none');
+		}
+		if (locked.indexOf('description') >= 0) {
+			tool.$('.Calendars_event_description .Streams_inplace_tool').css('pointer-events', 'none');
+		}
+
+		var $extensions = tool.$('.Calendars_event_extensions');
+		if (!Q.isEmpty(Calendars.Event.extensions) && $extensions.length) {
+			$('<div>').tool('Calendars/event/extensions', {
+				publisherId: state.publisherId,
+				streamName: state.streamName
+			}, 'extensions').appendTo($extensions).activate();
+		}
+		var $edit = tool.$('.Calendars_event_edit');
+		if ($edit.length) {
+			$('<div>').tool('Calendars/event/edit', {
+				stream: stream,
+				isAdmin: !!state.isAdmin
+			}, 'edit').appendTo($edit).activate();
+		}
+	},
+
+	/**
+	 * Fetch the event again and re-render, after it was changed
+	 * @method reload
+	 */
+	reload: function () {
+		var tool = this;
+		var state = tool.state;
+		Streams.get.force(state.publisherId, state.streamName, function (err) {
+			if (!Q.firstErrorMessage(err)) {
+				tool.stream = this;
+				tool.refresh();
+			}
+		}, { withParticipant: true, participants: 100 });
+	},
+
 	_setupParticipants: function (fields, ordering) {
 		var tool = this;
 		var state = tool.state;
 		var $participants = tool.$(".Calendars_event_participants");
 
 		if (!$participants.length || !tool.stream
-		|| tool.stream.fields.participatingCount < fields.peopleMin) {
+		|| (!tool.stream.getAttribute('askRsvpMessage')
+		&& tool.stream.fields.participatingCount < fields.peopleMin)) {
 			return;
 		}
 
 		$participants[0].forEachTool("Users/avatar", function () {
 			if (this.state.userId) {
 				tool.refreshParticipants({ avatar: this });
+				tool._setTouchlabel(this.element, this.state.userId);
 			}
 		});
 
@@ -461,6 +538,90 @@ Q.Tool.define("Calendars/event", function (options) {
 				});
 			});
 		});
+	},
+
+	/**
+	 * Prompt the logged-in user to change the message they left when RSVPing
+	 * @method editRsvpMessage
+	 */
+	editRsvpMessage: function () {
+		var tool = this;
+		var going = $(tool.element).attr('data-going');
+		if (going !== 'yes' && going !== 'maybe') {
+			return;
+		}
+		tool._promptRsvpMessage(function (message) {
+			if (message === null) {
+				return;
+			}
+			tool._saveGoing(going, message).catch(function (err) {
+				console.warn(err);
+			});
+		});
+	},
+
+	_rsvpText: function () {
+		return Q.extend({
+			Title: "Your message",
+			Prompt: "What are you bringing? Or leave a note for the others.",
+			Placeholder: "",
+			Save: "Save",
+			Add: "Add a message",
+			Edit: "Edit"
+		}, Q.getObject('event.tool.rsvpMessage', this.text));
+	},
+
+	_promptRsvpMessage: function (callback) {
+		var text = this._rsvpText();
+		Q.prompt(text.Prompt, callback, {
+			title: text.Title,
+			ok: text.Save,
+			placeholder: text.Placeholder,
+			maxLength: 100,
+			initialText: this.rsvpMessages[Users.loggedInUserId()] || '',
+			noClose: false
+		});
+	},
+
+	_setRsvpMessage: function (userId, message) {
+		var tool = this;
+		tool.rsvpMessages[userId] = message || '';
+		var $avatar = tool.participantsTool && tool.participantsTool.avatarExists(userId);
+		if ($avatar && $avatar.length) {
+			tool._setTouchlabel($avatar[0], userId);
+		}
+		if (userId === Users.loggedInUserId()) {
+			tool._updateRsvpRow();
+		}
+	},
+
+	_setTouchlabel: function (element, userId) {
+		if (!this.stream || !this.stream.getAttribute('askRsvpMessage')) {
+			return;
+		}
+		var message = this.rsvpMessages[userId];
+		if (message) {
+			// touchlabels are rendered as HTML, so the message must be escaped
+			element.setAttribute('data-touchlabel', message.encodeHTML());
+		} else {
+			element.removeAttribute('data-touchlabel');
+		}
+	},
+
+	_updateRsvpRow: function () {
+		var tool = this;
+		var $row = tool.$('.Calendars_rsvpMessage');
+		if (!$row.length) {
+			return;
+		}
+		var going = $(tool.element).attr('data-going');
+		var message = tool.rsvpMessages[Users.loggedInUserId()] || '';
+		var text = tool._rsvpText();
+		$row.prop('hidden', going !== 'yes' && going !== 'maybe');
+		$row.find('.Calendars_rsvpMessage_text')
+			.text(message ? '\u201C' + message + '\u201D' : '');
+		$row.find('.Calendars_rsvpMessage_edit')
+			.text(message ? text.Edit : text.Add);
 	},
 
 	_getParticipantType: function (participant) {
@@ -695,13 +856,26 @@ Q.Tool.define("Calendars/event", function (options) {
 			return false;
 		}
 
+		var message = Q.getObject("message", options);
+		if (!Q.getObject("asked", options)
+		&& (tool.stream.getAttribute('askRsvpMessage') || !Q.isEmpty(Calendars.Event.extensions))) {
+			tool._askBeforeRsvp(going, function (answers) {
+				if (answers === null) {
+					return revertUI(); // closed the dialog, so don't RSVP
+				}
+				tool.going(going, callback, Q.extend({asked: true}, options, answers));
+			});
+			return false;
+		}
+		var extensions = Q.getObject("extensions", options);
+
 		if (isPublisher || state.isAdmin || !state.payment || going === "maybe") {
-			return tool._saveGoing(going)
+			return tool._saveGoing(going, message, extensions)
 				.then(finalizeUI)
 				.catch(revertUI);
 		}
 
-		tool._saveGoing(going)
+		tool._saveGoing(going, message, extensions)
 			.then(finalizeUI)
 			.catch(revertUI);
 
@@ -711,7 +885,66 @@ Q.Tool.define("Calendars/event", function (options) {
 		}
 	},
 
-	_saveGoing: function (targetGoing) {
+	/**
+	 * Ask the guest for a message and for what extensions need, in one dialog.
+	 * Calls back with {message, extensions}, or null if the dialog was closed.
+	 */
+	_askBeforeRsvp: function (going, callback) {
+		var tool = this;
+		var state = tool.state;
+		var askMessage = tool.stream.getAttribute('askRsvpMessage');
+		function _messageOnly() {
+			if (!askMessage) {
+				return callback({});
+			}
+			tool._promptRsvpMessage(function (entered) {
+				callback(entered === null ? null : {message: entered});
+			});
+		}
+		if (Q.isEmpty(Calendars.Event.extensions)) {
+			return _messageOnly();
+		}
+		Q.addScript('{{Calendars}}/js/extensions.js', function () {
+			var E = Calendars.Extensions;
+			E.fetch(state.publisherId, state.streamName, function (err, data) {
+				var bring = Q.getObject(['enabled', 'Calendars/bring'], data);
+				if (!bring) {
+					return _messageOnly();
+				}
+				E.text(function (text) {
+					var list = E.bringList(bring, text);
+					var rsvp = tool._rsvpText();
+					var $content = $('<div>').append(list.element);
+					var $message = null;
+					if (askMessage) {
+						$message = $('<input type="text" maxlength="100" name="rsvpMessage">')
+							.attr('placeholder', rsvp.Placeholder)
+							.val(tool.rsvpMessages[Users.loggedInUserId()] || '');
+						$content.append($('<label class="Calendars_field">').text(rsvp.Prompt).append($message));
+					}
+					E.dialog({
+						title: text.extensions.bring.Choose,
+						content: $content,
+						ok: rsvp.Save,
+						getValue: function () {
+							var value = list.getValue();
+							if (going === 'yes' && value.items.length < list.required()) {
+								Q.alert(text.extensions.ChooseAtLeast.interpolate({count: list.required()}));
+								return;
+							}
+							return {
+								message: $message ? $message.val() : undefined,
+								extensions: {'Calendars/bring': value}
+							};
+						},
+						callback: callback
+					});
+				});
+			});
+		});
+	},
+
+	_saveGoing: function (targetGoing, message, extensions) {
 		var tool = this;
 		var state = tool.state;
 
@@ -729,6 +962,11 @@ Q.Tool.define("Calendars/event", function (options) {
 					Streams.Stream.get(state.publisherId, state.streamName, function () {
 						var slots = response.slots || {};
 						tool.stream = this;
+
+						if (slots.participant && targetGoing !== "no") {
+							var saved = new Streams.Participant(slots.participant);
+							tool._setRsvpMessage(saved.userId, saved.getExtra('content'));
+						}
 
 						this.refresh(function () {
 							if (slots.participant) {
@@ -757,12 +995,13 @@ Q.Tool.define("Calendars/event", function (options) {
 				},
 				{
 					method: "post",
-					fields: {
+					fields: Q.extend({
 						publisherId: state.publisherId,
 						eventId: state.streamName.split("/").pop(),
 						going: targetGoing,
 						clientId: Q.clientId()
-					}
+					}, message === undefined ? {} : {message: message},
+						extensions ? {extensions: JSON.stringify(extensions)} : {})
 				}
 			);
 		});
@@ -984,9 +1223,14 @@ Q.Tool.define("Calendars/event", function (options) {
 		state.show.moreInfo = !!stream.getAttribute('eventUrl');
 		state.show.registration = !!stream.getAttribute('ticketsUrl');
 
-		if (state.show.participants === false && stream.testReadLevel('participants')) {
+		// setShow runs on every refresh and overwrites state.show.participants,
+		// so decide from the value that was originally configured
+		if (state.participantsSetting === undefined) {
+			state.participantsSetting = state.show.participants;
+		}
+		if (state.participantsSetting === false && stream.testReadLevel('participants')) {
 			state.show.participants = true;
-		} else if (state.show.participants === 'publishers') {
+		} else if (state.participantsSetting === 'publishers') {
 			state.show.participants = state.isAdmin;
 		} else {
 			state.show.participants = false;
@@ -1048,6 +1292,7 @@ Q.Tool.define("Calendars/event", function (options) {
 		}
 
 		$te.attr('data-going', going);
+		tool._updateRsvpRow();
 
 		tool.$('.Calendars_going [data-going=' + going + ']')
 			.addClass('Q_selected')
@@ -1058,6 +1303,12 @@ Q.Tool.define("Calendars/event", function (options) {
 		}
 
 		Q.handle(tool.state.onGoing, tool, [going, tool.stream, tool.participant]);
+
+		if (previousGoing) {
+			var extensions = tool.element.querySelector('.Calendars_event_extensions_tool');
+			extensions = extensions && Q.Tool.from(extensions, 'Calendars/event/extensions');
+			extensions && extensions.refresh();
+		}
 
 		if (going === 'no' && !duringRefresh) {
 			tool._checkTrips();
@@ -1701,6 +1952,12 @@ Q.Template.set('Calendars/event/tool',
 	'      <span data-going="yes" class="Calendars_yes">{{text.event.tool.Yes}}</span>' +
 	'    </span>' +
 	'  </div>' +
+	'{{#if askRsvpMessage}}' +
+	'  <div class="Calendars_rsvpMessage" hidden>' +
+	'    <span class="Calendars_rsvpMessage_text"></span>' +
+	'    <button type="button" class="Q_button Calendars_rsvpMessage_edit"></button>' +
+	'  </div>' +
+	'{{/if}}' +
 	'{{/if}}' +
 	'<div class="Calendars_info">' +
 	'{{#if show.presentation}}' +
@@ -1826,6 +2083,8 @@ Q.Template.set('Calendars/event/tool',
 	'  <div class="Calendars_participants_info Calendars_payment" style="display: none">' +
 	'    <div class="Calendars_info_content Calendars_payment_info">{{payment.content}}</div>' +
 	'  </div>' +
+	'  <div class="Calendars_event_extensions"></div>' +
+	'  <div class="Calendars_event_edit"></div>' +
 	'  <div class="Calendars_event_title">' +
 	'    <div class="Calendars_event_title_label">{{text.event.tool.TitleOfEvent}}</div>' +
 	'    {{{tool "Streams/inplace" "title" field="title" inplaceType="text" inplace-placeholder="Title of event or activity" inplace-selectOnEdit=true publisherId=stream.fields.publisherId streamName=stream.fields.name}}}' +

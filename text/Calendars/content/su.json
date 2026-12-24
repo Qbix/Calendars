@@ -46,10 +46,87 @@
         "Sat": "Saptu"
     },
     "event": {
+    	"edit": {
+    		"Edit": "Édit",
+    		"Save": "Simpen",
+    		"Cancel": "Bolay",
+    		"Change": "Robah",
+    		"ConfirmTitle": "Béjaan sémah?",
+    		"Confirm": "Ieu bakal ngabéjaan {{count}} jalma.",
+    		"ConfirmOne": "Ieu bakal ngabéjaan 1 jalma.",
+    		"Locked": "Pribumi parantos jangji ieu moal robah: {{section}}",
+    		"BadCapacity": "Maksimum kudu leuwih gedé ti minimum, sarta sahanteuna {{going}} jalma anu geus rék datang.",
+    		"Start": "Dimimitian",
+    		"Hours": "Jam",
+    		"Minutes": "Menit",
+    		"Min": "Minimum",
+    		"Max": "Maksimum",
+    		"Link": "Tutumbu",
+    		"InfoLink": "Tutumbu inpo acara",
+    		"TicketsLink": "Tutumbu tikét",
+    		"HostTools": "Robah ieu acara",
+    		"LockMore": "Jangji moal ngarobah",
+    		"Reconfirm": "Waktu atawa tempatna robah. Anjeun masih rék datang?",
+    		"StillComing": "Muhun, masih datang",
+    		"CantCome": "Henteu, abdi teu tiasa",
+    		"sections": {
+    			"time": "Waktu",
+    			"location": "Tempat",
+    			"online": "Tutumbu online",
+    			"links": "Tutumbu inpo jeung tikét",
+    			"capacity": "Ukuran grup",
+    			"title": "Judul",
+    			"description": "Pedaran"
+    		}
+    	},
+    	"extensions": {
+    		"Add": "Tambah",
+    		"Settings": "Setélan",
+    		"TurnOff": "Pareuman",
+    		"TurnOffConfirm": "Pareuman ieu? Pilihan sémah bakal dipupus sareng sumbangan dipulangkeun.",
+    		"BadItems": "Daptarkeun antara 1 jeung {{max}} barang.",
+    		"BadGoal": "Asupkeun udagan dina kiridit.",
+    		"BadAmount": "Asupkeun sabaraha kiridit anu dipasihkeun.",
+    		"HostCannotContribute": "Pribumi teu tiasa nyumbang ka udunanana nyalira.",
+    		"ItemGone": "Barang éta parantos teu aya dina daptar.",
+    		"ItemTaken": "Tos dicandak ku batur: {{item}}",
+    		"ChooseAtLeast": "Pilih sahanteuna sakieu barang: {{count}}",
+    		"RsvpFirst": "Béjakeun heula yén anjeun datang.",
+    		"bring": {
+    			"Title": "Barang anu dibawa",
+    			"MinPerPerson": "Unggal sémah mawa sahanteuna",
+    			"AllowGuestItems": "Sémah tiasa nambihan barang",
+    			"Items": "Hiji barang per baris. Tambah x2 pikeun ménta dua.",
+    			"Choose": "Pilih naon anu bakal dibawa",
+    			"Note": "Jenis naon? (pilihan)",
+    			"AddOwn": "Barang séjén anu bakal dibawa",
+    			"Count": "{{claimed}} ti {{howMany}}",
+    			"Full": "Tos dicandak"
+    		},
+    		"fundraise": {
+    			"Title": "Udunan dana",
+    			"Goal": "Udagan dina kiridit",
+    			"Purpose": "Pikeun naon ieu?",
+    			"Raised": "{{raised}} ti {{goal}} kiridit kakumpul",
+    			"Contribute": "Nyumbang",
+    			"Amount": "Kiridit",
+    			"Confirm": "Pasihan pribumi {{amount}} kiridit?",
+    			"Yours": "Anjeun masihan {{amount}} kiridit",
+    			"Balance": "Anjeun gaduh {{balance}} kiridit"
+    		}
+    	},
         "preview": {
             "EventComposerDialogTitle": "Rencanana Acara Anyar"
         },
         "tool": {
+        	"rsvpMessage": {
+        		"Title": "Pesen anjeun",
+        		"Prompt": "Anjeun mawa naon? Atawa tinggalkeun catetan pikeun nu séjén.",
+        		"Placeholder": "contona: Abdi bakal mawa amis-amis",
+        		"Save": "Simpen",
+        		"Add": "Tambah pesen",
+        		"Edit": "Édit"
+        	},
             "HostedBy": "Di-host ku {{name}}",
             "Name": "Ngaran",
             "AreYouIn": "Anjeun asup?",
@@ -127,6 +204,9 @@
             "WebRTCEnded": "Teleconference réngsé"
         },
         "composer": {
+        	"Locks": "Ieu moal robah",
+        	"Addons": "Tambihan",
+        	"AskRsvpMessage": "Pénta pesen nalika jalma ngawaler",
             "SetLocation": "Setel Lokasi Abdi",
             "SetInfoLink": "Set Link ka inpo tambahan",
             "ChooseAvailability": "Pilih Service Sadia",
@@ -252,6 +332,8 @@
         "confirmNo": "No"
     },
     "notifications": {
+    	"EventChanged": "Rincian robah: {{{stream.fields.title}}}",
+    	"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" parantos dipupus tina daptar {{{call 'message.getInstruction' 'eventTitle'}}}",
         "EventActivityIn": "Kagiatan acara di {{{stream.fields.title}}}",
         "RecurringRulesChanged": "Aturan ngulang dirobah pikeun acara {{{call 'message.getInstruction' 'eventTitle'}}}",
         "ManageEmailSubscriptions": "ngatur langganan surélék anjeun",

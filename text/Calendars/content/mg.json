@@ -46,10 +46,87 @@
 		"Sat": "Asabotsy"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Hanova",
+			"Save": "Tehirizo",
+			"Cancel": "Aoka ihany",
+			"Change": "Ovay",
+			"ConfirmTitle": "Hampandrenesina ve ny vahiny?",
+			"Confirm": "Olona {{count}} no hampandrenesina.",
+			"ConfirmOne": "Olona 1 no hampandrenesina.",
+			"Locked": "Nampanantena ny mpampiantrano fa tsy hiova ity: {{section}}",
+			"BadCapacity": "Tsy maintsy lehibe noho ny faran'ny ambany ny faran'ny ambony, ary tsy latsaky ny {{going}} efa ho avy.",
+			"Start": "Manomboka",
+			"Hours": "Ora",
+			"Minutes": "Minitra",
+			"Min": "Kely indrindra",
+			"Max": "Be indrindra",
+			"Link": "Rohy",
+			"InfoLink": "Rohin'ny fampahalalana momba ny hetsika",
+			"TicketsLink": "Rohin'ny tapakila",
+			"HostTools": "Ovay ity hetsika ity",
+			"LockMore": "Mampanantena fa tsy hanova",
+			"Reconfirm": "Niova ny fotoana na ny toerana. Mbola ho avy ve ianao?",
+			"StillComing": "Eny, mbola ho avy",
+			"CantCome": "Tsia, tsy afaka aho",
+			"sections": {
+				"time": "Fotoana",
+				"location": "Toerana",
+				"online": "Rohy an-tserasera",
+				"links": "Rohin'ny fampahalalana sy tapakila",
+				"capacity": "Haben'ny vondrona",
+				"title": "Lohateny",
+				"description": "Famaritana"
+			}
+		},
+		"extensions": {
+			"Add": "Ampio",
+			"Settings": "Fikirana",
+			"TurnOff": "Vonoy",
+			"TurnOffConfirm": "Vonoina ve ity? Hesorina ny safidin'ny vahiny ary haverina ny fandraisana anjara.",
+			"BadItems": "Tanisao zavatra 1 ka hatramin'ny {{max}}.",
+			"BadGoal": "Ampidiro ny tanjona amin'ny krediti.",
+			"BadAmount": "Ampidiro ny isan'ny krediti homena.",
+			"HostCannotContribute": "Tsy afaka mandray anjara amin'ny fanangonany manokana ny mpampiantrano.",
+			"ItemGone": "Tsy ao amin'ny lisitra intsony io zavatra io.",
+			"ItemTaken": "Efa nalain'olon-kafa: {{item}}",
+			"ChooseAtLeast": "Misafidiana farafahakeliny zavatra toy izao: {{count}}",
+			"RsvpFirst": "Lazao aloha fa ho avy ianao.",
+			"bring": {
+				"Title": "Zavatra ho entina",
+				"MinPerPerson": "Ny vahiny tsirairay dia mitondra farafahakeliny",
+				"AllowGuestItems": "Afaka manampy zavatra ny vahiny",
+				"Items": "Zavatra iray isaky ny andalana. Ampio x2 raha mangataka roa.",
+				"Choose": "Safidio izay ho entinao",
+				"Note": "Karazany inona? (tsy voatery)",
+				"AddOwn": "Zavatra hafa ho entinao",
+				"Count": "{{claimed}} amin'ny {{howMany}}",
+				"Full": "Efa nalaina"
+			},
+			"fundraise": {
+				"Title": "Fanangonam-bola",
+				"Goal": "Tanjona amin'ny krediti",
+				"Purpose": "Ho an'inona izany?",
+				"Raised": "{{raised}} amin'ny {{goal}} krediti voaangona",
+				"Contribute": "Mandraisa anjara",
+				"Amount": "Krediti",
+				"Confirm": "Homena krediti {{amount}} ve ny mpampiantrano?",
+				"Yours": "Nanome krediti {{amount}} ianao",
+				"Balance": "Manana krediti {{balance}} ianao"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Manomana hetsika vaovao"
 		},
 		"tool": {
+			"rsvpMessage": {
+				"Title": "Ny hafatrao",
+				"Prompt": "Inona no ho entinao? Na avelao hafatra ho an'ny hafa.",
+				"Placeholder": "oh. Hitondra tsindrin-tsakafo aho",
+				"Save": "Tehirizo",
+				"Add": "Manampia hafatra",
+				"Edit": "Hanova"
+			},
 			"HostedBy": "Nampiantranoin&#39;i {{name}}",
 			"Name": "Anarana",
 			"AreYouIn": "Tafiditra ve ianao?",
@@ -129,6 +206,9 @@
 			"PrepaymentConfirm": "Handany sarany kely $1 izahay. Hahazo ny isa mifanaraka amin&#39;izany ianao. Ireo cr\u00e9dit ireo dia hampiasaina amin&#39;ny fandoavanao feno ny hetsika."
 		},
 		"composer": {
+			"Locks": "Tsy hiova ireto",
+			"Addons": "Fanampiny",
+			"AskRsvpMessage": "Mangataha hafatra rehefa mamaly ny olona",
 			"SetLocation": "Apetraho ny toerana misy ahy",
 			"SetInfoLink": "Mametraha Rohy ho fampahalalana fanampiny",
 			"ChooseAvailability": "Mifidiana Service Available",
@@ -255,6 +335,8 @@
 		"UserAlreadyCheckedIn": "Efa voamarin&#39;ny {{2}} {{1}} !"
 	},
 	"notifications": {
+		"EventChanged": "Niova ny antsipiriany: {{{stream.fields.title}}}",
+		"ItemRemoved": "Nesorina tao amin'ny lisitry ny {{{call 'message.getInstruction' 'eventTitle'}}} ny \"{{{call 'message.getInstruction' 'item'}}}\"",
 		"EventActivityIn": "Hetsika hetsika tamin&#39;ny {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Niova ny fitsipika miverimberina momba ny hetsika {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "tantano ny famandrihanao mailaka",

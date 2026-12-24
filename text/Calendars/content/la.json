@@ -46,10 +46,87 @@
 		"Sat": "Saturni"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Recensere",
+			"Save": "Servare",
+			"Cancel": "Rescindere",
+			"Change": "Mutare",
+			"ConfirmTitle": "Hospitesne certiores faciam?",
+			"Confirm": "Hoc {{count}} homines certiores faciet.",
+			"ConfirmOne": "Hoc 1 hominem certiorem faciet.",
+			"Locked": "Hospes promisit hoc non mutatum iri: {{section}}",
+			"BadCapacity": "Maximus numerus minimo maior esse debet, nec minor quam {{going}} qui iam venturi sunt.",
+			"Start": "Incipit",
+			"Hours": "Horae",
+			"Minutes": "Minuta",
+			"Min": "Minimum",
+			"Max": "Maximum",
+			"Link": "Nexus",
+			"InfoLink": "Nexus de eventu",
+			"TicketsLink": "Nexus tesserarum",
+			"HostTools": "Hunc eventum mutare",
+			"LockMore": "Promittere te non mutaturum",
+			"Reconfirm": "Tempus aut locus mutatus est. Venturusne adhuc es?",
+			"StillComing": "Ita, adhuc veniam",
+			"CantCome": "Non, non possum",
+			"sections": {
+				"time": "Tempus",
+				"location": "Locus",
+				"online": "Nexus interretialis",
+				"links": "Nexus notitiarum et tesserarum",
+				"capacity": "Magnitudo coetus",
+				"title": "Titulus",
+				"description": "Descriptio"
+			}
+		},
+		"extensions": {
+			"Add": "Addere",
+			"Settings": "Optiones",
+			"TurnOff": "Exstinguere",
+			"TurnOffConfirm": "Exstinguere? Electiones hospitum delebuntur et collationes reddentur.",
+			"BadItems": "Ab 1 ad {{max}} res enumera.",
+			"BadGoal": "Scopum in creditis insere.",
+			"BadAmount": "Insere quot credita des.",
+			"HostCannotContribute": "Hospes ad suam collectam conferre non potest.",
+			"ItemGone": "Ea res iam non est in indice.",
+			"ItemTaken": "Alius iam sumpsit: {{item}}",
+			"ChooseAtLeast": "Saltem tot res elige: {{count}}",
+			"RsvpFirst": "Primum te venturum esse dic.",
+			"bring": {
+				"Title": "Res afferendae",
+				"MinPerPerson": "Quisque hospes saltem affert",
+				"AllowGuestItems": "Hospites res addere possunt",
+				"Items": "Una res in quaque linea. Adde x2 ut duas petas.",
+				"Choose": "Elige quid allaturus sis",
+				"Note": "Cuius generis? (ad libitum)",
+				"AddOwn": "Aliud quod afferes",
+				"Count": "{{claimed}} ex {{howMany}}",
+				"Full": "Sumptum"
+			},
+			"fundraise": {
+				"Title": "Collecta pecuniae",
+				"Goal": "Scopus in creditis",
+				"Purpose": "Cui usui est?",
+				"Raised": "{{raised}} ex {{goal}} creditis collecta",
+				"Contribute": "Conferre",
+				"Amount": "Credita",
+				"Confirm": "Hospitine {{amount}} credita dabis?",
+				"Yours": "{{amount}} credita dedisti",
+				"Balance": "{{balance}} credita habes"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Consilium Novus Eventus"
 		},
 		"tool": {
+			"rsvpMessage": {
+				"Title": "Nuntius tuus",
+				"Prompt": "Quid afferes? Aut notam ceteris relinque.",
+				"Placeholder": "e.g. Bellaria afferam",
+				"Save": "Servare",
+				"Add": "Nuntium addere",
+				"Edit": "Recensere"
+			},
 			"HostedBy": "Hosted by {{name}}",
 			"Name": "Nomen",
 			"AreYouIn": "Sint in vobis?",
@@ -129,6 +206,9 @@
 			"PrepaymentConfirm": "Pretium modicum unius dollaris imponemus. Numerum correspondentem creditorum accipies. Hi crediti ad solutionem plenam pro evento tuo adhibebuntur."
 		},
 		"composer": {
+			"Locks": "Haec non mutabuntur",
+			"Addons": "Additamenta",
+			"AskRsvpMessage": "Nuntium petere cum homines respondent",
 			"SetLocation": "Pone mihi Location",
 			"SetInfoLink": "Set info Link to additional",
 			"ChooseAvailability": "Elige Available Service",
@@ -255,6 +335,8 @@
 		"UserAlreadyCheckedIn": "{{1}} iam a {{2}} adscriptus est!"
 	},
 	"notifications": {
+		"EventChanged": "Singula mutata sunt: {{{stream.fields.title}}}",
+		"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" ex indice eventus {{{call 'message.getInstruction' 'eventTitle'}}} remotum est",
 		"EventActivityIn": "Actio eventus in {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Regulae frequentissimae mutatae sunt pro eventu {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "administrare vestri email subnotationes",

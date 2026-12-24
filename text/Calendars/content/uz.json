@@ -46,10 +46,87 @@
         "Sat": "shanba"
     },
     "event": {
+    	"edit": {
+    		"Edit": "Tahrirlash",
+    		"Save": "Saqlash",
+    		"Cancel": "Bekor qilish",
+    		"Change": "Oʻzgartirish",
+    		"ConfirmTitle": "Mehmonlarga xabar berilsinmi?",
+    		"Confirm": "Bu {{count}} kishiga xabar beradi.",
+    		"ConfirmOne": "Bu 1 kishiga xabar beradi.",
+    		"Locked": "Mezbon bu oʻzgarmasligiga vaʼda bergan: {{section}}",
+    		"BadCapacity": "Maksimum minimumdan katta va kelayotgan {{going}} kishidan kam boʻlmasligi kerak.",
+    		"Start": "Boshlanishi",
+    		"Hours": "Soat",
+    		"Minutes": "Daqiqa",
+    		"Min": "Minimum",
+    		"Max": "Maksimum",
+    		"Link": "Havola",
+    		"InfoLink": "Tadbir maʼlumoti havolasi",
+    		"TicketsLink": "Chipta havolasi",
+    		"HostTools": "Bu tadbirni oʻzgartirish",
+    		"LockMore": "Oʻzgartirmaslikka vaʼda berish",
+    		"Reconfirm": "Vaqt yoki joy oʻzgardi. Baribir kelasizmi?",
+    		"StillComing": "Ha, kelaman",
+    		"CantCome": "Yoʻq, kela olmayman",
+    		"sections": {
+    			"time": "Vaqt",
+    			"location": "Manzil",
+    			"online": "Onlayn havola",
+    			"links": "Maʼlumot va chipta havolalari",
+    			"capacity": "Guruh hajmi",
+    			"title": "Sarlavha",
+    			"description": "Tavsif"
+    		}
+    	},
+    	"extensions": {
+    		"Add": "Qoʻshish",
+    		"Settings": "Sozlamalar",
+    		"TurnOff": "Oʻchirish",
+    		"TurnOffConfirm": "Oʻchirilsinmi? Mehmonlarning tanlovlari olib tashlanadi va toʻlovlar qaytariladi.",
+    		"BadItems": "1 tadan {{max}} tagacha narsa yozing.",
+    		"BadGoal": "Maqsadni kreditlarda kiriting.",
+    		"BadAmount": "Necha kredit berishingizni kiriting.",
+    		"HostCannotContribute": "Mezbon oʻz yigʻimiga hissa qoʻsha olmaydi.",
+    		"ItemGone": "Bu narsa endi roʻyxatda yoʻq.",
+    		"ItemTaken": "Buni boshqa birov olib boʻlgan: {{item}}",
+    		"ChooseAtLeast": "Kamida shuncha narsa tanlang: {{count}}",
+    		"RsvpFirst": "Avval kelishingizni bildiring.",
+    		"bring": {
+    			"Title": "Olib kelinadigan narsalar",
+    			"MinPerPerson": "Har bir mehmon kamida olib keladi",
+    			"AllowGuestItems": "Mehmonlar narsa qoʻshishi mumkin",
+    			"Items": "Har qatorga bitta narsa. Ikkita soʻrash uchun x2 qoʻshing.",
+    			"Choose": "Nima olib kelishingizni tanlang",
+    			"Note": "Qanday turi? (ixtiyoriy)",
+    			"AddOwn": "Yana olib keladigan narsangiz",
+    			"Count": "{{howMany}} dan {{claimed}}",
+    			"Full": "Band"
+    		},
+    		"fundraise": {
+    			"Title": "Mablagʻ yigʻish",
+    			"Goal": "Kreditlarda maqsad",
+    			"Purpose": "Bu nima uchun?",
+    			"Raised": "{{goal}} kreditdan {{raised}} yigʻildi",
+    			"Contribute": "Hissa qoʻshish",
+    			"Amount": "Kreditlar",
+    			"Confirm": "Mezbonga {{amount}} kredit berilsinmi?",
+    			"Yours": "Siz {{amount}} kredit berdingiz",
+    			"Balance": "Sizda {{balance}} kredit bor"
+    		}
+    	},
         "preview": {
             "EventComposerDialogTitle": "Yangi tadbirni rejalashtirish"
         },
         "tool": {
+        	"rsvpMessage": {
+        		"Title": "Xabaringiz",
+        		"Prompt": "Nima olib kelasiz? Yoki boshqalarga eslatma qoldiring.",
+        		"Placeholder": "mas. Men shirinlik olib kelaman",
+        		"Save": "Saqlash",
+        		"Add": "Xabar qoʻshish",
+        		"Edit": "Tahrirlash"
+        	},
             "HostedBy": "Muallif: {{name}}",
             "Name": "Ism",
             "AreYouIn": "Siz kirganmisiz?",
@@ -127,6 +204,9 @@
             "WebRTCEnded": "Telekonferentsiya yakunlandi"
         },
         "composer": {
+        	"Locks": "Bular oʻzgarmaydi",
+        	"Addons": "Qoʻshimchalar",
+        	"AskRsvpMessage": "Javob berayotganda odamlardan xabar soʻrash",
             "SetLocation": "Mening joylashuvimni o&#39;rnating",
             "SetInfoLink": "Qo&#39;shimcha ma&#39;lumotlarga havolani o&#39;rnating",
             "ChooseAvailability": "Mavjud xizmatni tanlang",
@@ -252,6 +332,8 @@
         "confirmNo": "Yo&#39;q"
     },
     "notifications": {
+    	"EventChanged": "Tafsilotlar oʻzgardi: {{{stream.fields.title}}}",
+    	"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" {{{call 'message.getInstruction' 'eventTitle'}}} roʻyxatidan olib tashlandi",
         "EventActivityIn": "{{{stream.fields.title}}}dagi tadbir faolligi",
         "RecurringRulesChanged": "{{{call 'message.getInstruction' 'eventTitle'}}} hodisasi uchun takrorlanuvchi qoidalar oʻzgartirildi",
         "ManageEmailSubscriptions": "elektron pochta obunalaringizni boshqaring",

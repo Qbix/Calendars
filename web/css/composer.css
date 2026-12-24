@@ -100,6 +100,15 @@
 .Calendars_event_composer_tool .Calendars_step.Calendars_event_composer_payment::before {
 	content: "\e909"; color: #e5891e;
 }
+.Calendars_event_composer_tool .Calendars_event_composer_askRsvpMessage {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	margin-top: 10px;
+	white-space: normal;
+	text-align: left;
+}
 .Calendars_composer_payment_amount {
 	margin: 5px 0 0 0;
 }
@@ -314,4 +323,31 @@
 .Calendars_event_composer_SOC button[name=SOC_save] {
 	display: block;
 	margin: 10px auto;
+}
+.Calendars_event_composer_extras {
+	box-sizing: border-box;
+	width: 100%;
+	text-align: left;
+}
+.Calendars_event_composer_extras fieldset {
+	border: 0;
+	padding: 8px 0;
+	margin: 0;
+}
+.Calendars_event_composer_extras .Calendars_check {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 32px;
+}
+.Calendars_event_composer_extras .Calendars_field {
+	display: block;
+	margin: 6px 0;
+}
+.Calendars_event_composer_extras .Calendars_field input,
+.Calendars_event_composer_extras .Calendars_field textarea,
+.Calendars_event_composer_extras .Calendars_field select {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
 }

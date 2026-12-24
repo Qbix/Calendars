@@ -132,6 +132,10 @@
 				<option value="{{@key}}">{{this}}</option>
 			{{/each}}
 		</select>
+		<label class="Calendars_event_composer_askRsvpMessage">
+			<input type="checkbox" name="askRsvpMessage">
+			{{event.composer.AskRsvpMessage}}
+		</label>
 	</div>
 	<div class="Calendars_step Calendars_event_composer_payment">
 		{{{tool "Calendars/payment" currency=payment.currency}}}
