@@ -838,7 +838,7 @@ foreach ($globalHolidays as $date => $entries) {
 							break;
 
 						case 'openai':
-						$options['timeout'] = $timeout;
+							$options['timeout'] = $timeout;
 							$options['size'] = $size;
 							$options['quality'] = 'hd';
 							echo "[adapter] OpenAI: size={$size}, quality=hd\n";
