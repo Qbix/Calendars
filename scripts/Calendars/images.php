@@ -549,7 +549,7 @@ foreach ($globalHolidays as $date => $entries) {
 				$seenRanges[$id] = true;
 				$importance = Q::ifset($holidayImportance, $key, 0);
 
-				if ($key === 'new_years_day' && !isset($holidayImportance[$key])) {
+				if ($key === 'new_year_s_day' && !isset($holidayImportance[$key])) {
 					$importance = Q::ifset($holidayImportance, 'new_year_s_day', 0);
 				}
 				// Apply CLI holiday filters
