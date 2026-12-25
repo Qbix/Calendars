@@ -689,3 +689,57 @@ body .Q_contextual.Calendars_event_avatar_contextual .Q_listing li * {
 	display: block;
 	margin: 12px auto 0;
 }
+
+/* sections added below the event info: one card each */
+.Calendars_event_tool .Calendars_event_hostTools,
+.Calendars_event_tool .Calendars_extension {
+	margin: 8px 10px;
+	padding: 12px 14px;
+	background: var(--surface-raised, rgba(128, 128, 128, 0.15));
+	border-radius: var(--radius, 10px);
+}
+.Calendars_event_tool .Calendars_event_hostTools:empty,
+.Calendars_event_tool .Calendars_extension:empty {
+	display: none;
+}
+.Calendars_event_tool .Calendars_extension h3,
+.Calendars_event_tool .Calendars_event_hostTools h3 {
+	margin: 0 0 8px;
+	font-size: 16px;
+}
+.Calendars_event_tool .Calendars_event_hostRow {
+	min-height: 44px;
+	border-top: 1px solid var(--line, rgba(128, 128, 128, 0.25));
+}
+.Calendars_event_tool .Calendars_extension progress {
+	-webkit-appearance: none;
+	appearance: none;
+	height: 8px;
+	border: 0;
+	border-radius: 4px;
+	overflow: hidden;
+	background: rgba(128, 128, 128, 0.35);
+}
+.Calendars_event_tool .Calendars_extension progress::-webkit-progress-bar {
+	background: rgba(128, 128, 128, 0.35);
+}
+.Calendars_event_tool .Calendars_extension progress::-webkit-progress-value {
+	background: var(--accent, #3a7);
+}
+.Calendars_event_tool .Calendars_extension progress::-moz-progress-bar {
+	background: var(--accent, #3a7);
+}
+/* draw the pencil instead of relying on the font's ✎ glyph */
+.Calendars_event_tool .Calendars_pencil {
+	font-size: 0;
+}
+.Calendars_event_tool .Calendars_pencil::before {
+	content: '';
+	display: inline-block;
+	width: 18px;
+	height: 18px;
+	vertical-align: middle;
+	background-color: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.33-2.34a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.33-2.34a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
