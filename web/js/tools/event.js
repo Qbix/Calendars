@@ -1335,6 +1335,7 @@ Q.Tool.define("Calendars/event", function (options) {
 		if (Q.plugins.Travel
 		&& Q.getObject("fields.location", stream)
 		&& (stream.testWriteLevel(40) || stream.testPermission('Places/location')
+		|| stream.getAttribute('Travel/anyoneCanOffer')
 		|| (Calendars.Event.askAboutRide && stream.participant
 			&& stream.participant.getExtra('going') === 'yes'))) {
 			state.show.location = true;
