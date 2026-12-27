@@ -120,6 +120,7 @@
         },
         "tool": {
         	"rsvpMessage": {
+        		"Continue": "Terusake",
         		"Title": "Pesen sampeyan",
         		"Prompt": "Sampeyan nggawa apa? Utawa tinggalana cathetan kanggo liyane.",
         		"Placeholder": "upamane: Aku nggawa panganan legi",

@@ -211,6 +211,7 @@
 			"CancelRequest": "Cancel\u00b7la la sol\u00b7licitud",
 			"Join": "Uneix-te",
 			"rsvpMessage": {
+				"Continue": "Continua",
 				"Title": "El teu missatge",
 				"Prompt": "Qu\u00e8 portar\u00e0s? O deixa una nota per als altres.",
 				"Placeholder": "p. ex. Portar\u00e9 les postres",

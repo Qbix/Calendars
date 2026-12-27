@@ -210,6 +210,7 @@
 			"CancelRequest": "Anulare solicitare",
 			"Join": "Al\u0103tur\u0103-te",
 			"rsvpMessage": {
+				"Continue": "Continua",
 				"Title": "Mesajul t\u0103u",
 				"Prompt": "Ce aduci? Sau las\u0103 un mesaj pentru ceilal\u021bi.",
 				"Placeholder": "de ex. Aduc desertul",

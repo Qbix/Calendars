@@ -120,6 +120,7 @@
         },
         "tool": {
         	"rsvpMessage": {
+        		"Continue": "Sii wad",
         		"Title": "Fariintaada",
         		"Prompt": "Maxaad keenaysaa? Ama fariin uga tag kuwa kale.",
         		"Placeholder": "tusaale: Waxaan keeni doonaa macmacaan",

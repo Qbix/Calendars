@@ -210,6 +210,7 @@
 			"CancelRequest": "Talba g\u0127all-Ikkan\u010bellazzjoni",
 			"Join": "Ing\u0127aqad",
 			"rsvpMessage": {
+				"Continue": "Kompli",
 				"Title": "Il-messa\u0121\u0121 tieg\u0127ek",
 				"Prompt": "X'se \u0121\u0121ib? Jew \u0127alli nota g\u0127all-o\u0127rajn.",
 				"Placeholder": "e\u017c. Se n\u0121ib id-de\u017certa",

@@ -210,6 +210,7 @@
 			"CancelRequest": "T\u00fchista taotlus",
 			"Join": "Liitu",
 			"rsvpMessage": {
+				"Continue": "Jätka",
 				"Title": "Sinu s\u00f5num",
 				"Prompt": "Mida sa tood? V\u00f5i j\u00e4ta teistele m\u00e4rkus.",
 				"Placeholder": "nt Toon magustoidu",

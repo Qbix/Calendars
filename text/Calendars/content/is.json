@@ -210,6 +210,7 @@
 			"CancelRequest": "H\u00e6tta vi\u00f0 bei\u00f0ni",
 			"Join": "Vertu me\u00f0",
 			"rsvpMessage": {
+				"Continue": "Halda áfram",
 				"Title": "Skilabo\u00f0in \u00fe\u00edn",
 				"Prompt": "Hva\u00f0 kemur\u00f0u me\u00f0? E\u00f0a skildu eftir athugasemd fyrir hina.",
 				"Placeholder": "t.d. \u00c9g kem me\u00f0 eftirr\u00e9tt",

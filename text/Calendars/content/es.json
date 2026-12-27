@@ -210,6 +210,7 @@
 			"CancelRequest": "Solicitud de cancelaci\u00f3n",
 			"Join": "Unirse",
 			"rsvpMessage": {
+				"Continue": "Continuar",
 				"Title": "Tu mensaje",
 				"Prompt": "\u00bfQu\u00e9 vas a traer? O deja una nota para los dem\u00e1s.",
 				"Placeholder": "p. ej. Yo llevo el postre",

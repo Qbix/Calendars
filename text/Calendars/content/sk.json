@@ -210,6 +210,7 @@
 			"CancelRequest": "Zru\u0161i\u0165 \u017eiados\u0165",
 			"Join": "Pripoji\u0165 sa",
 			"rsvpMessage": {
+				"Continue": "ďalej",
 				"Title": "Va\u0161a spr\u00e1va",
 				"Prompt": "\u010co prinesiete? Alebo nechajte odkaz ostatn\u00fdm.",
 				"Placeholder": "napr. prinesiem z\u00e1kusok",

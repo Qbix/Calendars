@@ -210,6 +210,7 @@
 			"CancelRequest": "Richiesta di annullamento",
 			"Join": "Giuntura",
 			"rsvpMessage": {
+				"Continue": "Continua",
 				"Title": "Il tuo messaggio",
 				"Prompt": "Cosa porti? Oppure lascia una nota agli altri.",
 				"Placeholder": "es. Porto il dolce",

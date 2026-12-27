@@ -120,6 +120,7 @@
         },
         "tool": {
         	"rsvpMessage": {
+        		"Continue": "Tswella",
         		"Title": "Molaetsa wa hao",
         		"Prompt": "O tlisa eng? Kapa siela ba bang molaetsa.",
         		"Placeholder": "mohl. Ke tla tlisa dimonamonane",

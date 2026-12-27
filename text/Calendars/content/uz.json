@@ -120,6 +120,7 @@
         },
         "tool": {
         	"rsvpMessage": {
+        		"Continue": "Davom eting",
         		"Title": "Xabaringiz",
         		"Prompt": "Nima olib kelasiz? Yoki boshqalarga eslatma qoldiring.",
         		"Placeholder": "mas. Men shirinlik olib kelaman",

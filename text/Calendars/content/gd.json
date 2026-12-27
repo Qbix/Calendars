@@ -120,6 +120,7 @@
         },
         "tool": {
         	"rsvpMessage": {
+        		"Continue": "Lean air adhart",
         		"Title": "An teachdaireachd agad",
         		"Prompt": "Dè bheir thu leat? No fàg nòta do chàch.",
         		"Placeholder": "m.e. Bheir mi mìlseag",

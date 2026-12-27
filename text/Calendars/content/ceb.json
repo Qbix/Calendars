@@ -120,6 +120,7 @@
         },
         "tool": {
         	"rsvpMessage": {
+        		"Continue": "Padayon",
         		"Title": "Imong mensahe",
         		"Prompt": "Unsa imong dad-on? O pagbilin ug sulat alang sa uban.",
         		"Placeholder": "pananglitan: Magdala kog panam-is",

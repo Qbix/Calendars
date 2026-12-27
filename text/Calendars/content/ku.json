@@ -120,6 +120,7 @@
         },
         "tool": {
         	"rsvpMessage": {
+        		"Continue": "Berdewamkirin",
         		"Title": "Peyama te",
         		"Prompt": "Tu yê çi bînî? An ji yên din re nîşeyek bihêle.",
         		"Placeholder": "mînak: Ez ê şîraniyê bînim",

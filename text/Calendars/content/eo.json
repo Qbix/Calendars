@@ -120,6 +120,7 @@
         },
         "tool": {
         	"rsvpMessage": {
+        		"Continue": "Daŭrigu",
         		"Title": "Via mesaĝo",
         		"Prompt": "Kion vi alportos? Aŭ lasu noton por la aliaj.",
         		"Placeholder": "ekz. Mi alportos deserton",

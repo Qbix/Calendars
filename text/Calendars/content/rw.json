@@ -120,6 +120,7 @@
 		},
 		"tool": {
 			"rsvpMessage": {
+				"Continue": "Komeza",
 				"Title": "Ubutumwa bwawe",
 				"Prompt": "Uzazana iki? Cyangwa usigire abandi ubutumwa.",
 				"Placeholder": "urugero: Nzazana ibiryohera",

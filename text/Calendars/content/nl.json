@@ -211,6 +211,7 @@
 			"CancelRequest": "Verzoek annuleren",
 			"Join": "Meedoen",
 			"rsvpMessage": {
+				"Continue": "Doorgaan",
 				"Title": "Je bericht",
 				"Prompt": "Wat neem je mee? Of laat een berichtje achter voor de anderen.",
 				"Placeholder": "bijv. Ik neem het toetje mee",

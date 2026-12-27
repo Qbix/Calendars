@@ -210,6 +210,7 @@
 			"CancelRequest": "Anuluj \u017c\u0105danie",
 			"Join": "Do\u0142\u0105czy\u0107",
 			"rsvpMessage": {
+				"Continue": "Kontyntynuj",
 				"Title": "Twoja wiadomo\u015b\u0107",
 				"Prompt": "Co przyniesiesz? Albo zostaw notatk\u0119 dla innych.",
 				"Placeholder": "np. przynios\u0119 deser",

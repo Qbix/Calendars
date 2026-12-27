@@ -210,6 +210,7 @@
 			"CancelRequest": "K\u00e9relem visszavon\u00e1sa",
 			"Join": "Csatlakozik",
 			"rsvpMessage": {
+				"Continue": "Folytatni",
 				"Title": "Az \u00fczeneted",
 				"Prompt": "Mit hozol? Vagy hagyj \u00fczenetet a t\u00f6bbieknek.",
 				"Placeholder": "pl. Hozok desszertet",

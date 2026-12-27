@@ -120,6 +120,7 @@
         },
         "tool": {
         	"rsvpMessage": {
+        		"Continue": "Pitirizani",
         		"Title": "Uthenga wanu",
         		"Prompt": "Mubweretsa chiyani? Kapena siyirani ena uthenga.",
         		"Placeholder": "mwachitsanzo: Ndibweretsa zotsekemera",

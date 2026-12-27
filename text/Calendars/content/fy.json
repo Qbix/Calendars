@@ -120,6 +120,7 @@
         },
         "tool": {
         	"rsvpMessage": {
+        		"Continue": "Trochgean",
         		"Title": "Dyn berjocht",
         		"Prompt": "Wat nimsto mei? Of lit in notysje foar de oaren achter.",
         		"Placeholder": "bgl. Ik nim in neigesetsje mei",

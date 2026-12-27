@@ -120,6 +120,7 @@
 		},
 		"tool": {
 			"rsvpMessage": {
+				"Continue": "Enderera mberi",
 				"Title": "Meseji yako",
 				"Prompt": "Uri kuunza chii? Kana kusiyira vamwe chinyorwa.",
 				"Placeholder": "semuenzaniso: Ndichaunza zvinotapira",

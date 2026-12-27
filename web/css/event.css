@@ -662,10 +662,23 @@ body .Q_contextual.Calendars_event_avatar_contextual .Q_listing li * {
 	max-width: 100%;
 	margin-top: 6px;
 }
+.Calendars_extension_dialog_container .Q_dialog_slot {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
 .Calendars_extension_dialog {
-	box-sizing: border-box;
-	padding: 12px;
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
 	text-align: left;
+}
+.Calendars_dialog_body {
+	box-sizing: border-box;
+	min-height: 0;
+	overflow-y: auto;
+	-webkit-overflow-scrolling: touch;
+	padding: 12px;
 }
 .Calendars_extension_dialog .Calendars_field {
 	display: block;
@@ -679,6 +692,10 @@ body .Q_contextual.Calendars_event_avatar_contextual .Q_listing li * {
 	box-sizing: border-box;
 	width: 100%;
 }
+/* display:block above would otherwise show the note for items not ticked */
+.Calendars_extension_dialog input.Calendars_bring_note[hidden] {
+	display: none;
+}
 .Calendars_extension_dialog .Calendars_check {
 	display: flex;
 	align-items: center;
@@ -688,6 +705,13 @@ body .Q_contextual.Calendars_event_avatar_contextual .Q_listing li * {
 .Calendars_extension_dialog .Q_button {
 	display: block;
 	margin: 12px auto 0;
+}
+.Calendars_extension_dialog .Q_button.Calendars_dialog_ok {
+	box-sizing: border-box;
+	flex: 0 0 auto;
+	width: calc(100% - 24px);
+	min-height: 44px;
+	margin: 12px;
 }
 
 /* sections added below the event info: one card each */

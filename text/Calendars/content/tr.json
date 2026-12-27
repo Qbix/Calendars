@@ -210,6 +210,7 @@
 			"CancelRequest": "\u0130ptal Talebi",
 			"Join": "Kat\u0131lmak",
 			"rsvpMessage": {
+				"Continue": "Devam et",
 				"Title": "Mesaj\u0131n\u0131z",
 				"Prompt": "Ne getiriyorsunuz? Ya da di\u011ferlerine bir not b\u0131rak\u0131n.",
 				"Placeholder": "\u00f6r. Tatl\u0131 getirece\u011fim",

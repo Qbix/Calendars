@@ -210,6 +210,7 @@
 			"CancelRequest": "Cealaigh an tIarratas",
 			"Join": "B\u00edg\u00ed Linn",
 			"rsvpMessage": {
+				"Continue": "Leanúint ar aghaidh",
 				"Title": "Do theachtaireacht",
 				"Prompt": "Cad at\u00e1 \u00e1 thabhairt agat? N\u00f3 f\u00e1g n\u00f3ta do na daoine eile.",
 				"Placeholder": "m.sh. Tabharfaidh m\u00e9 milseog",

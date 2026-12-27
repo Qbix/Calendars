@@ -120,6 +120,7 @@
         },
         "tool": {
         	"rsvpMessage": {
+        		"Continue": "Teraskeun",
         		"Title": "Pesen anjeun",
         		"Prompt": "Anjeun mawa naon? Atawa tinggalkeun catetan pikeun nu séjén.",
         		"Placeholder": "contona: Abdi bakal mawa amis-amis",

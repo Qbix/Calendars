@@ -211,6 +211,7 @@
 			"CancelRequest": "Kanselleer Versoek",
 			"Join": "Sluit aan",
 			"rsvpMessage": {
+				"Continue": "Aanhou",
 				"Title": "Jou boodskap",
 				"Prompt": "Wat bring jy? Of los 'n nota vir die ander.",
 				"Placeholder": "bv. Ek sal nagereg bring",

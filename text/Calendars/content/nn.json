@@ -120,6 +120,7 @@
         },
         "tool": {
         	"rsvpMessage": {
+        		"Continue": "Fortsette",
         		"Title": "Meldinga di",
         		"Prompt": "Kva tek du med? Eller legg att eit notat til dei andre.",
         		"Placeholder": "t.d. Eg tek med dessert",

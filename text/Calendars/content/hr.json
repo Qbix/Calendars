@@ -211,6 +211,7 @@
 			"CancelRequest": "Otka\u017ei zahtjev",
 			"Join": "Pridru\u017ei se",
 			"rsvpMessage": {
+				"Continue": "Nastaviti",
 				"Title": "Va\u0161a poruka",
 				"Prompt": "\u0160to donosite? Ili ostavite poruku ostalima.",
 				"Placeholder": "npr. Donosim desert",

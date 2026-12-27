@@ -120,6 +120,7 @@
 		},
 		"tool": {
 			"rsvpMessage": {
+				"Continue": "Haere tonu",
 				"Title": "T\u014d karere",
 				"Prompt": "He aha t\u0101u e mauria mai ana? Waiho r\u0101nei he tuhipoka m\u0101 \u0113tahi atu.",
 				"Placeholder": "hei tauira: Ka mauria e au he wai reka",

@@ -211,6 +211,7 @@
 			"CancelRequest": "\u53d6\u6d88\u8bf7\u6c42",
 			"Join": "\u52a0\u5165",
 			"rsvpMessage": {
+				"Continue": "继续",
 				"Title": "\u4f60\u7684\u7559\u8a00",
 				"Prompt": "\u4f60\u5e26\u4ec0\u4e48\uff1f\u4e5f\u53ef\u4ee5\u7ed9\u5927\u5bb6\u7559\u8a00\u3002",
 				"Placeholder": "\u4f8b\u5982\uff1a\u6211\u5e26\u751c\u70b9",

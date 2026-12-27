@@ -120,6 +120,7 @@
 		},
 		"tool": {
 			"rsvpMessage": {
+				"Continue": "Segui",
 				"Title": "Your message",
 				"Prompt": "What are you bringing? Or leave a note for the others.",
 				"Placeholder": "e.g. I'll bring dessert",

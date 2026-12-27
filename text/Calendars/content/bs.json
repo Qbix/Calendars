@@ -120,6 +120,7 @@
 		},
 		"tool": {
 			"rsvpMessage": {
+				"Continue": "Nastavi",
 				"Title": "Va\u0161a poruka",
 				"Prompt": "\u0160ta donosite? Ili ostavite poruku drugima.",
 				"Placeholder": "npr. Donijet \u0107u desert",

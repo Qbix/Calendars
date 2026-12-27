@@ -211,6 +211,7 @@
 			"CancelRequest": "Eskaera bertan behera uztea",
 			"Join": "Batu",
 			"rsvpMessage": {
+				"Continue": "Jarraitu",
 				"Title": "Zure mezua",
 				"Prompt": "Zer ekarriko duzu? Edo utzi ohar bat besteentzat.",
 				"Placeholder": "adib. Postrea ekarriko dut",

@@ -211,6 +211,7 @@
 			"CancelRequest": "Sor\u011funu l\u0259\u011fv edin",
 			"Join": "Qo\u015fulun",
 			"rsvpMessage": {
+				"Continue": "Davam et",
 				"Title": "Mesaj\u0131n\u0131z",
 				"Prompt": "N\u0259 g\u0259tirirsiniz? V\u0259 ya ba\u015fqalar\u0131 \u00fc\u00e7\u00fcn qeyd yaz\u0131n.",
 				"Placeholder": "m\u0259s. Desert g\u0259tir\u0259c\u0259y\u0259m",

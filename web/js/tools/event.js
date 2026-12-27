@@ -566,16 +566,17 @@ Q.Tool.define("Calendars/event", function (options) {
 			Prompt: "What are you bringing? Or leave a note for the others.",
 			Placeholder: "",
 			Save: "Save",
+			Continue: "Continue",
 			Add: "Add a message",
 			Edit: "Edit"
 		}, Q.getObject('event.tool.rsvpMessage', this.text));
 	},
 
-	_promptRsvpMessage: function (callback) {
+	_promptRsvpMessage: function (callback, ok) {
 		var text = this._rsvpText();
 		Q.prompt(text.Prompt, callback, {
 			title: text.Title,
-			ok: text.Save,
+			ok: ok || text.Save,
 			placeholder: text.Placeholder,
 			maxLength: 100,
 			initialText: this.rsvpMessages[Users.loggedInUserId()] || '',
@@ -788,6 +789,9 @@ Q.Tool.define("Calendars/event", function (options) {
 		function finalizeUI () {
 			tool.updateInterface(going);
 			Q.handle(callback, tool, [true]);
+			if (going === 'yes') {
+				tool._askAboutRide();
+			}
 		};
 
 		if (!userId) {
@@ -899,7 +903,7 @@ Q.Tool.define("Calendars/event", function (options) {
 			}
 			tool._promptRsvpMessage(function (entered) {
 				callback(entered === null ? null : {message: entered});
-			});
+			}, tool._rsvpText().Continue);
 		}
 		if (Q.isEmpty(Calendars.Event.extensions)) {
 			return _messageOnly();
@@ -907,6 +911,11 @@ Q.Tool.define("Calendars/event", function (options) {
 		Q.addScript('{{Calendars}}/js/extensions.js', function () {
 			var E = Calendars.Extensions;
 			E.fetch(state.publisherId, state.streamName, function (err, data) {
+				if (err) {
+					// saving without their choices would only be refused
+					Q.alert(err);
+					return callback(null);
+				}
 				var bring = Q.getObject(['enabled', 'Calendars/bring'], data);
 				if (!bring) {
 					return _messageOnly();
@@ -925,7 +934,7 @@ Q.Tool.define("Calendars/event", function (options) {
 					E.dialog({
 						title: text.extensions.bring.Choose,
 						content: $content,
-						ok: rsvp.Save,
+						ok: rsvp.Continue,
 						getValue: function () {
 							var value = list.getValue();
 							if (going === 'yes' && value.items.length < list.required()) {
@@ -942,6 +951,34 @@ Q.Tool.define("Calendars/event", function (options) {
 				});
 			});
 		});
+	},
+
+	/**
+	 * After someone says they're coming, let them offer a ride or ask for one.
+	 * Turned on by the "Calendars"/"event"/"askAboutRide" config.
+	 */
+	_askAboutRide: function () {
+		var tool = this;
+		if (!Calendars.Event.askAboutRide
+		|| Number(tool.stream.getAttribute('startTime')) * 1000 < Date.now()) {
+			return;
+		}
+		// the widget appears, and loads this person's rides, once the tool has refreshed
+		var attempts = 20;
+		(function _ask() {
+			if (tool.removed) {
+				return;
+			}
+			var element = tool.element.querySelector('.Travel_trips_tool');
+			var trips = element && Q.Tool.from(element, 'Travel/trips');
+			if (!trips || trips.passengerSubscribed === undefined) {
+				return --attempts && setTimeout(_ask, 500);
+			}
+			// data-going is set on people who are already driving or riding
+			if (!element.getAttribute('data-going')) {
+				trips.selectNeedOffer();
+			}
+		})();
 	},
 
 	_saveGoing: function (targetGoing, message, extensions) {
@@ -1240,7 +1277,9 @@ Q.Tool.define("Calendars/event", function (options) {
 
 		if (Q.plugins.Travel
 		&& Q.getObject("fields.location", stream)
-		&& (stream.testWriteLevel(40) || stream.testPermission('Places/location'))) {
+		&& (stream.testWriteLevel(40) || stream.testPermission('Places/location')
+		|| (Calendars.Event.askAboutRide && stream.participant
+			&& stream.participant.getExtra('going') === 'yes'))) {
 			state.show.location = true;
 			state.show.trips = true;
 		} else if (!Q.getObject("fields.location", stream)

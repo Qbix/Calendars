@@ -132,7 +132,9 @@ E.form = function (name, settings, text) {
  */
 E.dialog = function (options) {
 	var result = null;
-	var $content = $('<div class="Calendars_extension_dialog">').append(options.content);
+	// the body scrolls, and the button stays at the bottom of the dialog
+	var $body = $('<div class="Calendars_dialog_body">').append(options.content);
+	var $content = $('<div class="Calendars_extension_dialog">').append($body);
 	var $ok = $('<button class="Q_button Calendars_dialog_ok" type="button">').text(options.ok);
 	$content.append($ok);
 	$ok.on('click', function () {

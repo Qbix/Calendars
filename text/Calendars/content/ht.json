@@ -120,6 +120,7 @@
 		},
 		"tool": {
 			"rsvpMessage": {
+				"Continue": "Kontinye",
 				"Title": "Mesaj ou",
 				"Prompt": "Kisa w ap pote? Oswa kite yon n\u00f2t pou l\u00f2t yo.",
 				"Placeholder": "egz. M ap pote des\u00e8",

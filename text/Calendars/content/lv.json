@@ -210,6 +210,7 @@
 			"CancelRequest": "Atcelt piepras\u012bjumu",
 			"Join": "Pievienoties",
 			"rsvpMessage": {
+				"Continue": "Turpināt",
 				"Title": "J\u016bsu zi\u0146a",
 				"Prompt": "Ko j\u016bs atnes\u012bsiet? Vai atst\u0101jiet piez\u012bmi p\u0101r\u0113jiem.",
 				"Placeholder": "piem., Atnes\u012b\u0161u desertu",

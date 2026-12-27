@@ -120,6 +120,7 @@
 		},
 		"tool": {
 			"rsvpMessage": {
+				"Continue": "Fortsette",
 				"Title": "Meldingen din",
 				"Prompt": "Hva tar du med? Eller legg igjen en hilsen til de andre.",
 				"Placeholder": "f.eks. Jeg tar med dessert",

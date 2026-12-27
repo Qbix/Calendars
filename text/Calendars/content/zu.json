@@ -120,6 +120,7 @@
 		},
 		"tool": {
 			"rsvpMessage": {
+				"Continue": "Qhubeka",
 				"Title": "Umlayezo wakho",
 				"Prompt": "Uletha ini? Noma shiyela abanye inothi.",
 				"Placeholder": "isib. Ngizoletha uphudingi",

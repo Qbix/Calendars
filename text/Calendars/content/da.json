@@ -211,6 +211,7 @@
 			"CancelRequest": "Annuller anmodning",
 			"Join": "Deltag",
 			"rsvpMessage": {
+				"Continue": "Blive ved",
 				"Title": "Din besked",
 				"Prompt": "Hvad tager du med? Eller skriv en hilsen til de andre.",
 				"Placeholder": "f.eks. Jeg tager dessert med",

@@ -120,6 +120,7 @@
         },
         "tool": {
         	"rsvpMessage": {
+        		"Continue": "Qhubeka",
         		"Title": "Umyalezo wakho",
         		"Prompt": "Uzisa ntoni? Okanye shiyela abanye inqaku.",
         		"Placeholder": "umz. Ndiza kuzisa isimuncumuncu",

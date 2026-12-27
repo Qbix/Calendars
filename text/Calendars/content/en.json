@@ -211,6 +211,7 @@
 			"PrepaymentConfirm": "We'll charge a nominal fee of $1. You'll receive the corresponding number of credits. These credits will be applied toward your full payment for the event.",
 			"Join": "Join",
 			"rsvpMessage": {
+				"Continue": "Continue",
 				"Title": "Your message",
 				"Prompt": "What are you bringing? Or leave a note for the others.",
 				"Placeholder": "e.g. I'll bring dessert",

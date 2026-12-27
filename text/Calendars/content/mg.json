@@ -120,6 +120,7 @@
 		},
 		"tool": {
 			"rsvpMessage": {
+				"Continue": "hanohy",
 				"Title": "Ny hafatrao",
 				"Prompt": "Inona no ho entinao? Na avelao hafatra ho an'ny hafa.",
 				"Placeholder": "oh. Hitondra tsindrin-tsakafo aho",

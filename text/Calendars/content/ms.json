@@ -210,6 +210,7 @@
 			"CancelRequest": "Batalkan Permintaan",
 			"Join": "Sertai",
 			"rsvpMessage": {
+				"Continue": "teruskan",
 				"Title": "Mesej anda",
 				"Prompt": "Apa yang anda bawa? Atau tinggalkan nota untuk yang lain.",
 				"Placeholder": "cth. Saya akan bawa pencuci mulut",

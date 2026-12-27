@@ -210,6 +210,7 @@
 			"CancelRequest": "Canslo Cais",
 			"Join": "Ymunwch",
 			"rsvpMessage": {
+				"Continue": "Parhau",
 				"Title": "Eich neges",
 				"Prompt": "Beth fyddwch yn ei ddod? Neu gadewch nodyn i'r lleill.",
 				"Placeholder": "e.e. Fe ddof \u00e2 phwdin",

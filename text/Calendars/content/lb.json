@@ -120,6 +120,7 @@
         },
         "tool": {
         	"rsvpMessage": {
+        		"Continue": "Fuert weider",
         		"Title": "Äre Message",
         		"Prompt": "Wat bréngt Dir mat? Oder loosst eng Notiz fir déi aner.",
         		"Placeholder": "z. B. Ech bréngen Dessert mat",

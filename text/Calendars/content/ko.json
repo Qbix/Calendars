@@ -210,6 +210,7 @@
 			"CancelRequest": "\ucde8\uc18c \uc694\uccad",
 			"Join": "\uac00\uc785\ud558\ub2e4",
 			"rsvpMessage": {
+				"Continue": "계속하다",
 				"Title": "\uba54\uc2dc\uc9c0",
 				"Prompt": "\ubb34\uc5c7\uc744 \uac00\uc838\uc624\uc2dc\ub098\uc694? \ub2e4\ub978 \uc0ac\ub78c\uc5d0\uac8c \uba54\ubaa8\ub97c \ub0a8\uaca8\ub3c4 \ub429\ub2c8\ub2e4.",
 				"Placeholder": "\uc608: \ub514\uc800\ud2b8\ub97c \uac00\uc838\uac08\uac8c\uc694",

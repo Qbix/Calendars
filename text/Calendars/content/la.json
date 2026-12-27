@@ -120,6 +120,7 @@
 		},
 		"tool": {
 			"rsvpMessage": {
+				"Continue": "continue",
 				"Title": "Nuntius tuus",
 				"Prompt": "Quid afferes? Aut notam ceteris relinque.",
 				"Placeholder": "e.g. Bellaria afferam",

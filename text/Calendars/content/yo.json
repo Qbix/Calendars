@@ -120,6 +120,7 @@
         },
         "tool": {
         	"rsvpMessage": {
+        		"Continue": "Tesiwaju",
         		"Title": "Ọ̀rọ̀ rẹ",
         		"Prompt": "Kí lo ń mú bọ̀? Tàbí fi ọ̀rọ̀ sílẹ̀ fún àwọn yòókù.",
         		"Placeholder": "bí àpẹẹrẹ: Màá mú oúnjẹ aládùn wá",

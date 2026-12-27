@@ -210,6 +210,7 @@
 			"CancelRequest": "Prekli\u010di zahtevo",
 			"Join": "Pridru\u017ei se",
 			"rsvpMessage": {
+				"Continue": "Nadaljuj",
 				"Title": "Va\u0161e sporo\u010dilo",
 				"Prompt": "Kaj boste prinesli? Ali pustite sporo\u010dilo drugim.",
 				"Placeholder": "npr. Prinesel bom sladico",

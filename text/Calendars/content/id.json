@@ -120,6 +120,7 @@
 		},
 		"tool": {
 			"rsvpMessage": {
+				"Continue": "Melanjutkan",
 				"Title": "Pesan Anda",
 				"Prompt": "Apa yang Anda bawa? Atau tinggalkan catatan untuk yang lain.",
 				"Placeholder": "mis. Saya akan bawa pencuci mulut",

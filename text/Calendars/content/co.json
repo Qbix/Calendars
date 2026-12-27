@@ -120,6 +120,7 @@
         },
         "tool": {
         	"rsvpMessage": {
+        		"Continue": "Cuntinuà",
         		"Title": "U vostru messaghju",
         		"Prompt": "Chì purtate? O lasciate una nota per l'altri.",
         		"Placeholder": "es. Purteraghju u dessert",

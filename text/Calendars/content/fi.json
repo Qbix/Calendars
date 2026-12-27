@@ -210,6 +210,7 @@
 			"CancelRequest": "Peruuta pyynt\u00f6",
 			"Join": "Liity",
 			"rsvpMessage": {
+				"Continue": "Jatkaa",
 				"Title": "Viestisi",
 				"Prompt": "Mit\u00e4 tuot? Tai j\u00e4t\u00e4 viesti muille.",
 				"Placeholder": "esim. Tuon j\u00e4lkiruoan",

@@ -120,6 +120,7 @@
         },
         "tool": {
         	"rsvpMessage": {
+        		"Continue": "Ci gaba",
         		"Title": "Saƙonka",
         		"Prompt": "Me za ka kawo? Ko ka bar saƙo ga sauran.",
         		"Placeholder": "misali: Zan kawo kayan zaƙi",

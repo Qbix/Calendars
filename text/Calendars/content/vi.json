@@ -210,6 +210,7 @@
 			"CancelRequest": "Y\u00eau c\u1ea7u h\u1ee7y b\u1ecf",
 			"Join": "Tham gia",
 			"rsvpMessage": {
+				"Continue": "Tiếp tục",
 				"Title": "L\u1eddi nh\u1eafn c\u1ee7a b\u1ea1n",
 				"Prompt": "B\u1ea1n s\u1ebd mang g\u00ec? Ho\u1eb7c \u0111\u1ec3 l\u1ea1i ghi ch\u00fa cho m\u1ecdi ng\u01b0\u1eddi.",
 				"Placeholder": "vd. T\u00f4i s\u1ebd mang m\u00f3n tr\u00e1ng mi\u1ec7ng",

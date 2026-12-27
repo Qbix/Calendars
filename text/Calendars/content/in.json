@@ -211,6 +211,7 @@
 			"CancelRequest": "Pembatalan Permintaan",
 			"Join": "Bergabung",
 			"rsvpMessage": {
+				"Continue": "Terus",
 				"Title": "Pesan Anda",
 				"Prompt": "Apa yang Anda bawa? Atau tinggalkan catatan untuk yang lain.",
 				"Placeholder": "mis. Saya akan bawa pencuci mulut",

@@ -120,6 +120,7 @@
         },
         "tool": {
         	"rsvpMessage": {
+        		"Continue": "Magpatuloy",
         		"Title": "Ang mensahe mo",
         		"Prompt": "Ano ang dadalhin mo? O mag-iwan ng tala sa iba.",
         		"Placeholder": "hal. Magdadala ako ng panghimagas",

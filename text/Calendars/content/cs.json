@@ -211,6 +211,7 @@
 			"CancelRequest": "Zru\u0161it po\u017eadavek",
 			"Join": "P\u0159ipojit se",
 			"rsvpMessage": {
+				"Continue": "Pokračovat",
 				"Title": "Va\u0161e zpr\u00e1va",
 				"Prompt": "Co p\u0159inesete? Nebo nechte vzkaz ostatn\u00edm.",
 				"Placeholder": "nap\u0159. p\u0159inesu z\u00e1kusek",
