@@ -98,14 +98,13 @@ Q.Tool.define("Calendars/event/extensions", function () {
 					claimed: item.claims.length, howMany: item.howMany
 				})));
 			}
-			var $who = $('<span class="Calendars_bring_who">').appendTo($row);
-			item.claims.forEach(function (c) {
-				var $wrap = $('<span class="Calendars_bring_claim">').appendTo($who);
-				tool._avatar(c.userId, c.note).appendTo($wrap);
-				if (c.note) {
-					$wrap.append($('<span class="Calendars_bring_claim_note">').text(c.note));
-				}
-			});
+			// who is bringing it, under the item; what exactly is in the touch label
+			if (item.claims.length) {
+				var $who = $('<div class="Calendars_bring_who">').appendTo($row);
+				item.claims.forEach(function (c) {
+					tool._avatar(c.userId, c.note || item.title).appendTo($who);
+				});
+			}
 			$section.append($row);
 		});
 

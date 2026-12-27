@@ -636,13 +636,10 @@ body .Q_contextual.Calendars_event_avatar_contextual .Q_listing li * {
 	padding: 4px 0;
 }
 .Calendars_event_tool .Calendars_bring_count,
-.Calendars_event_tool .Calendars_bring_claim_note,
 .Calendars_event_tool .Calendars_fundraise_balance {
 	opacity: 0.7;
 	font-size: 0.9em;
 }
-.Calendars_event_tool .Calendars_bring_who,
-.Calendars_event_tool .Calendars_bring_claim,
 .Calendars_event_tool .Calendars_fundraise_people {
 	display: inline-flex;
 	flex-wrap: wrap;
@@ -766,4 +763,17 @@ body .Q_contextual.Calendars_event_avatar_contextual .Q_listing li * {
 	background-color: currentColor;
 	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.33-2.34a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/%3E%3C/svg%3E") center / contain no-repeat;
 	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.33-2.34a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.Calendars_event_tool .Calendars_bring_who {
+	display: flex;
+	flex-wrap: wrap;
+	flex-basis: 100%;
+	gap: 6px;
+}
+/* press and hold shows the touch label, not the image menu */
+.Calendars_event_tool .Calendars_extension [data-touchlabel],
+.Calendars_event_tool .Calendars_extension [data-touchlabel] img {
+	-webkit-touch-callout: none;
+	-webkit-user-select: none;
+	user-select: none;
 }
