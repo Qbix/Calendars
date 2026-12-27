@@ -71,7 +71,9 @@ Q.Tool.define("Calendars/event/extensions", function () {
 			$el.append($add);
 		}
 		Q.activate(tool.element, function () {
-			Q.Pointer.activateTouchlabels(tool.element);
+			// on the body, which does nothing if touch labels are already on there;
+			// a second listener on an inner element shows every label twice
+			Q.Pointer.activateTouchlabels(document.body);
 		});
 	},
 
