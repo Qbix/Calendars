@@ -109,6 +109,19 @@ Q.Tool.define("Calendars/event", function (options) {
 		var instructions = JSON.parse(message.instructions);
 		tool.refreshParticipants({ participant: instructions.participant });
 	}, tool);
+
+	// accepting an invite to this event continues on to the same thing
+	// the "Request to Attend" button does
+	Streams.onInviteResolved.set(function (accepted, params) {
+		var invited = Q.getObject('stream.fields', params)
+			|| Q.getObject('stream', params) || {};
+		if (!accepted
+		|| invited.publisherId !== state.publisherId
+		|| invited.name !== state.streamName) {
+			return;
+		}
+		tool.going('yes');
+	}, tool);
 },
 
 {
@@ -781,6 +794,7 @@ Q.Tool.define("Calendars/event", function (options) {
 
 
 		function revertUI () {
+			tool._rideQuestionDone();
 			Q.handle(callback, tool, [false]);
 			if (tool.$goingElement) {
 				tool.$goingElement.removeClass("Q_working");
@@ -873,6 +887,11 @@ Q.Tool.define("Calendars/event", function (options) {
 		}
 		var extensions = Q.getObject("extensions", options);
 
+		// set before saving, because onGoing can fire while it is still saving
+		if (going === "yes") {
+			tool._expectRideQuestion();
+		}
+
 		if (isPublisher || state.isAdmin || !state.payment || going === "maybe") {
 			return tool._saveGoing(going, message, extensions)
 				.then(finalizeUI)
@@ -956,29 +975,67 @@ Q.Tool.define("Calendars/event", function (options) {
 	/**
 	 * After someone says they're coming, let them offer a ride or ask for one.
 	 * Turned on by the "Calendars"/"event"/"askAboutRide" config.
+	 * Use afterRideQuestion() to open other dialogs once this one is closed.
 	 */
 	_askAboutRide: function () {
 		var tool = this;
-		if (!Calendars.Event.askAboutRide
-		|| Number(tool.stream.getAttribute('startTime')) * 1000 < Date.now()) {
-			return;
+		if (!tool._shouldAskAboutRide()) {
+			return tool._rideQuestionDone();
 		}
 		// the widget appears, and loads this person's rides, once the tool has refreshed
 		var attempts = 20;
 		(function _ask() {
 			if (tool.removed) {
-				return;
+				return tool._rideQuestionDone();
 			}
 			var element = tool.element.querySelector('.Travel_trips_tool');
 			var trips = element && Q.Tool.from(element, 'Travel/trips');
 			if (!trips || trips.passengerSubscribed === undefined) {
-				return --attempts && setTimeout(_ask, 500);
+				return --attempts ? setTimeout(_ask, 500) : tool._rideQuestionDone();
 			}
 			// data-going is set on people who are already driving or riding
-			if (!element.getAttribute('data-going')) {
-				trips.selectNeedOffer();
+			if (element.getAttribute('data-going')) {
+				return tool._rideQuestionDone();
 			}
+			trips.selectNeedOffer(undefined, function (chose) {
+				tool._rideQuestionDone(chose);
+			});
 		})();
+	},
+
+	_shouldAskAboutRide: function () {
+		return !!Calendars.Event.askAboutRide && !!Q.plugins.Travel
+			&& !!this.stream.fields.location
+			&& Number(this.stream.getAttribute('startTime')) * 1000 > Date.now();
+	},
+
+	_expectRideQuestion: function () {
+		if (!this.rideQuestionQueue && this._shouldAskAboutRide()) {
+			this.rideQuestionQueue = [];
+		}
+	},
+
+	_rideQuestionDone: function (chose) {
+		var tool = this;
+		var queue = tool.rideQuestionQueue;
+		delete tool.rideQuestionQueue;
+		Q.each(queue, function () {
+			Q.handle(this, tool, [chose]);
+		});
+	},
+
+	/**
+	 * Call a function once the "offer or need a ride" question is over,
+	 * or right away if it isn't being asked.
+	 * @method afterRideQuestion
+	 * @param {Function} callback Receives true if they went on to need or offer
+	 *  a ride, so the caller can avoid opening something over it
+	 */
+	afterRideQuestion: function (callback) {
+		if (this.rideQuestionQueue) {
+			return this.rideQuestionQueue.push(callback);
+		}
+		Q.handle(callback, this);
 	},
 
 	_saveGoing: function (targetGoing, message, extensions) {
