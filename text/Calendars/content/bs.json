@@ -206,7 +206,7 @@
 			"PrepaymentConfirm": "Naplatit \u0107emo nominalnu naknadu od 1 dolara. Dobit \u0107ete odgovaraju\u0107i broj kredita. Ovi krediti \u0107e biti primijenjeni na va\u0161u punu uplatu za doga\u0111aj."
 		},
 		"composer": {
-			"Locks": "Ovo se ne\u0107e mijenjati",
+			"Locks": "Sprije\u010di izmjenu polja",
 			"Addons": "Dodaci",
 			"AskRsvpMessage": "Tra\u017eite poruku kada ljudi potvrde dolazak",
 			"SetLocation": "Postavite moju lokaciju",

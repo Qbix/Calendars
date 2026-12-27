@@ -222,7 +222,7 @@
 			"NotGoing": "Nie Gaan"
 		},
 		"composer": {
-			"Locks": "Hierdie sal nie verander nie",
+			"Locks": "Verhoed dat velde verander word",
 			"Addons": "Byvoegings",
 			"AskRsvpMessage": "Vra mense vir 'n boodskap wanneer hulle antwoord",
 			"SetLocation": "Stel My ligging",

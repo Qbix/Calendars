@@ -221,7 +221,7 @@
 			"Close": "Close"
 		},
 		"composer": {
-			"Locks": "These will not change",
+			"Locks": "Prevent changing fields",
 			"Addons": "Add-ons",
 			"AskRsvpMessage": "Ask people for a message when they RSVP",
 			"SetLocation": "Set My Location",

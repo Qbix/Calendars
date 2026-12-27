@@ -221,7 +221,7 @@
 			"NotGoing": "Ich gehe nicht"
 		},
 		"composer": {
-			"Locks": "Dies \u00e4ndert sich nicht",
+			"Locks": "\u00c4nderungen an Feldern verhindern",
 			"Addons": "Erweiterungen",
 			"AskRsvpMessage": "Bei der Zusage um eine Nachricht bitten",
 			"SetLocation": "Meinen Standort festlegen",

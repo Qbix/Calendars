@@ -200,7 +200,7 @@
             "AvailabilityWarning": "Rediger tilgjengeligheten &quot;{{title}}&quot; for å oppdatere tilbakevendende innstillinger"
         },
         "composer": {
-        	"Locks": "Desse blir ikkje endra",
+        	"Locks": "Hindre endring av felt",
         	"Addons": "Tillegg",
         	"AskRsvpMessage": "Be om ei melding når folk svarer",
             "SetLocation": "Angi min posisjon",

@@ -222,7 +222,7 @@
 			"NotGoing": "G\u00e5r ikke"
 		},
 		"composer": {
-			"Locks": "Dette \u00e6ndres ikke",
+			"Locks": "Forhindr \u00e6ndring af felter",
 			"Addons": "Tilf\u00f8jelser",
 			"AskRsvpMessage": "Bed om en besked ved tilmelding",
 			"SetLocation": "Indstil min placering",

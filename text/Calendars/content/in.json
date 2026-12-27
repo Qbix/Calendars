@@ -222,7 +222,7 @@
 			"NotGoing": "Tidak Pergi"
 		},
 		"composer": {
-			"Locks": "Ini tidak akan berubah",
+			"Locks": "Cegah perubahan isian",
 			"Addons": "Pengaya",
 			"AskRsvpMessage": "Minta pesan saat orang mengonfirmasi kehadiran",
 			"SetLocation": "Tetapkan Lokasi Saya",

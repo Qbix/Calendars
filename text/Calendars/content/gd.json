@@ -204,7 +204,7 @@
             "WebRTCEnded": "Thàinig tele-cho-labhairt gu crìch"
         },
         "composer": {
-        	"Locks": "Chan atharraich iad seo",
+        	"Locks": "Bac atharrachadh raointean",
         	"Addons": "Tuilleadain",
         	"AskRsvpMessage": "Iarr teachdaireachd nuair a fhreagras daoine",
             "SetLocation": "Suidhich mo shuidheachadh",

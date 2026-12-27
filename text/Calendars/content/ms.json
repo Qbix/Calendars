@@ -221,7 +221,7 @@
 			"NotGoing": "Tidak Akan Pergi"
 		},
 		"composer": {
-			"Locks": "Ini tidak akan berubah",
+			"Locks": "Halang perubahan medan",
 			"Addons": "Tambahan",
 			"AskRsvpMessage": "Minta mesej apabila orang mengesahkan kehadiran",
 			"SetLocation": "Tetapkan Lokasi Saya",

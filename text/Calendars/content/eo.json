@@ -204,7 +204,7 @@
             "WebRTCEnded": "Telekonferenco finiĝis"
         },
         "composer": {
-        	"Locks": "Ĉi tiuj ne ŝanĝiĝos",
+        	"Locks": "Malpermesi ŝanĝon de kampoj",
         	"Addons": "Aldonaĵoj",
         	"AskRsvpMessage": "Peti mesaĝon kiam homoj respondas",
             "SetLocation": "Agordu Mian Lokon",

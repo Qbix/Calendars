@@ -231,3 +231,48 @@
 }
 /* </livestream started notification template> */
 
+
+/* pickadate only ships a light theme; this follows the device's dark mode */
+@media (prefers-color-scheme: dark) {
+	.picker .picker__box, .picker .picker__list-item {
+		background: var(--surface, #1e1e1e);
+		color: var(--text, #fff);
+	}
+	.picker .picker__month, .picker .picker__year, .picker .picker__weekday,
+	.picker .picker__day--infocus { color: var(--text, #fff); }
+	.picker .picker__day--outfocus { color: var(--text-muted, #b5b5b5); }
+	.picker .picker__nav--prev:before { border-right-color: var(--text, #fff); }
+	.picker .picker__nav--next:before { border-left-color: var(--text, #fff); }
+	.picker .picker__nav--prev:hover, .picker .picker__nav--next:hover,
+	.picker .picker__day--infocus:hover, .picker .picker__day--outfocus:hover,
+	.picker .picker__day--highlighted {
+		background: var(--surface-hover, #333);
+		color: var(--text, #fff);
+	}
+	.picker .picker__day--selected, .picker .picker__day--selected:hover {
+		background: #0089ec;
+		color: #fff;
+	}
+	.picker .picker__day--disabled, .picker .picker__day--disabled:hover {
+		background: transparent;
+		border-color: transparent;
+		color: #777;
+		cursor: default;
+	}
+	.picker .picker__nav--disabled, .picker .picker__nav--disabled:hover { background: none; }
+	.picker .picker__nav--disabled:before {
+		border-right-color: var(--surface-hover, #333);
+		border-left-color: var(--surface-hover, #333);
+	}
+	.picker .picker__button--today, .picker .picker__button--clear, .picker .picker__button--close {
+		background: var(--surface-raised, #2a2a2a);
+		border-color: var(--surface, #1e1e1e);
+		color: var(--text, #fff);
+	}
+	.picker .picker__button--today:hover, .picker .picker__button--clear:hover, .picker .picker__button--close:hover,
+	.picker .picker__button--today:focus, .picker .picker__button--clear:focus, .picker .picker__button--close:focus {
+		background: var(--surface-hover, #333);
+		border-color: #0089ec;
+	}
+	.picker .picker__button--close:before { color: var(--text-muted, #b5b5b5); }
+}

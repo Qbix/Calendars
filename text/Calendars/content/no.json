@@ -206,7 +206,7 @@
 			"PrepaymentConfirm": "Vi tar et nominelt gebyr p\u00e5 1 dollar. Du vil motta tilsvarende antall kreditter. Disse kredittene vil bli brukt mot full betaling for arrangementet."
 		},
 		"composer": {
-			"Locks": "Dette endres ikke",
+			"Locks": "Hindre endring av felt",
 			"Addons": "Tillegg",
 			"AskRsvpMessage": "Be om en melding ved p\u00e5melding",
 			"SetLocation": "Angi Min posisjon",

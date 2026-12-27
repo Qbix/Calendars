@@ -637,7 +637,7 @@ Q.Tool.define("Calendars/event/composer", function(options) {
 		}
 	},
 	/**
-	 * Add the "will not change" checkboxes and the add-ons to the composer
+	 * Add the collapsed "Prevent changing fields" and "Add-ons" sections to the composer
 	 */
 	_addExtras: function () {
 		var tool = this;
@@ -647,8 +647,18 @@ Q.Tool.define("Calendars/event/composer", function(options) {
 		Q.addScript('{{Calendars}}/js/extensions.js', function () {
 			var E = Q.Calendars.Extensions;
 			E.text(function (text) {
-				var $locks = $('<fieldset class="Calendars_composer_locks">')
-					.append($('<legend>').text(text.composer.Locks)).appendTo($extras);
+				function _section(id, title) {
+					var $content = $('<div class="Calendars_composer_' + id + '">');
+					var element = Q.Tool.setUpElement('div', 'Q/expandable', {
+						title: title,
+						content: [$content[0]],
+						autoCollapseSiblings: false
+					}, id, tool.prefix);
+					$extras.append(element);
+					Q.activate(element);
+					return $content;
+				}
+				var $locks = _section('locks', text.composer.Locks);
 				['time', 'location', 'online', 'links', 'capacity', 'title', 'description']
 				.forEach(function (section) {
 					$locks.append($('<label class="Calendars_check">').append(
@@ -660,8 +670,7 @@ Q.Tool.define("Calendars/event/composer", function(options) {
 				if (Q.isEmpty(available)) {
 					return;
 				}
-				var $addons = $('<fieldset class="Calendars_composer_addons">')
-					.append($('<legend>').text(text.composer.Addons)).appendTo($extras);
+				var $addons = _section('addons', text.composer.Addons);
 				Q.each(available, function (name) {
 					var short = name.split('/').pop();
 					var form = E.form(name, null, text);

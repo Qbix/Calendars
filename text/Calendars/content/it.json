@@ -221,7 +221,7 @@
 			"NotGoing": "Non andr\u00f2"
 		},
 		"composer": {
-			"Locks": "Questo non cambier\u00e0",
+			"Locks": "Impedisci la modifica dei campi",
 			"Addons": "Componenti aggiuntivi",
 			"AskRsvpMessage": "Chiedi un messaggio a chi conferma la presenza",
 			"SetLocation": "Imposta la mia posizione",

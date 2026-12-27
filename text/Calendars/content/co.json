@@ -204,7 +204,7 @@
             "WebRTCEnded": "A teleconferenza hè finita"
         },
         "composer": {
-        	"Locks": "Questi ùn cambieranu micca",
+        	"Locks": "Impedisce di cambià i campi",
         	"Addons": "Estensioni",
         	"AskRsvpMessage": "Dumandà un messaghju quandu a ghjente risponde",
             "SetLocation": "Set My Location",

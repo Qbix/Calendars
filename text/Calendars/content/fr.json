@@ -221,7 +221,7 @@
 			"NotGoing": "Je n&#39;y vais pas"
 		},
 		"composer": {
-			"Locks": "Ceci ne changera pas",
+			"Locks": "Emp\u00eacher la modification de champs",
 			"Addons": "Modules",
 			"AskRsvpMessage": "Demander un message aux participants quand ils r\u00e9pondent",
 			"SetLocation": "D\u00e9finir ma position",

@@ -222,7 +222,7 @@
 			"NotGoing": "Ik ga niet"
 		},
 		"composer": {
-			"Locks": "Dit verandert niet",
+			"Locks": "Wijzigen van velden voorkomen",
 			"Addons": "Uitbreidingen",
 			"AskRsvpMessage": "Vraag om een bericht bij aanmelding",
 			"SetLocation": "Mijn locatie instellen",

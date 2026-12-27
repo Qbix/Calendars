@@ -221,7 +221,7 @@
 			"NotGoing": "Gitmiyorum"
 		},
 		"composer": {
-			"Locks": "Bunlar de\u011fi\u015fmeyecek",
+			"Locks": "Alanlar\u0131n de\u011fi\u015ftirilmesini engelle",
 			"Addons": "Ek \u00f6zellikler",
 			"AskRsvpMessage": "Kat\u0131l\u0131m yan\u0131t\u0131nda mesaj iste",
 			"SetLocation": "Konumumu Ayarla",

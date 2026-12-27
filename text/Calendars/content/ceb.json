@@ -204,7 +204,7 @@
             "WebRTCEnded": "Natapos ang teleconference"
         },
         "composer": {
-        	"Locks": "Dili kini mausab",
+        	"Locks": "Pugngi ang pag-usab sa mga field",
         	"Addons": "Mga dugang",
         	"AskRsvpMessage": "Pangayo ug mensahe kon motubag ang mga tawo",
             "SetLocation": "Ibutang ang Akong Lokasyon",

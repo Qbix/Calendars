@@ -221,7 +221,7 @@
 			"NotGoing": "G\u00e5r inte"
 		},
 		"composer": {
-			"Locks": "Detta \u00e4ndras inte",
+			"Locks": "F\u00f6rhindra \u00e4ndring av f\u00e4lt",
 			"Addons": "Till\u00e4gg",
 			"AskRsvpMessage": "Be om ett meddelande n\u00e4r folk svarar",
 			"SetLocation": "St\u00e4ll in min plats",

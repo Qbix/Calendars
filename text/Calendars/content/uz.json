@@ -204,7 +204,7 @@
             "WebRTCEnded": "Telekonferentsiya yakunlandi"
         },
         "composer": {
-        	"Locks": "Bular oʻzgarmaydi",
+        	"Locks": "Maydonlarni oʻzgartirishni taqiqlash",
         	"Addons": "Qoʻshimchalar",
         	"AskRsvpMessage": "Javob berayotganda odamlardan xabar soʻrash",
             "SetLocation": "Mening joylashuvimni o&#39;rnating",

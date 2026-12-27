@@ -206,7 +206,7 @@
 			"PrepaymentConfirm": "Kami akan mengenakan biaya nominal sebesar $1. Anda akan menerima sejumlah kredit yang sesuai. Kredit ini akan digunakan untuk mengurangi total pembayaran Anda untuk acara tersebut."
 		},
 		"composer": {
-			"Locks": "Ini tidak akan berubah",
+			"Locks": "Cegah perubahan isian",
 			"Addons": "Pengaya",
 			"AskRsvpMessage": "Minta pesan saat orang mengonfirmasi kehadiran",
 			"SetLocation": "Setel Lokasi Saya",

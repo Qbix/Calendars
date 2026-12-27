@@ -221,7 +221,7 @@
 			"NotGoing": "Ddim yn Mynd"
 		},
 		"composer": {
-			"Locks": "Ni fydd y rhain yn newid",
+			"Locks": "Atal newid meysydd",
 			"Addons": "Ychwanegion",
 			"AskRsvpMessage": "Gofyn am neges pan fydd pobl yn ateb",
 			"SetLocation": "Gosod Fy Lleoliad",

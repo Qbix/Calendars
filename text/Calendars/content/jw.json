@@ -204,7 +204,7 @@
             "WebRTCEnded": "Teleconference rampung"
         },
         "composer": {
-        	"Locks": "Iki ora bakal owah",
+        	"Locks": "Cegah owah-owahan kolom",
         	"Addons": "Tambahan",
         	"AskRsvpMessage": "Njaluk pesen nalika wong mangsuli",
             "SetLocation": "Setel Lokasiku",
