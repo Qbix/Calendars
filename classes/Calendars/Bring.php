@@ -140,15 +140,7 @@ class Calendars_Bring extends Calendars_Extension
 
 	private function notifyRemoved($event, $item, $userId)
 	{
-		$stream = Streams_Stream::fetch($userId, $userId, 'Calendars/user/reminders');
-		if (!$stream) {
-			// only installs which ran the 0.4.5.2 upgrade have this for everyone
-			$stream = Streams::create($userId, $userId, 'Calendars/reminders', array(
-				'name' => 'Calendars/user/reminders'
-			), array('skipAccess' => true));
-			$stream->subscribe(array('userId' => $userId, 'skipAccess' => true));
-		}
-		$stream->post($event->publisherId, array(
+		Calendars_Event::remindersStream($userId)->post($event->publisherId, array(
 			'type' => 'Calendars/bring/removed',
 			'instructions' => array(
 				'item' => $item->title,
@@ -157,6 +149,35 @@ class Calendars_Bring extends Calendars_Extension
 				'link' => $event->url()
 			)
 		), true);
+	}
+
+	/**
+	 * Tell the other guests what someone is now bringing
+	 */
+	private function announceClaims($event, $userId, $titles)
+	{
+		$event->post($userId, array(
+			'type' => 'Calendars/bring/claimed',
+			'instructions' => array(
+				'items' => implode(', ', $titles),
+				'eventTitle' => $event->title
+			)
+		), true);
+	}
+
+	/**
+	 * The titles of the items chosen in an RSVP, for the "is coming" message
+	 */
+	function titles($list, $data)
+	{
+		$items = $this->items($list);
+		$result = array();
+		foreach ($this->chosen($data) as $name => $note) {
+			if (isset($items[$name])) {
+				$result[] = $items[$name]->title;
+			}
+		}
+		return $result;
 	}
 
 	function data($event, $list, $userId, $isAdmin)
@@ -243,17 +264,21 @@ class Calendars_Bring extends Calendars_Extension
 		}
 	}
 
-	function saveRsvp($event, $list, $userId, $data, $going)
+	function saveRsvp($event, $list, $userId, $data, $going, $announced = false)
 	{
 		if (!isset($data)) {
 			return;
 		}
 		$chosen = $this->chosen($data);
 		$changed = false;
+		$added = array();
 		foreach ($this->items($list) as $name => $item) {
 			$claims = $this->claims($item);
 			if (isset($chosen[$name])) {
 				if (!isset($claims[$userId]) or $claims[$userId] !== $chosen[$name]) {
+					if (!isset($claims[$userId])) {
+						$added[] = $item->title;
+					}
 					$this->claim($item, $userId, $chosen[$name]);
 					$changed = true;
 				}
@@ -264,6 +289,9 @@ class Calendars_Bring extends Calendars_Extension
 		}
 		if ($changed) {
 			self::live($event, $userId, $this->name);
+		}
+		if ($added and !$announced and $going !== 'no') {
+			$this->announceClaims($event, $userId, $added);
 		}
 	}
 
@@ -314,6 +342,7 @@ class Calendars_Bring extends Calendars_Extension
 		$item = $this->createItem($list, $title, 0, count($items) + 1);
 		$this->claim($item, $userId, '');
 		self::live($event, $userId, $this->name);
+		$this->announceClaims($event, $userId, array($title));
 	}
 
 	function leave($event, $list, $userId)

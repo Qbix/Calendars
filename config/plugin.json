@@ -198,6 +198,7 @@
 						"post": true
 					},
 					"Calendars/going": {
+						"skipAuthor": true,
 						"subject": ["Calendars/content", ["notifications", "EventActivityIn"]]
 					},
 					"Calendars/checkin": {
@@ -205,7 +206,18 @@
 					},
 					"Calendars/event/changed": {
 						"post": false,
-						"subject": ["Calendars/content", ["notifications", "EventChanged"]]
+						"skipAuthor": true,
+						"subject": "{{{call \"message.subject\" language avatar}}}"
+					},
+					"Calendars/event/cancelled": {
+						"post": false,
+						"skipAuthor": true,
+						"subject": "{{{call \"message.subject\" language avatar}}}"
+					},
+					"Calendars/bring/claimed": {
+						"post": false,
+						"skipAuthor": true,
+						"subject": "{{{call \"message.subject\" language avatar}}}"
 					},
 					"Calendars/event/webrtc/started": {
 						"post": false
@@ -225,8 +237,7 @@
 					"filter": {
 						"messages": {
 							"Calendars/going": {
-								"instructions": {"going": "yes"},
-								"participant": {"going": "maybe"}
+								"instructions": {"going": "yes"}
 							}
 						},
 						"notifications": 0
@@ -305,7 +316,8 @@
 						"subject": ["Calendars/content", ["notifications", "Calendars/reminder"]]
 					},
 					"Calendars/bring/removed": {
-						"subject": ["Calendars/content", ["notifications", "ItemRemoved"]]
+						"post": false,
+						"subject": "{{{call \"message.subject\" language avatar}}}"
 					}
 				}
 			}

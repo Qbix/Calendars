@@ -51,6 +51,20 @@ function Calendars_going_post($params)
 		}
 	}
 
+	// someone who is joining now can be announced together with what they bring
+	$options = array();
+	if ($going === 'yes' and $previous !== 'yes') {
+		$bringing = array();
+		foreach ($extensions as $name => $pair) {
+			if (isset($data[$name]) and method_exists($pair[0], 'titles')) {
+				$bringing = array_merge($bringing, $pair[0]->titles($pair[1], $data[$name]));
+			}
+		}
+		if ($bringing) {
+			$options['messageInstructions'] = array('bringing' => implode(', ', $bringing));
+		}
+	}
+
 	$location = Places_Location::fromStream($stream);
 	$endTime = $stream->getAttribute('endTime');
 	$text = Q_Text::get("Calendars/content");
@@ -81,7 +95,7 @@ function Calendars_going_post($params)
 			$participant = Calendars_Event::going($stream, $user->id, $going);
 			break;
 		case 'yes':
-			$participant = Calendars_Event::going($stream, $user->id, $going, array("autoCharge" => true));
+			$participant = Calendars_Event::going($stream, $user->id, $going, array("autoCharge" => true) + $options);
 			break;
 	}
 
@@ -89,7 +103,8 @@ function Calendars_going_post($params)
 		Calendars_Event::setRsvpMessage($stream, $participant, $r['message']);
 	}
 	foreach ($extensions as $name => $pair) {
-		$pair[0]->saveRsvp($stream, $pair[1], $user->id, Q::ifset($data, $name, null), $going);
+		$pair[0]->saveRsvp($stream, $pair[1], $user->id, Q::ifset($data, $name, null), $going,
+			!empty($options['messageInstructions']));
 	}
 
 	// answering again confirms that a new time or place still suits them

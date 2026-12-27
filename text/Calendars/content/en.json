@@ -360,6 +360,24 @@
 		"confirmNo": "No"
 	},
 	"notifications": {
+		"AndBringing": "(bringing {{items}})",
+		"ViewEvent": "View the event",
+		"BringClaimed": "{{name}} is bringing {{items}} to {{title}}.",
+		"BringClaimedSubject": "{{name}} is bringing {{items}}",
+		"BringRemoved": "\"{{item}}\" was removed from the list for {{title}}, so you no longer need to bring it.",
+		"BringRemovedSubject": "No need to bring {{item}}",
+		"Cancelled": "{{title}} on {{when}} has been cancelled.",
+		"CancelledSubject": "Cancelled: {{title}}",
+		"ChangedSubject": "Details changed: {{title}}",
+		"ChangedIntro": "{{title}} has changed.",
+		"ChangedTime": "New time: {{when}}.",
+		"ChangedPlace": "New place: {{venue}}.",
+		"ChangedOther": "Also updated: {{list}}.",
+		"PleaseConfirm": "Please confirm that you can still come.",
+		"sections": {
+		"Calendars/bring": "Things to bring",
+		"Calendars/fundraise": "Fundraiser"
+		},
 		"EventChanged": "Details changed: {{{stream.fields.title}}}",
 		"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" was removed from the list for {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Event activity in {{{stream.fields.title}}}",

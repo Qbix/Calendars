@@ -338,7 +338,13 @@ class Calendars_Edit
 		$event->post($userId, array(
 			'type' => self::MESSAGE_TYPE,
 			'content' => '',
-			'instructions' => array('changes' => $changes)
+			'instructions' => array(
+				'changes' => $changes,
+				'eventTitle' => $event->title,
+				'startTime' => (int)$event->getAttribute('startTime'),
+				'timezoneName' => $event->getAttribute('timezoneName'),
+				'venue' => $event->getAttribute('venue')
+			)
 		), true);
 	}
 

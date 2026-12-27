@@ -1250,6 +1250,7 @@ class Calendars_Event extends Base_Calendars_Event
 		$stream->post($user->id, array(
 			'type' => 'Calendars/going',
 			'instructions' => array('going' => $going)
+				+ Q::ifset($options, 'messageInstructions', array())
 		), true);
 
 		Q::event('Calendars/event/going', compact(
@@ -1258,6 +1259,33 @@ class Calendars_Event extends Base_Calendars_Event
 		), 'after');
 
 		return $_return($participant);
+	}
+
+	/**
+	 * The personal stream on which a user is told things meant only for them.
+	 * It is created and subscribed to the first time it's needed.
+	 * @method remindersStream
+	 * @static
+	 * @param {string} $userId
+	 * @return {Streams_Stream}
+	 */
+	static function remindersStream($userId)
+	{
+		$stream = Streams_Stream::fetch($userId, $userId, 'Calendars/user/reminders');
+		if (!$stream) {
+			// only installs which ran the 0.4.5.2 upgrade have this for everyone
+			$stream = Streams::create($userId, $userId, 'Calendars/reminders', array(
+				'name' => 'Calendars/user/reminders'
+			), array('skipAccess' => true));
+		}
+		if (!Streams_Subscription::select()->where(array(
+			'publisherId' => $userId,
+			'streamName' => $stream->name,
+			'ofUserId' => $userId
+		))->fetchDbRow()) {
+			$stream->subscribe(array('userId' => $userId, 'skipAccess' => true));
+		}
+		return $stream;
 	}
 
 	/**
