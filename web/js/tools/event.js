@@ -316,6 +316,7 @@ Q.Tool.define("Calendars/event", function (options) {
 
 		tool.participantsTool = tool.child('Streams_participants');
 		if (tool.participantsTool) {
+			tool.participantsTool.state.touchlabel = tool._rsvpLabel.bind(tool);
 			if (stream.getAttribute('askRsvpMessage')) {
 				tool.participantsTool.element.style.display = 'flex';
 			}
@@ -488,6 +489,7 @@ Q.Tool.define("Calendars/event", function (options) {
 			publisherId: state.publisherId,
 			streamName: state.streamName,
 			ordering: ordering,
+			touchlabel: tool._rsvpLabel.bind(tool),
 			invite: { readLevel: 25 },
 			avatar: { icon: '40' }
 		});
@@ -607,6 +609,25 @@ Q.Tool.define("Calendars/event", function (options) {
 		if (userId === Users.loggedInUserId()) {
 			tool._updateRsvpRow();
 		}
+	},
+
+	// the message someone left, for the "See All" dialog of participants
+	_rsvpLabel: function (userId, participant) {
+		if (!this.stream || !this.stream.getAttribute('askRsvpMessage')) {
+			return null;
+		}
+		if (userId in this.rsvpMessages) {
+			return this.rsvpMessages[userId];
+		}
+		var extra = participant && participant.extra;
+		if (typeof extra === 'string') {
+			try {
+				extra = JSON.parse(extra);
+			} catch (e) {
+				extra = null;
+			}
+		}
+		return extra && extra.content;
 	},
 
 	_setTouchlabel: function (element, userId) {
