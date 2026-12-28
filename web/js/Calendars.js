@@ -302,6 +302,7 @@ Calendars.Event = {
 			});
 
 			Q.Dialogs.push({
+				emoji: '📅',
 				title: title,
 				content: $('<div class="Calendars_addToCalendar_content" />')
 					.append($buttons),
@@ -334,6 +335,7 @@ Calendars.Event = {
 			var text = Q.getObject(['attendance'], content) || {};
 
 			Q.Dialogs.push({
+				emoji: options.emoji || '🙋',
 				title: options.title || text.Title || "Attendance",
 				className: 'Calendars_attendance_dialog '
 					+ (options.className || ''),
@@ -953,6 +955,7 @@ Calendars.Recurring = {
 			var $endDate = $("<input placeholder='" + dialogText.endDate + "' value='" + (options.endDate || "") + "'>");
 
 			Q.Dialogs.push({
+				emoji: '🔁',
 				title: text.event.composer.RecurringTitle,
 				className: 'Calendars_recurring_dialog Calendars_recurring_dialog_' + action,
 				apply: action !== 'view',

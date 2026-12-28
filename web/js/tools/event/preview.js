@@ -284,6 +284,7 @@ Q.Tool.define("Calendars/event/preview", ["Streams/preview"], function(options, 
 		var state = tool.state;
 		var ps = tool.preview.state;
 		Q.Dialogs.push({
+			emoji: '📅',
 			title: tool.text.preview.EventComposerDialogTitle,
 			content: Q.Tool.setUpElement('div', 'Calendars/event/composer', {
 				publisherId: ps.publisherId

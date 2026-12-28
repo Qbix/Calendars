@@ -96,6 +96,7 @@ Q.Tool.define("Calendars/service/browser", function(options) {
 		// Calendars/availability
 		tool.$availabilityButton.on(Q.Pointer.fastclick, function () {
 			Q.Dialogs.push({
+				emoji: '🕒',
 				title: tool.text.event.composer.ChooseAvailability,
 				className: 'Calendars_composer_availabilities',
 				content: $("<div />").tool("Calendars/availabilities", {

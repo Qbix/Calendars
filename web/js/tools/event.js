@@ -1271,6 +1271,7 @@ Q.Tool.define("Calendars/event", function (options) {
 				return;
 			}
 			Q.Dialogs.push({
+				emoji: '💳',
 				className: "Q_dialog_audio",
 				title: tool.text.payment.confirmationDialog.title,
 				content: html,
@@ -1526,6 +1527,7 @@ Q.Tool.define("Calendars/event", function (options) {
 					});
 
 					Q.Dialogs.push({
+						emoji: '⏰',
 						title: tool.text.event.tool.SetReminders,
 						className: "Calendars_event_reminders",
 						template: {
@@ -1834,6 +1836,7 @@ Q.Tool.define("Calendars/event", function (options) {
 			}
 
 			Q.Dialogs.push({
+				emoji: '🎟️',
 				title: going === 'yes' ? toolText.ManageReservation : toolText.MakeReservation,
 				className: "Calendars_event_relatedParticipants",
 				template: {

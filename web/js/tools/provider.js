@@ -199,6 +199,7 @@ Q.Tool.define("Calendars/provider", function (options) {
 	edit: function () {
 		var tool = this;
 		Q.Dialogs.push({
+			emoji: '✏️',
 			title: tool.text.EditTitle,
 			className: 'Calendars_provider_edit_dialog',
 			content: Q.Tool.setUpElement('div', 'Calendars/provider/edit', {

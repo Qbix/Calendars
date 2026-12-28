@@ -59,6 +59,7 @@ Q.Tool.define("Calendars/event/composer", function(options) {
 		var title = Q.getObject(['composer', 'location', 'Title'], tool.text);
 		var element = Q.Tool.setUpElement('div', 'Places/user/location');
 		Q.Dialogs.push({
+			emoji: '📍',
 			title: title || 'Set Your Location',
 			content: element,
 			onActivate: function (dialog) {
@@ -77,6 +78,7 @@ Q.Tool.define("Calendars/event/composer", function(options) {
 		var $button = $("button.Calendars_event_composer_publisher_button", tool.element);
 
 		Q.Dialogs.push({
+			emoji: '👥',
 			title: Q.getObject(['event', 'composer', 'ChoosePublisher'], tool.text) || "Choose Publisher",
 			className: 'Calendars_composer_publisher',
 			content: $('<div>').tool('Users/list', {
@@ -173,6 +175,7 @@ Q.Tool.define("Calendars/event/composer", function(options) {
 			}
 		}, state.interests);
 		Q.Dialogs.push({
+			emoji: '🎯',
 			title: title || "Choose an Activity",
 			className: 'Streams_dialog_interests',
 			stylesheet: '{{Q}}/css/tools/expandable.css',
@@ -340,6 +343,7 @@ Q.Tool.define("Calendars/event/composer", function(options) {
 		$schedulerButton.on(Q.Pointer.fastclick, function () {
 			var eventTitle = $("input", tool.$title).val();
 			Q.Dialogs.push({
+				emoji: '🎥',
 				title: Q.getObject(['event', 'composer', 'scheduleTeleconference'], tool.text),
 				className: '',
 				apply: true,

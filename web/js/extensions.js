@@ -147,6 +147,7 @@ E.dialog = function (options) {
 	});
 	Q.Dialogs.push({
 		title: options.title,
+		emoji: options.emoji || '🧩',
 		className: 'Calendars_extension_dialog_container',
 		content: $content[0],
 		destroyOnClose: true,

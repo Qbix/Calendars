@@ -419,6 +419,7 @@ Q.Tool.define("Calendars/availability/preview", ["Streams/preview"], function(op
 					content = content.interpolate(tool.text.availabilities);
 
 					Q.Dialogs.push({
+						emoji: '👉',
 						title: tool.text.availabilities.SelectAction,
 						content: content,
 						className: "Calendars_availability_staff_actions",
