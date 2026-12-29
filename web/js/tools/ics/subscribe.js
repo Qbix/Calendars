@@ -72,6 +72,7 @@ Q.Tool.define("Calendars/ics/subscribe", function(options) {
         }
         function macSubscribe() {
             Q.Dialogs.push({
+                emoji: '📆',
                 title: Q.getObject('subscribe.subscribeToCalendar', tool.text),
                 className: 'Calendars_subscribe_dialog',
                 apply: true,
@@ -95,6 +96,7 @@ Q.Tool.define("Calendars/ics/subscribe", function(options) {
 
             function step1() {
                 Q.Dialogs.push({
+                    emoji: '📆',
                     title: Q.getObject('subscribe.subscribeToCalendar', tool.text),
                     className: 'Calendars_subscribe_dialog',
                     apply: true,
@@ -118,6 +120,7 @@ Q.Tool.define("Calendars/ics/subscribe", function(options) {
             }
             function step2() {
                 Q.Dialogs.push({
+                    emoji: '📆',
                     title: Q.getObject('subscribe.subscribeToCalendar', tool.text),
                     className: 'Calendars_subscribe_dialog',
                     apply: true,

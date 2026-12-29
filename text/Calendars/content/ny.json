@@ -46,10 +46,88 @@
         "Sat": "Loweruka"
     },
     "event": {
+    	"edit": {
+    		"Edit": "Sinthani",
+    		"Save": "Sungani",
+    		"Cancel": "Lekani",
+    		"Change": "Sinthani",
+    		"ConfirmTitle": "Tidziwitse alendo?",
+    		"Confirm": "Izi zidzadziwitsa anthu {{count}}.",
+    		"ConfirmOne": "Izi zidzadziwitsa munthu 1.",
+    		"Locked": "Wochereza analonjeza kuti izi sizidzasintha: {{section}}",
+    		"BadCapacity": "Chiwerengero chachikulu chiyenera kuposa chochepa, ndipo chisachepere anthu {{going}} omwe akubwera kale.",
+    		"Start": "Kuyamba",
+    		"Hours": "Maola",
+    		"Minutes": "Mphindi",
+    		"Min": "Chochepa",
+    		"Max": "Chachikulu",
+    		"Link": "Ulalo",
+    		"InfoLink": "Ulalo wa zambiri za mwambo",
+    		"TicketsLink": "Ulalo wa matikiti",
+    		"HostTools": "Sinthani mwambowu",
+    		"LockMore": "Lonjezani kusasintha",
+    		"Reconfirm": "Nthawi kapena malo asintha. Kodi mubwerabe?",
+    		"StillComing": "Inde, ndibwerabe",
+    		"CantCome": "Ayi, sindingathe",
+    		"sections": {
+    			"time": "Nthawi",
+    			"location": "Malo",
+    			"online": "Ulalo wa pa intaneti",
+    			"links": "Maulalo a zambiri ndi matikiti",
+    			"capacity": "Kukula kwa gulu",
+    			"title": "Mutu",
+    			"description": "Kufotokozera"
+    		}
+    	},
+    	"extensions": {
+    		"Add": "Onjezani",
+    		"Settings": "Makonzedwe",
+    		"TurnOff": "Zimitsani",
+    		"TurnOffConfirm": "Tizimitse izi? Zosankha za alendo zidzachotsedwa ndipo zopereka zidzabwezedwa.",
+    		"BadItems": "Lembani zinthu kuyambira 1 mpaka {{max}}.",
+    		"BadGoal": "Lembani cholinga mu makirediti.",
+    		"BadAmount": "Lembani makirediti angati opereka.",
+    		"HostCannotContribute": "Wochereza sangapereke ku chopereka chake.",
+    		"ItemGone": "Chinthucho sichilinso pamndandanda.",
+    		"ItemTaken": "Wina watenga kale: {{item}}",
+    		"ChooseAtLeast": "Sankhani zinthu zosachepera izi: {{count}}",
+    		"RsvpFirst": "Choyamba nenani kuti mubwera.",
+    		"bring": {
+    			"Title": "Zinthu zobweretsa",
+    			"MinPerPerson": "Mlendo aliyense abweretse osachepera",
+    			"AllowGuestItems": "Alendo akhoza kuwonjezera zinthu",
+    			"Items": "Chinthu chimodzi pa mzere. Onjezani x2 kupempha ziwiri.",
+    			"Choose": "Sankhani zomwe mubweretse",
+    			"Note": "Mtundu wanji? (ngati mukufuna)",
+    			"AddOwn": "China chomwe mubweretse",
+    			"Count": "{{claimed}} mwa {{howMany}}",
+    			"Full": "Chatengedwa"
+    		},
+    		"fundraise": {
+    			"Title": "Kusonkhetsa ndalama",
+    			"Goal": "Cholinga mu makirediti",
+    			"Purpose": "Ndi cha chiyani?",
+    			"Raised": "Asonkhetsa makirediti {{raised}} mwa {{goal}}",
+    			"Contribute": "Perekani",
+    			"Amount": "Makirediti",
+    			"Confirm": "Kupatsa wochereza makirediti {{amount}}?",
+    			"Yours": "Mwapereka makirediti {{amount}}",
+    			"Balance": "Muli ndi makirediti {{balance}}"
+    		}
+    	},
         "preview": {
             "EventComposerDialogTitle": "Konzani Chochitika Chatsopano"
         },
         "tool": {
+        	"rsvpMessage": {
+        		"Continue": "Pitirizani",
+        		"Title": "Uthenga wanu",
+        		"Prompt": "Mubweretsa chiyani? Kapena siyirani ena uthenga.",
+        		"Placeholder": "mwachitsanzo: Ndibweretsa zotsekemera",
+        		"Save": "Sungani",
+        		"Add": "Onjezani uthenga",
+        		"Edit": "Sinthani"
+        	},
             "HostedBy": "Yolembedwa ndi {{name}}",
             "Name": "Dzina",
             "AreYouIn": "Kodi muli mkati?",
@@ -127,6 +205,9 @@
             "WebRTCEnded": "Teleconference inatha"
         },
         "composer": {
+        	"Locks": "Letsani kusintha kwa magawo",
+        	"Addons": "Zowonjezera",
+        	"AskRsvpMessage": "Pemphani uthenga anthu poyankha",
             "SetLocation": "Khazikitsani Malo Anga",
             "SetInfoLink": "Khazikitsani Link kuti mudziwe zambiri",
             "ChooseAvailability": "Sankhani Ntchito Yopezeka",
@@ -252,6 +333,8 @@
         "confirmNo": "Ayi"
     },
     "notifications": {
+    	"EventChanged": "Zambiri zasintha: {{{stream.fields.title}}}",
+    	"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" chachotsedwa pamndandanda wa {{{call 'message.getInstruction' 'eventTitle'}}}",
         "EventActivityIn": "Zochitika mu {{{stream.fields.title}}}",
         "RecurringRulesChanged": "Malamulo obwerezabwereza asinthidwa pazochitika {{{call 'message.getInstruction' 'eventTitle'}}}",
         "ManageEmailSubscriptions": "konzani zolembetsa zanu za imelo",

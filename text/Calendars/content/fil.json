@@ -46,6 +46,75 @@
 		"Sat": "Sabado"
 	},
 	"event": {
+		"edit": {
+			"Edit": "I-edit",
+			"Save": "I-save",
+			"Cancel": "Kanselahin",
+			"Change": "Palitan",
+			"ConfirmTitle": "Abisuhan ang mga bisita?",
+			"Confirm": "Aabisuhan nito ang {{count}} tao.",
+			"ConfirmOne": "Aabisuhan nito ang 1 tao.",
+			"Locked": "Nangako ang host na hindi ito magbabago: {{section}}",
+			"BadCapacity": "Dapat mas malaki ang maximum kaysa minimum, at hindi bababa sa {{going}} taong pupunta na.",
+			"Start": "Magsisimula",
+			"Hours": "Oras",
+			"Minutes": "Minuto",
+			"Min": "Minimum",
+			"Max": "Maximum",
+			"Link": "Link",
+			"InfoLink": "Link ng impormasyon ng event",
+			"TicketsLink": "Link ng tiket",
+			"HostTools": "Baguhin ang event na ito",
+			"LockMore": "Ipangakong hindi babaguhin",
+			"Reconfirm": "Nagbago ang oras o lugar. Pupunta ka pa ba?",
+			"StillComing": "Oo, pupunta pa ako",
+			"CantCome": "Hindi, hindi ko kaya",
+			"sections": {
+				"time": "Oras",
+				"location": "Lokasyon",
+				"online": "Online na link",
+				"links": "Mga link ng impormasyon at tiket",
+				"capacity": "Laki ng grupo",
+				"title": "Pamagat",
+				"description": "Paglalarawan"
+			}
+		},
+		"extensions": {
+			"Add": "Idagdag",
+			"Settings": "Mga setting",
+			"TurnOff": "I-off",
+			"TurnOffConfirm": "I-off ito? Aalisin ang mga pinili ng bisita at ibabalik ang mga ambag.",
+			"BadItems": "Maglista ng 1 hanggang {{max}} na item.",
+			"BadGoal": "Maglagay ng target sa credits.",
+			"BadAmount": "Ilagay kung ilang credits ang ibibigay.",
+			"HostCannotContribute": "Hindi maaaring mag-ambag ang host sa sarili niyang pondo.",
+			"ItemGone": "Wala na sa listahan ang item na iyon.",
+			"ItemTaken": "May ibang kumuha na: {{item}}",
+			"ChooseAtLeast": "Pumili ng hindi bababa sa ganitong dami ng item: {{count}}",
+			"RsvpFirst": "Sabihin muna na pupunta ka.",
+			"bring": {
+				"Title": "Mga dadalhin",
+				"MinPerPerson": "Bawat bisita ay magdadala ng hindi bababa sa",
+				"AllowGuestItems": "Makapagdaragdag ng item ang mga bisita",
+				"Items": "Isang item bawat linya. Idagdag ang x2 para humiling ng dalawa.",
+				"Choose": "Piliin ang dadalhin mo",
+				"Note": "Anong klase? (opsyonal)",
+				"AddOwn": "Iba pang dadalhin mo",
+				"Count": "{{claimed}} sa {{howMany}}",
+				"Full": "Nakuha na"
+			},
+			"fundraise": {
+				"Title": "Pangangalap ng pondo",
+				"Goal": "Target sa credits",
+				"Purpose": "Para saan ito?",
+				"Raised": "{{raised}} sa {{goal}} credits ang nalikom",
+				"Contribute": "Mag-ambag",
+				"Amount": "Credits",
+				"Confirm": "Magbigay ng {{amount}} credits sa host?",
+				"Yours": "Nagbigay ka ng {{amount}} credits",
+				"Balance": "Mayroon kang {{balance}} credits"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Planuhin ang Bagong Kaganapan"
 		},
@@ -141,10 +210,22 @@
 			"updateTeleconference": "I-update ang Telekumperensya",
 			"CancelRequest": "Kanselahin ang Kahilingan",
 			"Join": "Sumali",
+			"rsvpMessage": {
+				"Continue": "Magpatuloy",
+				"Title": "Ang mensahe mo",
+				"Prompt": "Ano ang dadalhin mo? O mag-iwan ng tala sa iba.",
+				"Placeholder": "hal. Magdadala ako ng panghimagas",
+				"Save": "I-save",
+				"Add": "Magdagdag ng mensahe",
+				"Edit": "I-edit"
+			},
 			"Close": "Isara",
 			"NotGoing": "Hindi Pupunta"
 		},
 		"composer": {
+			"Locks": "Pigilan ang pagbabago ng mga field",
+			"Addons": "Mga add-on",
+			"AskRsvpMessage": "Humingi ng mensahe kapag sumasagot ang mga tao",
 			"SetLocation": "Itakda ang Aking Lokasyon",
 			"ChooseActivity": "Pumili ng Aktibidad",
 			"ChoosePublisher": "Pumili ng Publisher",
@@ -237,6 +318,8 @@
 		"UserAlreadyCheckedIn": "Na-check in na {{1}} ng {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "Nagbago ang mga detalye: {{{stream.fields.title}}}",
+		"ItemRemoved": "Inalis ang \"{{{call 'message.getInstruction' 'item'}}}\" sa listahan para sa {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Aktibidad ng kaganapan sa {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Ang nagbabagong panuntunan ay nagbago para sa kaganapan {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "pamahalaan ang iyong mga subscription sa email",

@@ -46,10 +46,88 @@
         "Sat": "शनिवार"
     },
     "event": {
+    	"edit": {
+    		"Edit": "संपादन करा",
+    		"Save": "जतन करा",
+    		"Cancel": "रद्द करा",
+    		"Change": "बदला",
+    		"ConfirmTitle": "पाहुण्यांना कळवायचे?",
+    		"Confirm": "यामुळे {{count}} लोकांना कळवले जाईल.",
+    		"ConfirmOne": "यामुळे १ व्यक्तीला कळवले जाईल.",
+    		"Locked": "यजमानांनी वचन दिले आहे की हे बदलणार नाही: {{section}}",
+    		"BadCapacity": "कमाल संख्या किमानपेक्षा जास्त आणि आधीच येणाऱ्या {{going}} लोकांपेक्षा कमी नसावी.",
+    		"Start": "सुरुवात",
+    		"Hours": "तास",
+    		"Minutes": "मिनिटे",
+    		"Min": "किमान",
+    		"Max": "कमाल",
+    		"Link": "दुवा",
+    		"InfoLink": "कार्यक्रम माहितीचा दुवा",
+    		"TicketsLink": "तिकीट दुवा",
+    		"HostTools": "हा कार्यक्रम बदला",
+    		"LockMore": "न बदलण्याचे वचन द्या",
+    		"Reconfirm": "वेळ किंवा ठिकाण बदलले आहे. तुम्ही अजूनही येणार का?",
+    		"StillComing": "होय, येणार",
+    		"CantCome": "नाही, येऊ शकत नाही",
+    		"sections": {
+    			"time": "वेळ",
+    			"location": "ठिकाण",
+    			"online": "ऑनलाइन दुवा",
+    			"links": "माहिती आणि तिकीट दुवे",
+    			"capacity": "गटाचा आकार",
+    			"title": "शीर्षक",
+    			"description": "वर्णन"
+    		}
+    	},
+    	"extensions": {
+    		"Add": "जोडा",
+    		"Settings": "सेटिंग्ज",
+    		"TurnOff": "बंद करा",
+    		"TurnOffConfirm": "हे बंद करायचे? पाहुण्यांच्या निवडी काढल्या जातील आणि देणग्या परत केल्या जातील.",
+    		"BadItems": "१ ते {{max}} वस्तू लिहा.",
+    		"BadGoal": "क्रेडिटमध्ये लक्ष्य लिहा.",
+    		"BadAmount": "किती क्रेडिट द्यायचे ते लिहा.",
+    		"HostCannotContribute": "यजमान स्वतःच्या निधीत देणगी देऊ शकत नाहीत.",
+    		"ItemGone": "ती वस्तू आता यादीत नाही.",
+    		"ItemTaken": "दुसऱ्या कोणीतरी आधीच घेतली: {{item}}",
+    		"ChooseAtLeast": "किमान इतक्या वस्तू निवडा: {{count}}",
+    		"RsvpFirst": "आधी तुम्ही येत असल्याचे सांगा.",
+    		"bring": {
+    			"Title": "आणायच्या वस्तू",
+    			"MinPerPerson": "प्रत्येक पाहुण्याने किमान आणाव्यात",
+    			"AllowGuestItems": "पाहुणे वस्तू जोडू शकतात",
+    			"Items": "प्रत्येक ओळीत एक वस्तू. दोन मागण्यासाठी x2 जोडा.",
+    			"Choose": "तुम्ही काय आणणार ते निवडा",
+    			"Note": "कोणता प्रकार? (ऐच्छिक)",
+    			"AddOwn": "आणखी काही जे तुम्ही आणाल",
+    			"Count": "{{howMany}} पैकी {{claimed}}",
+    			"Full": "घेतले"
+    		},
+    		"fundraise": {
+    			"Title": "निधी संकलन",
+    			"Goal": "क्रेडिटमधील लक्ष्य",
+    			"Purpose": "हे कशासाठी आहे?",
+    			"Raised": "{{goal}} पैकी {{raised}} क्रेडिट जमा",
+    			"Contribute": "देणगी द्या",
+    			"Amount": "क्रेडिट",
+    			"Confirm": "यजमानांना {{amount}} क्रेडिट द्यायचे?",
+    			"Yours": "तुम्ही {{amount}} क्रेडिट दिले",
+    			"Balance": "तुमच्याकडे {{balance}} क्रेडिट आहेत"
+    		}
+    	},
         "preview": {
             "EventComposerDialogTitle": "नवीन कार्यक्रमाची योजना करा"
         },
         "tool": {
+        	"rsvpMessage": {
+        		"Continue": "सुरू",
+        		"Title": "तुमचा संदेश",
+        		"Prompt": "तुम्ही काय आणणार? किंवा इतरांसाठी टीप लिहा.",
+        		"Placeholder": "उदा. मी गोड पदार्थ आणेन",
+        		"Save": "जतन करा",
+        		"Add": "संदेश जोडा",
+        		"Edit": "संपादन करा"
+        	},
             "HostedBy": "{{name}} द्वारे होस्ट केलेले",
             "Name": "नाव",
             "AreYouIn": "येणार ना तू?",
@@ -127,6 +205,9 @@
             "WebRTCEnded": "टेलिकॉन्फरन्स संपली"
         },
         "composer": {
+        	"Locks": "फील्ड बदलणे रोखा",
+        	"Addons": "अ‍ॅड-ऑन",
+        	"AskRsvpMessage": "उत्तर देताना लोकांकडून संदेश मागा",
             "SetLocation": "माझे स्थान सेट करा",
             "SetInfoLink": "अतिरिक्त माहितीसाठी लिंक सेट करा",
             "ChooseAvailability": "उपलब्ध सेवा निवडा",
@@ -252,6 +333,8 @@
         "confirmNo": "नाही"
     },
     "notifications": {
+    	"EventChanged": "तपशील बदलले: {{{stream.fields.title}}}",
+    	"ItemRemoved": "{{{call 'message.getInstruction' 'eventTitle'}}} च्या यादीतून \"{{{call 'message.getInstruction' 'item'}}}\" काढले",
         "EventActivityIn": "{{{stream.fields.title}}} मध्‍ये इव्‍हेंट क्रियाकलाप",
         "RecurringRulesChanged": "इव्हेंट {{{call 'message.getInstruction' 'eventTitle'}}} साठी आवर्ती नियम बदलले",
         "ManageEmailSubscriptions": "तुमची ईमेल सदस्यता व्यवस्थापित करा",

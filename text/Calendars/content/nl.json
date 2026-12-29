@@ -46,6 +46,75 @@
 		"Sat": "zaterdag"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Bewerken",
+			"Save": "Opslaan",
+			"Cancel": "Annuleren",
+			"Change": "Wijzigen",
+			"ConfirmTitle": "Gasten op de hoogte brengen?",
+			"Confirm": "Hiermee worden {{count}} personen op de hoogte gebracht.",
+			"ConfirmOne": "Hiermee wordt 1 persoon op de hoogte gebracht.",
+			"Locked": "De gastheer heeft beloofd dat dit niet verandert: {{section}}",
+			"BadCapacity": "Het maximum moet groter zijn dan het minimum en minstens de {{going}} mensen die al komen.",
+			"Start": "Begint",
+			"Hours": "Uren",
+			"Minutes": "Minuten",
+			"Min": "Minimum",
+			"Max": "Maximum",
+			"Link": "Link",
+			"InfoLink": "Link met evenementinformatie",
+			"TicketsLink": "Ticketlink",
+			"HostTools": "Dit evenement wijzigen",
+			"LockMore": "Beloven niet te wijzigen",
+			"Reconfirm": "De tijd of plaats is gewijzigd. Kom je nog?",
+			"StillComing": "Ja, ik kom nog",
+			"CantCome": "Nee, ik kan niet",
+			"sections": {
+				"time": "Tijd",
+				"location": "Locatie",
+				"online": "Online link",
+				"links": "Info- en ticketlinks",
+				"capacity": "Groepsgrootte",
+				"title": "Titel",
+				"description": "Beschrijving"
+			}
+		},
+		"extensions": {
+			"Add": "Toevoegen",
+			"Settings": "Instellingen",
+			"TurnOff": "Uitschakelen",
+			"TurnOffConfirm": "Uitschakelen? Keuzes van gasten worden verwijderd en bijdragen teruggestort.",
+			"BadItems": "Noem tussen 1 en {{max}} dingen.",
+			"BadGoal": "Voer een doel in credits in.",
+			"BadAmount": "Voer in hoeveel credits je wilt geven.",
+			"HostCannotContribute": "De gastheer kan niet bijdragen aan de eigen inzameling.",
+			"ItemGone": "Dat item staat niet meer op de lijst.",
+			"ItemTaken": "Iemand anders neemt dit al mee: {{item}}",
+			"ChooseAtLeast": "Kies minstens zoveel dingen: {{count}}",
+			"RsvpFirst": "Meld je eerst aan.",
+			"bring": {
+				"Title": "Dingen om mee te nemen",
+				"MinPerPerson": "Elke gast neemt minstens mee",
+				"AllowGuestItems": "Gasten kunnen dingen toevoegen",
+				"Items": "E\u00e9n ding per regel. Voeg x2 toe om er twee te vragen.",
+				"Choose": "Kies wat je meeneemt",
+				"Note": "Welke soort? (optioneel)",
+				"AddOwn": "Iets anders dat je meeneemt",
+				"Count": "{{claimed}} van {{howMany}}",
+				"Full": "Bezet"
+			},
+			"fundraise": {
+				"Title": "Inzameling",
+				"Goal": "Doel in credits",
+				"Purpose": "Waarvoor is het?",
+				"Raised": "{{raised}} van {{goal}} credits opgehaald",
+				"Contribute": "Bijdragen",
+				"Amount": "Credits",
+				"Confirm": "{{amount}} credits aan de gastheer geven?",
+				"Yours": "Je gaf {{amount}} credits",
+				"Balance": "Je hebt {{balance}} credits"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Nieuw evenement plannen"
 		},
@@ -141,10 +210,22 @@
 			"updateTeleconference": "Update Teleconferentie",
 			"CancelRequest": "Verzoek annuleren",
 			"Join": "Meedoen",
+			"rsvpMessage": {
+				"Continue": "Doorgaan",
+				"Title": "Je bericht",
+				"Prompt": "Wat neem je mee? Of laat een berichtje achter voor de anderen.",
+				"Placeholder": "bijv. Ik neem het toetje mee",
+				"Save": "Opslaan",
+				"Add": "Bericht toevoegen",
+				"Edit": "Bewerken"
+			},
 			"Close": "Dichtbij",
 			"NotGoing": "Ik ga niet"
 		},
 		"composer": {
+			"Locks": "Wijzigen van velden voorkomen",
+			"Addons": "Uitbreidingen",
+			"AskRsvpMessage": "Vraag om een bericht bij aanmelding",
 			"SetLocation": "Mijn locatie instellen",
 			"ChooseActivity": "Kies een activiteit",
 			"ChoosePublisher": "Kies Uitgever",
@@ -237,6 +318,8 @@
 		"UserAlreadyCheckedIn": "{{1}} is al ingecheckt door {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "Details gewijzigd: {{{stream.fields.title}}}",
+		"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" is van de lijst voor {{{call 'message.getInstruction' 'eventTitle'}}} verwijderd",
 		"EventActivityIn": "Evenementactiviteit in {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Terugkerende regels gewijzigd voor evenement {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "uw e-mailabonnementen beheren",

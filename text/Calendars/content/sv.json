@@ -46,6 +46,75 @@
 		"Sat": "l\u00f6rdag"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Redigera",
+			"Save": "Spara",
+			"Cancel": "Avbryt",
+			"Change": "\u00c4ndra",
+			"ConfirmTitle": "Meddela g\u00e4sterna?",
+			"Confirm": "Detta meddelar {{count}} personer.",
+			"ConfirmOne": "Detta meddelar 1 person.",
+			"Locked": "V\u00e4rden har lovat att detta inte \u00e4ndras: {{section}}",
+			"BadCapacity": "Max m\u00e5ste vara st\u00f6rre \u00e4n min och minst rymma de {{going}} som redan kommer.",
+			"Start": "B\u00f6rjar",
+			"Hours": "Timmar",
+			"Minutes": "Minuter",
+			"Min": "Minimum",
+			"Max": "Maximum",
+			"Link": "L\u00e4nk",
+			"InfoLink": "L\u00e4nk till evenemangsinfo",
+			"TicketsLink": "Biljettl\u00e4nk",
+			"HostTools": "\u00c4ndra evenemanget",
+			"LockMore": "Lova att inte \u00e4ndra",
+			"Reconfirm": "Tiden eller platsen har \u00e4ndrats. Kommer du fortfarande?",
+			"StillComing": "Ja, jag kommer",
+			"CantCome": "Nej, jag kan inte",
+			"sections": {
+				"time": "Tid",
+				"location": "Plats",
+				"online": "Onlinel\u00e4nk",
+				"links": "Info- och biljettl\u00e4nkar",
+				"capacity": "Gruppstorlek",
+				"title": "Titel",
+				"description": "Beskrivning"
+			}
+		},
+		"extensions": {
+			"Add": "L\u00e4gg till",
+			"Settings": "Inst\u00e4llningar",
+			"TurnOff": "St\u00e4ng av",
+			"TurnOffConfirm": "St\u00e4nga av? G\u00e4sternas val tas bort och bidragen betalas tillbaka.",
+			"BadItems": "Ange mellan 1 och {{max}} saker.",
+			"BadGoal": "Ange ett m\u00e5l i krediter.",
+			"BadAmount": "Ange hur m\u00e5nga krediter du vill ge.",
+			"HostCannotContribute": "V\u00e4rden kan inte bidra till sin egen insamling.",
+			"ItemGone": "Den saken finns inte l\u00e4ngre p\u00e5 listan.",
+			"ItemTaken": "N\u00e5gon annan har redan tagit: {{item}}",
+			"ChooseAtLeast": "V\u00e4lj minst s\u00e5 h\u00e4r m\u00e5nga saker: {{count}}",
+			"RsvpFirst": "Tacka ja f\u00f6rst.",
+			"bring": {
+				"Title": "Saker att ta med",
+				"MinPerPerson": "Varje g\u00e4st tar med minst",
+				"AllowGuestItems": "G\u00e4ster kan l\u00e4gga till saker",
+				"Items": "En sak per rad. L\u00e4gg till x2 f\u00f6r att be om tv\u00e5.",
+				"Choose": "V\u00e4lj vad du tar med",
+				"Note": "Vilken sort? (valfritt)",
+				"AddOwn": "N\u00e5got annat du tar med",
+				"Count": "{{claimed}} av {{howMany}}",
+				"Full": "Tagen"
+			},
+			"fundraise": {
+				"Title": "Insamling",
+				"Goal": "M\u00e5l i krediter",
+				"Purpose": "Vad g\u00e5r det till?",
+				"Raised": "{{raised}} av {{goal}} krediter insamlade",
+				"Contribute": "Bidra",
+				"Amount": "Krediter",
+				"Confirm": "Ge {{amount}} krediter till v\u00e4rden?",
+				"Yours": "Du gav {{amount}} krediter",
+				"Balance": "Du har {{balance}} krediter"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Planera nytt evenemang"
 		},
@@ -140,10 +209,22 @@
 			"updateTeleconference": "Uppdatera telefonkonferens",
 			"CancelRequest": "Avbryt beg\u00e4ran",
 			"Join": "Ansluta sig till",
+			"rsvpMessage": {
+				"Continue": "Fortsätta",
+				"Title": "Ditt meddelande",
+				"Prompt": "Vad tar du med? Eller l\u00e4mna en h\u00e4lsning till de andra.",
+				"Placeholder": "t.ex. Jag tar med efterr\u00e4tt",
+				"Save": "Spara",
+				"Add": "L\u00e4gg till ett meddelande",
+				"Edit": "Redigera"
+			},
 			"Close": "N\u00e4ra",
 			"NotGoing": "G\u00e5r inte"
 		},
 		"composer": {
+			"Locks": "F\u00f6rhindra \u00e4ndring av f\u00e4lt",
+			"Addons": "Till\u00e4gg",
+			"AskRsvpMessage": "Be om ett meddelande n\u00e4r folk svarar",
 			"SetLocation": "St\u00e4ll in min plats",
 			"SetInfoLink": "St\u00e4ll in l\u00e4nk till ytterligare information",
 			"ChooseAvailability": "V\u00e4lj Tillg\u00e4nglig tj\u00e4nst",
@@ -271,6 +352,8 @@
 		"UserAlreadyCheckedIn": "{{1}} var redan incheckad av {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "Detaljer \u00e4ndrade: {{{stream.fields.title}}}",
+		"ItemRemoved": "\u201d{{{call 'message.getInstruction' 'item'}}}\u201d togs bort fr\u00e5n listan f\u00f6r {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "H\u00e4ndelseaktivitet i {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "\u00c5terkommande regler \u00e4ndrade f\u00f6r h\u00e4ndelse {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "hantera dina e-postprenumerationer",

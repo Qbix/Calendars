@@ -46,10 +46,88 @@
 		"Sat": "Samdi"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Modifye",
+			"Save": "Anrejistre",
+			"Cancel": "Anile",
+			"Change": "Chanje",
+			"ConfirmTitle": "Av\u00e8ti envite yo?",
+			"Confirm": "Sa ap av\u00e8ti {{count}} moun.",
+			"ConfirmOne": "Sa ap av\u00e8ti 1 moun.",
+			"Locked": "L\u00f2t la te pwom\u00e8t sa p ap chanje: {{section}}",
+			"BadCapacity": "Maksim\u00f2m nan dwe pi gwo pase minim\u00f2m nan, epi omwen {{going}} moun ki deja prale yo.",
+			"Start": "K\u00f2manse",
+			"Hours": "\u00c8dtan",
+			"Minutes": "Minit",
+			"Min": "Minim\u00f2m",
+			"Max": "Maksim\u00f2m",
+			"Link": "Lyen",
+			"InfoLink": "Lyen enf\u00f2masyon ev\u00e8nman an",
+			"TicketsLink": "Lyen tik\u00e8",
+			"HostTools": "Chanje ev\u00e8nman sa a",
+			"LockMore": "Pwom\u00e8t pou pa chanje",
+			"Reconfirm": "L\u00e8 a oswa kote a chanje. \u00c8ske w ap toujou vini?",
+			"StillComing": "Wi, m ap toujou vini",
+			"CantCome": "Non, mwen pa kapab",
+			"sections": {
+				"time": "L\u00e8",
+				"location": "Kote",
+				"online": "Lyen sou ent\u00e8n\u00e8t",
+				"links": "Lyen enf\u00f2masyon ak tik\u00e8",
+				"capacity": "Gwos\u00e8 gwoup la",
+				"title": "Tit",
+				"description": "Deskripsyon"
+			}
+		},
+		"extensions": {
+			"Add": "Ajoute",
+			"Settings": "Param\u00e8t",
+			"TurnOff": "F\u00e8men",
+			"TurnOffConfirm": "F\u00e8men sa a? Chwa envite yo ap retire epi kontribisyon yo ap rem\u00e8t.",
+			"BadItems": "Ekri ant 1 ak {{max}} atik.",
+			"BadGoal": "Antre yon objektif an kredi.",
+			"BadAmount": "Antre konbyen kredi pou bay.",
+			"HostCannotContribute": "L\u00f2t la pa ka kontribye nan pw\u00f2p koleksyon li.",
+			"ItemGone": "Atik sa a pa sou lis la ank\u00f2.",
+			"ItemTaken": "Yon l\u00f2t moun deja pran li: {{item}}",
+			"ChooseAtLeast": "Chwazi omwen kantite atik sa a: {{count}}",
+			"RsvpFirst": "Di ou ap vini anvan.",
+			"bring": {
+				"Title": "Bagay pou pote",
+				"MinPerPerson": "Chak envite pote omwen",
+				"AllowGuestItems": "Envite yo ka ajoute atik",
+				"Items": "Yon atik pa liy. Ajoute x2 pou mande de.",
+				"Choose": "Chwazi sa w ap pote",
+				"Note": "Ki kalite? (si w vle)",
+				"AddOwn": "Yon l\u00f2t bagay w ap pote",
+				"Count": "{{claimed}} sou {{howMany}}",
+				"Full": "Deja pran"
+			},
+			"fundraise": {
+				"Title": "Koleksyon lajan",
+				"Goal": "Objektif an kredi",
+				"Purpose": "Pou kisa li ye?",
+				"Raised": "{{raised}} sou {{goal}} kredi ranmase",
+				"Contribute": "Kontribye",
+				"Amount": "Kredi",
+				"Confirm": "Bay l\u00f2t la {{amount}} kredi?",
+				"Yours": "Ou te bay {{amount}} kredi",
+				"Balance": "Ou gen {{balance}} kredi"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Planifye Nouvo Ev\u00e8nman"
 		},
 		"tool": {
+			"rsvpMessage": {
+				"Continue": "Kontinye",
+				"Title": "Mesaj ou",
+				"Prompt": "Kisa w ap pote? Oswa kite yon n\u00f2t pou l\u00f2t yo.",
+				"Placeholder": "egz. M ap pote des\u00e8",
+				"Save": "Anrejistre",
+				"Add": "Ajoute yon mesaj",
+				"Edit": "Modifye"
+			},
 			"HostedBy": "Akomode pa {{name}}",
 			"Name": "Non",
 			"AreYouIn": "Ou nan?",
@@ -129,6 +207,9 @@
 			"PrepaymentConfirm": "Nou pral chaje yon ti fr\u00e8 $1. Ou pral resevwa kantite kredi ki koresponn lan. Kredi sa yo pral aplike nan peman konpl\u00e8 ou pou ev\u00e8nman an."
 		},
 		"composer": {
+			"Locks": "Anpeche chanje chan yo",
+			"Addons": "Siplemant\u00e8",
+			"AskRsvpMessage": "Mande moun yon mesaj l\u00e8 yo reponn",
 			"SetLocation": "Mete kote mwen an",
 			"SetInfoLink": "Mete Link pou plis enf\u00f2masyon",
 			"ChooseAvailability": "Chwazi S\u00e8vis Disponib",
@@ -255,6 +336,8 @@
 		"UserAlreadyCheckedIn": "{{1}} te deja anrejistre pa {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "Detay yo chanje: {{{stream.fields.title}}}",
+		"ItemRemoved": "Yo retire \"{{{call 'message.getInstruction' 'item'}}}\" sou lis pou {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Aktivite ev\u00e8nman nan {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "R\u00e8g renouvlab chanje pou ev\u00e8nman {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "jere ab\u00f2nman imel ou yo",

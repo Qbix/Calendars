@@ -46,10 +46,88 @@
 		"Sat": "Mugovera"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Rongedza",
+			"Save": "Chengetedza",
+			"Cancel": "Kanzura",
+			"Change": "Chinja",
+			"ConfirmTitle": "Zivisa vaenzi?",
+			"Confirm": "Izvi zvichazivisa vanhu {{count}}.",
+			"ConfirmOne": "Izvi zvichazivisa munhu 1.",
+			"Locked": "Muenzanisi akavimbisa kuti izvi hazvichinji: {{section}}",
+			"BadCapacity": "Huwandu hwepamusoro hunofanira kudarika hwepasi, uye husashome pane {{going}} vari kuuya.",
+			"Start": "Kutanga",
+			"Hours": "Maawa",
+			"Minutes": "Maminitsi",
+			"Min": "Hushoma",
+			"Max": "Huwandu",
+			"Link": "Chinongedzo",
+			"InfoLink": "Chinongedzo cheruzivo rwechiitiko",
+			"TicketsLink": "Chinongedzo chematikiti",
+			"HostTools": "Chinja chiitiko ichi",
+			"LockMore": "Vimbisa kusachinja",
+			"Reconfirm": "Nguva kana nzvimbo yachinja. Uchiri kuuya here?",
+			"StillComing": "Hongu, ndichiri kuuya",
+			"CantCome": "Kwete, handikwanisi",
+			"sections": {
+				"time": "Nguva",
+				"location": "Nzvimbo",
+				"online": "Chinongedzo cheindaneti",
+				"links": "Zvinongedzo zveruzivo nematikiti",
+				"capacity": "Hukuru hweboka",
+				"title": "Musoro",
+				"description": "Tsananguro"
+			}
+		},
+		"extensions": {
+			"Add": "Wedzera",
+			"Settings": "Marongero",
+			"TurnOff": "Dzima",
+			"TurnOffConfirm": "Dzima izvi? Zvakasarudzwa nevaenzi zvichabviswa uye zvipo zvodzoserwa.",
+			"BadItems": "Nyora zvinhu kubva pa1 kusvika pa{{max}}.",
+			"BadGoal": "Isa chinangwa mumakiredhiti.",
+			"BadAmount": "Isa makiredhiti mangani aunopa.",
+			"HostCannotContribute": "Muenzanisi haakwanisi kupa kumuunganidzwa wake.",
+			"ItemGone": "Chinhu ichocho hachisisiri parunyorwa.",
+			"ItemTaken": "Mumwe atotora kare: {{item}}",
+			"ChooseAtLeast": "Sarudza zvinhu zvisingashomi pane izvi: {{count}}",
+			"RsvpFirst": "Tanga wataura kuti uri kuuya.",
+			"bring": {
+				"Title": "Zvinhu zvekuuya nazvo",
+				"MinPerPerson": "Muenzi mumwe nemumwe anounza zvisingashomi",
+				"AllowGuestItems": "Vaenzi vanogona kuwedzera zvinhu",
+				"Items": "Chinhu chimwe pamutsetse. Wedzera x2 kukumbira zviviri.",
+				"Choose": "Sarudza zvauchaunza",
+				"Note": "Rudzi rupi? (kana uchida)",
+				"AddOwn": "Chimwe chauchaunza",
+				"Count": "{{claimed}} pa{{howMany}}",
+				"Full": "Chatorwa"
+			},
+			"fundraise": {
+				"Title": "Kuunganidza mari",
+				"Goal": "Chinangwa mumakiredhiti",
+				"Purpose": "Ndechei?",
+				"Raised": "Makiredhiti {{raised}} pa{{goal}} aunganidzwa",
+				"Contribute": "Ipa",
+				"Amount": "Makiredhiti",
+				"Confirm": "Upe muenzanisi makiredhiti {{amount}}?",
+				"Yours": "Wapa makiredhiti {{amount}}",
+				"Balance": "Une makiredhiti {{balance}}"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Ronga Chiitiko Chitsva"
 		},
 		"tool": {
+			"rsvpMessage": {
+				"Continue": "Enderera mberi",
+				"Title": "Meseji yako",
+				"Prompt": "Uri kuunza chii? Kana kusiyira vamwe chinyorwa.",
+				"Placeholder": "semuenzaniso: Ndichaunza zvinotapira",
+				"Save": "Chengetedza",
+				"Add": "Wedzera meseji",
+				"Edit": "Rongedza"
+			},
 			"HostedBy": "Zvakarongwa na{{name}}",
 			"Name": "Zita",
 			"AreYouIn": "Urimo here?",
@@ -129,6 +207,9 @@
 			"PrepaymentConfirm": "Tichabhadharisa mari shoma ye$1. Muchawana nhamba inoenderana yechikwereti. Chikwereti ichi chichashandiswa pakubhadhara kwenyu kwakazara kwechiitiko ichi."
 		},
 		"composer": {
+			"Locks": "Dzivisa kuchinja minda",
+			"Addons": "Zvekuwedzera",
+			"AskRsvpMessage": "Kumbira meseji vanhu pavanopindura",
 			"SetLocation": "Seta Nzvimbo Yangu",
 			"SetInfoLink": "Seta Link kune rumwe ruzivo",
 			"ChooseAvailability": "Sarudza Inowanika Service",
@@ -255,6 +336,8 @@
 		"UserAlreadyCheckedIn": "{{1}} yatove yakanyoreswa {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "Zvinyorwa zvachinja: {{{stream.fields.title}}}",
+		"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" yabviswa parunyorwa rwe{{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Chiitiko mu {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Mitemo inodzokororwa inochinjirwa chiitiko {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "gadzirisa zvinyoreso zvako zveemail",

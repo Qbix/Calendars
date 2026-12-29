@@ -46,10 +46,88 @@
         "Sat": "Sabado"
     },
     "event": {
+    	"edit": {
+    		"Edit": "Usba",
+    		"Save": "Tipigi",
+    		"Cancel": "Kanselaha",
+    		"Change": "Ilisi",
+    		"ConfirmTitle": "Pahibaloon ang mga bisita?",
+    		"Confirm": "Mapahibalo niini ang {{count}} ka tawo.",
+    		"ConfirmOne": "Mapahibalo niini ang 1 ka tawo.",
+    		"Locked": "Nisaad ang host nga dili kini mausab: {{section}}",
+    		"BadCapacity": "Ang kinadaghanon kinahanglang mas dako sa kinagamyan, ug dili moubos sa {{going}} ka tawo nga moadto na.",
+    		"Start": "Magsugod",
+    		"Hours": "Oras",
+    		"Minutes": "Minuto",
+    		"Min": "Kinagamyan",
+    		"Max": "Kinadaghanon",
+    		"Link": "Link",
+    		"InfoLink": "Link sa impormasyon sa kalihokan",
+    		"TicketsLink": "Link sa tiket",
+    		"HostTools": "Usba kini nga kalihokan",
+    		"LockMore": "Saad nga dili usbon",
+    		"Reconfirm": "Nausab ang oras o lugar. Moanhi ba gihapon ka?",
+    		"StillComing": "Oo, moanhi gihapon ko",
+    		"CantCome": "Dili, dili ko kaya",
+    		"sections": {
+    			"time": "Oras",
+    			"location": "Lugar",
+    			"online": "Online nga link",
+    			"links": "Mga link sa impormasyon ug tiket",
+    			"capacity": "Gidak-on sa grupo",
+    			"title": "Ulohan",
+    			"description": "Paghulagway"
+    		}
+    	},
+    	"extensions": {
+    		"Add": "Idugang",
+    		"Settings": "Mga setting",
+    		"TurnOff": "Palonga",
+    		"TurnOffConfirm": "Palongon ba kini? Tangtangon ang mga pinili sa bisita ug iuli ang mga amot.",
+    		"BadItems": "Ilista gikan 1 hangtod {{max}} ka butang.",
+    		"BadGoal": "Isulod ang tumong sa credits.",
+    		"BadAmount": "Isulod kon pila ka credits ang ihatag.",
+    		"HostCannotContribute": "Dili makaamot ang host sa iyang kaugalingong pondo.",
+    		"ItemGone": "Wala na sa listahan kanang butanga.",
+    		"ItemTaken": "Gikuha na sa lain: {{item}}",
+    		"ChooseAtLeast": "Pagpili ug labing menos niini ka daghan: {{count}}",
+    		"RsvpFirst": "Ingna una nga moanhi ka.",
+    		"bring": {
+    			"Title": "Mga dad-onon",
+    			"MinPerPerson": "Ang matag bisita magdala ug labing menos",
+    			"AllowGuestItems": "Makadugang ug butang ang mga bisita",
+    			"Items": "Usa ka butang matag linya. Idugang ang x2 aron mangayo ug duha.",
+    			"Choose": "Pilia ang imong dad-on",
+    			"Note": "Unsa nga klase? (opsyonal)",
+    			"AddOwn": "Laing butang nga imong dad-on",
+    			"Count": "{{claimed}} sa {{howMany}}",
+    			"Full": "Nakuha na"
+    		},
+    		"fundraise": {
+    			"Title": "Pagtigom ug pondo",
+    			"Goal": "Tumong sa credits",
+    			"Purpose": "Para asa kini?",
+    			"Raised": "{{raised}} sa {{goal}} ka credits ang natigom",
+    			"Contribute": "Umamot",
+    			"Amount": "Credits",
+    			"Confirm": "Hatagan ang host ug {{amount}} ka credits?",
+    			"Yours": "Mihatag ka ug {{amount}} ka credits",
+    			"Balance": "Aduna kay {{balance}} ka credits"
+    		}
+    	},
         "preview": {
             "EventComposerDialogTitle": "Pagplano og Bag-ong Hitabo"
         },
         "tool": {
+        	"rsvpMessage": {
+        		"Continue": "Padayon",
+        		"Title": "Imong mensahe",
+        		"Prompt": "Unsa imong dad-on? O pagbilin ug sulat alang sa uban.",
+        		"Placeholder": "pananglitan: Magdala kog panam-is",
+        		"Save": "Tipigi",
+        		"Add": "Pagdugang ug mensahe",
+        		"Edit": "Usba"
+        	},
             "HostedBy": "Gi-host ni {{name}}",
             "Name": "Ngalan",
             "AreYouIn": "Naa ka?",
@@ -127,6 +205,9 @@
             "WebRTCEnded": "Natapos ang teleconference"
         },
         "composer": {
+        	"Locks": "Pugngi ang pag-usab sa mga field",
+        	"Addons": "Mga dugang",
+        	"AskRsvpMessage": "Pangayo ug mensahe kon motubag ang mga tawo",
             "SetLocation": "Ibutang ang Akong Lokasyon",
             "SetInfoLink": "Ibutang ang Link sa dugang nga impormasyon",
             "ChooseAvailability": "Pilia ang Magamit nga Serbisyo",
@@ -252,6 +333,8 @@
         "confirmNo": "Dili"
     },
     "notifications": {
+    	"EventChanged": "Nausab ang mga detalye: {{{stream.fields.title}}}",
+    	"ItemRemoved": "Gitangtang ang \"{{{call 'message.getInstruction' 'item'}}}\" sa listahan para sa {{{call 'message.getInstruction' 'eventTitle'}}}",
         "EventActivityIn": "Kalihokan sa panghitabo sa {{{stream.fields.title}}}",
         "RecurringRulesChanged": "Ang nagbalikbalik nga mga lagda giusab alang sa panghitabo {{{call 'message.getInstruction' 'eventTitle'}}}",
         "ManageEmailSubscriptions": "pagdumala sa imong mga suskrisyon sa email",

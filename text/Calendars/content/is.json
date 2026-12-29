@@ -46,6 +46,75 @@
 		"Sat": "laugardag"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Breyta",
+			"Save": "Vista",
+			"Cancel": "H\u00e6tta vi\u00f0",
+			"Change": "Breyta",
+			"ConfirmTitle": "L\u00e1ta gesti vita?",
+			"Confirm": "{{count}} manns ver\u00f0a l\u00e1tnir vita.",
+			"ConfirmOne": "1 einstaklingur ver\u00f0ur l\u00e1tinn vita.",
+			"Locked": "Gestgjafinn lofa\u00f0i a\u00f0 \u00feetta myndi ekki breytast: {{section}}",
+			"BadCapacity": "H\u00e1marki\u00f0 ver\u00f0ur a\u00f0 vera h\u00e6rra en l\u00e1gmarki\u00f0 og a\u00f0 minnsta kosti jafnt \u00feeim {{going}} sem \u00feegar m\u00e6ta.",
+			"Start": "Byrjar",
+			"Hours": "Klukkustundir",
+			"Minutes": "M\u00edn\u00fatur",
+			"Min": "L\u00e1gmark",
+			"Max": "H\u00e1mark",
+			"Link": "Tengill",
+			"InfoLink": "Uppl\u00fdsingatengill vi\u00f0bur\u00f0ar",
+			"TicketsLink": "Mi\u00f0atengill",
+			"HostTools": "Breyta \u00feessum vi\u00f0bur\u00f0i",
+			"LockMore": "Lofa a\u00f0 breyta ekki",
+			"Reconfirm": "T\u00edminn e\u00f0a sta\u00f0urinn breyttist. Kemur\u00f0u samt?",
+			"StillComing": "J\u00e1, \u00e9g kem samt",
+			"CantCome": "Nei, \u00e9g kemst ekki",
+			"sections": {
+				"time": "T\u00edmi",
+				"location": "Sta\u00f0setning",
+				"online": "Veftengill",
+				"links": "Tenglar fyrir uppl\u00fdsingar og mi\u00f0a",
+				"capacity": "St\u00e6r\u00f0 h\u00f3ps",
+				"title": "Titill",
+				"description": "L\u00fdsing"
+			}
+		},
+		"extensions": {
+			"Add": "B\u00e6ta vi\u00f0",
+			"Settings": "Stillingar",
+			"TurnOff": "Sl\u00f6kkva",
+			"TurnOffConfirm": "Sl\u00f6kkva \u00e1 \u00feessu? Val gesta ver\u00f0ur fjarl\u00e6gt og framl\u00f6g endurgreidd.",
+			"BadItems": "Teldu upp 1 til {{max}} atri\u00f0i.",
+			"BadGoal": "Sl\u00e1\u00f0u inn markmi\u00f0 \u00ed inneignum.",
+			"BadAmount": "Sl\u00e1\u00f0u inn hve margar inneignir \u00e1 a\u00f0 gefa.",
+			"HostCannotContribute": "Gestgjafinn getur ekki lagt \u00ed eigin s\u00f6fnun.",
+			"ItemGone": "\u00dea\u00f0 atri\u00f0i er ekki lengur \u00e1 listanum.",
+			"ItemTaken": "Einhver annar t\u00f3k \u00fea\u00f0 \u00feegar: {{item}}",
+			"ChooseAtLeast": "Veldu a\u00f0 minnsta kosti svona m\u00f6rg atri\u00f0i: {{count}}",
+			"RsvpFirst": "Sta\u00f0festu fyrst a\u00f0 \u00fe\u00fa komir.",
+			"bring": {
+				"Title": "Hlutir til a\u00f0 koma me\u00f0",
+				"MinPerPerson": "Hver gestur kemur me\u00f0 a\u00f0 minnsta kosti",
+				"AllowGuestItems": "Gestir geta b\u00e6tt vi\u00f0 atri\u00f0um",
+				"Items": "Eitt atri\u00f0i \u00ed l\u00ednu. B\u00e6ttu vi\u00f0 x2 til a\u00f0 bi\u00f0ja um tv\u00f6.",
+				"Choose": "Veldu hva\u00f0 \u00fe\u00fa kemur me\u00f0",
+				"Note": "Hva\u00f0a tegund? (valfrj\u00e1lst)",
+				"AddOwn": "Eitthva\u00f0 anna\u00f0 sem \u00fe\u00fa kemur me\u00f0",
+				"Count": "{{claimed}} af {{howMany}}",
+				"Full": "Fr\u00e1teki\u00f0"
+			},
+			"fundraise": {
+				"Title": "S\u00f6fnun",
+				"Goal": "Markmi\u00f0 \u00ed inneignum",
+				"Purpose": "Til hvers er \u00fea\u00f0?",
+				"Raised": "{{raised}} af {{goal}} inneignum safna\u00f0",
+				"Contribute": "Leggja til",
+				"Amount": "Inneignir",
+				"Confirm": "Gefa gestgjafanum {{amount}} inneignir?",
+				"Yours": "\u00de\u00fa gafst {{amount}} inneignir",
+				"Balance": "\u00de\u00fa \u00e1tt {{balance}} inneignir"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Skipulegg\u00f0u n\u00fdjan vi\u00f0bur\u00f0"
 		},
@@ -140,10 +209,22 @@
 			"updateTeleconference": "Uppf\u00e6ra s\u00edmafund",
 			"CancelRequest": "H\u00e6tta vi\u00f0 bei\u00f0ni",
 			"Join": "Vertu me\u00f0",
+			"rsvpMessage": {
+				"Continue": "Halda áfram",
+				"Title": "Skilabo\u00f0in \u00fe\u00edn",
+				"Prompt": "Hva\u00f0 kemur\u00f0u me\u00f0? E\u00f0a skildu eftir athugasemd fyrir hina.",
+				"Placeholder": "t.d. \u00c9g kem me\u00f0 eftirr\u00e9tt",
+				"Save": "Vista",
+				"Add": "B\u00e6ta vi\u00f0 skilabo\u00f0um",
+				"Edit": "Breyta"
+			},
 			"Close": "Loka",
 			"NotGoing": "Ekki a\u00f0 fara"
 		},
 		"composer": {
+			"Locks": "Koma \u00ed veg fyrir breytingar \u00e1 reitum",
+			"Addons": "Vi\u00f0b\u00e6tur",
+			"AskRsvpMessage": "Bi\u00f0ja um skilabo\u00f0 \u00feegar f\u00f3lk svarar",
 			"SetLocation": "Stilltu sta\u00f0setningu m\u00edna",
 			"SetInfoLink": "Stilltu tengil \u00e1 frekari uppl\u00fdsingar",
 			"ChooseAvailability": "Veldu Tilt\u00e6k \u00fej\u00f3nusta",
@@ -271,6 +352,8 @@
 		"UserAlreadyCheckedIn": "{{1}} var \u00feegar skr\u00e1\u00f0ur inn af {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "Uppl\u00fdsingar breyttust: {{{stream.fields.title}}}",
+		"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" var fjarl\u00e6gt af listanum fyrir {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Vi\u00f0bur\u00f0arvirkni \u00ed {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Endurteknum reglum breytt fyrir vi\u00f0bur\u00f0 {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "stj\u00f3rna t\u00f6lvup\u00f3st\u00e1skriftum \u00fe\u00ednum",

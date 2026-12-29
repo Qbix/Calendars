@@ -46,6 +46,75 @@
 		"Sat": "Larunbata"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Editatu",
+			"Save": "Gorde",
+			"Cancel": "Utzi",
+			"Change": "Aldatu",
+			"ConfirmTitle": "Gonbidatuei jakinarazi?",
+			"Confirm": "{{count}} pertsonari jakinaraziko zaie.",
+			"ConfirmOne": "Pertsona 1i jakinaraziko zaio.",
+			"Locked": "Antolatzaileak hitz eman zuen hau ez dela aldatuko: {{section}}",
+			"BadCapacity": "Gehienekoak gutxienekoa baino handiagoa izan behar du, eta gutxienez dagoeneko datozenak ({{going}}).",
+			"Start": "Hasiera",
+			"Hours": "Orduak",
+			"Minutes": "Minutuak",
+			"Min": "Gutxienekoa",
+			"Max": "Gehienekoa",
+			"Link": "Esteka",
+			"InfoLink": "Ekitaldiaren informazio-esteka",
+			"TicketsLink": "Sarreren esteka",
+			"HostTools": "Aldatu ekitaldi hau",
+			"LockMore": "Hitz eman ez aldatzeko",
+			"Reconfirm": "Ordua edo lekua aldatu da. Oraindik zatoz?",
+			"StillComing": "Bai, banator",
+			"CantCome": "Ez, ezin dut",
+			"sections": {
+				"time": "Ordua",
+				"location": "Kokapena",
+				"online": "Lineako esteka",
+				"links": "Informazio eta sarreren estekak",
+				"capacity": "Taldearen tamaina",
+				"title": "Izenburua",
+				"description": "Deskribapena"
+			}
+		},
+		"extensions": {
+			"Add": "Gehitu",
+			"Settings": "Ezarpenak",
+			"TurnOff": "Desaktibatu",
+			"TurnOffConfirm": "Desaktibatu? Gonbidatuen aukerak kenduko dira eta ekarpenak itzuliko.",
+			"BadItems": "Zerrendatu 1 eta {{max}} elementu artean.",
+			"BadGoal": "Sartu helburua kreditutan.",
+			"BadAmount": "Sartu zenbat kreditu eman.",
+			"HostCannotContribute": "Antolatzaileak ezin du bere bilketan parte hartu.",
+			"ItemGone": "Elementu hori ez dago jada zerrendan.",
+			"ItemTaken": "Beste norbaitek hartu du dagoeneko: {{item}}",
+			"ChooseAtLeast": "Aukeratu gutxienez elementu kopuru hau: {{count}}",
+			"RsvpFirst": "Lehenik esan etorriko zarela.",
+			"bring": {
+				"Title": "Ekartzeko gauzak",
+				"MinPerPerson": "Gonbidatu bakoitzak gutxienez dakar",
+				"AllowGuestItems": "Gonbidatuek elementuak gehi ditzakete",
+				"Items": "Elementu bat lerroko. Gehitu x2 bi eskatzeko.",
+				"Choose": "Aukeratu zer ekarriko duzun",
+				"Note": "Zer motatakoa? (aukerakoa)",
+				"AddOwn": "Ekarriko duzun beste zerbait",
+				"Count": "{{howMany}}tik {{claimed}}",
+				"Full": "Hartuta"
+			},
+			"fundraise": {
+				"Title": "Diru-bilketa",
+				"Goal": "Helburua kreditutan",
+				"Purpose": "Zertarako da?",
+				"Raised": "{{goal}} kreditutik {{raised}} bilduta",
+				"Contribute": "Egin ekarpena",
+				"Amount": "Kredituak",
+				"Confirm": "Antolatzaileari {{amount}} kreditu eman?",
+				"Yours": "{{amount}} kreditu eman dituzu",
+				"Balance": "{{balance}} kreditu dituzu"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Ekitaldi berria antolatu"
 		},
@@ -141,10 +210,22 @@
 			"updateTeleconference": "Telekonferentzia eguneratu",
 			"CancelRequest": "Eskaera bertan behera uztea",
 			"Join": "Batu",
+			"rsvpMessage": {
+				"Continue": "Jarraitu",
+				"Title": "Zure mezua",
+				"Prompt": "Zer ekarriko duzu? Edo utzi ohar bat besteentzat.",
+				"Placeholder": "adib. Postrea ekarriko dut",
+				"Save": "Gorde",
+				"Add": "Gehitu mezua",
+				"Edit": "Editatu"
+			},
 			"Close": "Itxi",
 			"NotGoing": "Ez joango"
 		},
 		"composer": {
+			"Locks": "Eragotzi eremuak aldatzea",
+			"Addons": "Gehigarriak",
+			"AskRsvpMessage": "Eskatu mezu bat erantzutean",
 			"SetLocation": "Ezarri Nire kokapena",
 			"ChooseActivity": "Aukeratu jarduera bat",
 			"ChoosePublisher": "Aukeratu Argitaratzailea",
@@ -237,6 +318,8 @@
 		"UserAlreadyCheckedIn": "{{1}} {{2}} erregistratu du jada!"
 	},
 	"notifications": {
+		"EventChanged": "Xehetasunak aldatu dira: {{{stream.fields.title}}}",
+		"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" kendu da {{{call 'message.getInstruction' 'eventTitle'}}} ekitaldiaren zerrendatik",
 		"EventActivityIn": "Gertaeren jarduera {{{stream.fields.title}}}-n",
 		"RecurringRulesChanged": "Aldizkako arauak aldatu dira gertaerarako {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "kudeatu zure posta elektronikoko harpidetzak",

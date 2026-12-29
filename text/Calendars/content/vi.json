@@ -46,6 +46,75 @@
 		"Sat": "th\u1ee9 b\u1ea3y"
 	},
 	"event": {
+		"edit": {
+			"Edit": "S\u1eeda",
+			"Save": "L\u01b0u",
+			"Cancel": "H\u1ee7y",
+			"Change": "Thay \u0111\u1ed5i",
+			"ConfirmTitle": "Th\u00f4ng b\u00e1o cho kh\u00e1ch?",
+			"Confirm": "S\u1ebd th\u00f4ng b\u00e1o cho {{count}} ng\u01b0\u1eddi.",
+			"ConfirmOne": "S\u1ebd th\u00f4ng b\u00e1o cho 1 ng\u01b0\u1eddi.",
+			"Locked": "Ch\u1ee7 ti\u1ec7c \u0111\u00e3 h\u1ee9a m\u1ee5c n\u00e0y s\u1ebd kh\u00f4ng \u0111\u1ed5i: {{section}}",
+			"BadCapacity": "S\u1ed1 t\u1ed1i \u0111a ph\u1ea3i l\u1edbn h\u01a1n s\u1ed1 t\u1ed1i thi\u1ec3u v\u00e0 \u00edt nh\u1ea5t b\u1eb1ng {{going}} ng\u01b0\u1eddi \u0111\u00e3 nh\u1eadn l\u1eddi.",
+			"Start": "B\u1eaft \u0111\u1ea7u",
+			"Hours": "Gi\u1edd",
+			"Minutes": "Ph\u00fat",
+			"Min": "T\u1ed1i thi\u1ec3u",
+			"Max": "T\u1ed1i \u0111a",
+			"Link": "Li\u00ean k\u1ebft",
+			"InfoLink": "Li\u00ean k\u1ebft th\u00f4ng tin s\u1ef1 ki\u1ec7n",
+			"TicketsLink": "Li\u00ean k\u1ebft v\u00e9",
+			"HostTools": "Thay \u0111\u1ed5i s\u1ef1 ki\u1ec7n n\u00e0y",
+			"LockMore": "H\u1ee9a kh\u00f4ng thay \u0111\u1ed5i",
+			"Reconfirm": "Th\u1eddi gian ho\u1eb7c \u0111\u1ecba \u0111i\u1ec3m \u0111\u00e3 \u0111\u1ed5i. B\u1ea1n v\u1eabn \u0111\u1ebfn ch\u1ee9?",
+			"StillComing": "C\u00f3, t\u00f4i v\u1eabn \u0111\u1ebfn",
+			"CantCome": "Kh\u00f4ng, t\u00f4i kh\u00f4ng th\u1ec3",
+			"sections": {
+				"time": "Th\u1eddi gian",
+				"location": "\u0110\u1ecba \u0111i\u1ec3m",
+				"online": "Li\u00ean k\u1ebft tr\u1ef1c tuy\u1ebfn",
+				"links": "Li\u00ean k\u1ebft th\u00f4ng tin v\u00e0 v\u00e9",
+				"capacity": "Quy m\u00f4 nh\u00f3m",
+				"title": "Ti\u00eau \u0111\u1ec1",
+				"description": "M\u00f4 t\u1ea3"
+			}
+		},
+		"extensions": {
+			"Add": "Th\u00eam",
+			"Settings": "C\u00e0i \u0111\u1eb7t",
+			"TurnOff": "T\u1eaft",
+			"TurnOffConfirm": "T\u1eaft m\u1ee5c n\u00e0y? L\u1ef1a ch\u1ecdn c\u1ee7a kh\u00e1ch s\u1ebd b\u1ecb x\u00f3a v\u00e0 ti\u1ec1n \u0111\u00f3ng g\u00f3p \u0111\u01b0\u1ee3c ho\u00e0n l\u1ea1i.",
+			"BadItems": "Li\u1ec7t k\u00ea t\u1eeb 1 \u0111\u1ebfn {{max}} m\u00f3n.",
+			"BadGoal": "Nh\u1eadp m\u1ee5c ti\u00eau b\u1eb1ng t\u00edn d\u1ee5ng.",
+			"BadAmount": "Nh\u1eadp s\u1ed1 t\u00edn d\u1ee5ng mu\u1ed1n t\u1eb7ng.",
+			"HostCannotContribute": "Ch\u1ee7 ti\u1ec7c kh\u00f4ng th\u1ec3 \u0111\u00f3ng g\u00f3p cho qu\u1ef9 c\u1ee7a ch\u00ednh m\u00ecnh.",
+			"ItemGone": "M\u00f3n \u0111\u00f3 kh\u00f4ng c\u00f2n trong danh s\u00e1ch.",
+			"ItemTaken": "Ng\u01b0\u1eddi kh\u00e1c \u0111\u00e3 nh\u1eadn r\u1ed3i: {{item}}",
+			"ChooseAtLeast": "Ch\u1ecdn \u00edt nh\u1ea5t t\u1eebng n\u00e0y m\u00f3n: {{count}}",
+			"RsvpFirst": "H\u00e3y x\u00e1c nh\u1eadn b\u1ea1n s\u1ebd \u0111\u1ebfn tr\u01b0\u1edbc.",
+			"bring": {
+				"Title": "\u0110\u1ed3 c\u1ea7n mang",
+				"MinPerPerson": "M\u1ed7i kh\u00e1ch mang \u00edt nh\u1ea5t",
+				"AllowGuestItems": "Kh\u00e1ch c\u00f3 th\u1ec3 th\u00eam m\u00f3n",
+				"Items": "M\u1ed7i d\u00f2ng m\u1ed9t m\u00f3n. Th\u00eam x2 \u0111\u1ec3 y\u00eau c\u1ea7u hai.",
+				"Choose": "Ch\u1ecdn m\u00f3n b\u1ea1n s\u1ebd mang",
+				"Note": "Lo\u1ea1i n\u00e0o? (kh\u00f4ng b\u1eaft bu\u1ed9c)",
+				"AddOwn": "M\u00f3n kh\u00e1c b\u1ea1n s\u1ebd mang",
+				"Count": "{{claimed}} tr\u00ean {{howMany}}",
+				"Full": "\u0110\u00e3 c\u00f3 ng\u01b0\u1eddi nh\u1eadn"
+			},
+			"fundraise": {
+				"Title": "G\u00e2y qu\u1ef9",
+				"Goal": "M\u1ee5c ti\u00eau b\u1eb1ng t\u00edn d\u1ee5ng",
+				"Purpose": "Qu\u1ef9 n\u00e0y d\u00f9ng cho vi\u1ec7c g\u00ec?",
+				"Raised": "\u0110\u00e3 quy\u00ean \u0111\u01b0\u1ee3c {{raised}} tr\u00ean {{goal}} t\u00edn d\u1ee5ng",
+				"Contribute": "\u0110\u00f3ng g\u00f3p",
+				"Amount": "T\u00edn d\u1ee5ng",
+				"Confirm": "T\u1eb7ng ch\u1ee7 ti\u1ec7c {{amount}} t\u00edn d\u1ee5ng?",
+				"Yours": "B\u1ea1n \u0111\u00e3 t\u1eb7ng {{amount}} t\u00edn d\u1ee5ng",
+				"Balance": "B\u1ea1n c\u00f3 {{balance}} t\u00edn d\u1ee5ng"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "L\u00ean k\u1ebf ho\u1ea1ch cho s\u1ef1 ki\u1ec7n m\u1edbi"
 		},
@@ -140,10 +209,22 @@
 			"updateTeleconference": "C\u1eadp nh\u1eadt cu\u1ed9c h\u1ecdp tr\u1ef1c tuy\u1ebfn",
 			"CancelRequest": "Y\u00eau c\u1ea7u h\u1ee7y b\u1ecf",
 			"Join": "Tham gia",
+			"rsvpMessage": {
+				"Continue": "Tiếp tục",
+				"Title": "L\u1eddi nh\u1eafn c\u1ee7a b\u1ea1n",
+				"Prompt": "B\u1ea1n s\u1ebd mang g\u00ec? Ho\u1eb7c \u0111\u1ec3 l\u1ea1i ghi ch\u00fa cho m\u1ecdi ng\u01b0\u1eddi.",
+				"Placeholder": "vd. T\u00f4i s\u1ebd mang m\u00f3n tr\u00e1ng mi\u1ec7ng",
+				"Save": "L\u01b0u",
+				"Add": "Th\u00eam l\u1eddi nh\u1eafn",
+				"Edit": "S\u1eeda"
+			},
 			"Close": "\u0110\u00f3ng",
 			"NotGoing": "Kh\u00f4ng \u0111i"
 		},
 		"composer": {
+			"Locks": "Kh\u00f4ng cho thay \u0111\u1ed5i c\u00e1c tr\u01b0\u1eddng",
+			"Addons": "Ti\u1ec7n \u00edch b\u1ed5 sung",
+			"AskRsvpMessage": "Y\u00eau c\u1ea7u l\u1eddi nh\u1eafn khi m\u1ecdi ng\u01b0\u1eddi ph\u1ea3n h\u1ed3i",
 			"SetLocation": "\u0110\u1eb7t v\u1ecb tr\u00ed c\u1ee7a t\u00f4i",
 			"SetInfoLink": "\u0110\u1eb7t Li\u00ean k\u1ebft \u0111\u1ebfn th\u00f4ng tin b\u1ed5 sung",
 			"ChooseAvailability": "Ch\u1ecdn d\u1ecbch v\u1ee5 c\u00f3 s\u1eb5n",
@@ -271,6 +352,8 @@
 		"UserAlreadyCheckedIn": "\u0110\u00e3 {{1}} kh\u00e1ch \u0111\u01b0\u1ee3c {{2}} danh!"
 	},
 	"notifications": {
+		"EventChanged": "Chi ti\u1ebft \u0111\u00e3 thay \u0111\u1ed5i: {{{stream.fields.title}}}",
+		"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" \u0111\u00e3 b\u1ecb x\u00f3a kh\u1ecfi danh s\u00e1ch c\u1ee7a {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Ho\u1ea1t \u0111\u1ed9ng s\u1ef1 ki\u1ec7n trong {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "C\u00e1c quy t\u1eafc l\u1eb7p l\u1ea1i \u0111\u00e3 thay \u0111\u1ed5i cho s\u1ef1 ki\u1ec7n {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "qu\u1ea3n l\u00fd \u0111\u0103ng k\u00fd email c\u1ee7a b\u1ea1n",

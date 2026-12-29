@@ -46,6 +46,75 @@
 		"Sat": "\u015f\u0259nb\u0259"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Redakt\u0259 et",
+			"Save": "Yadda saxla",
+			"Cancel": "L\u0259\u011fv et",
+			"Change": "D\u0259yi\u015fdir",
+			"ConfirmTitle": "Qonaqlara x\u0259b\u0259r verilsin?",
+			"Confirm": "Bu, {{count}} n\u0259f\u0259r\u0259 bildiri\u015f g\u00f6nd\u0259r\u0259c\u0259k.",
+			"ConfirmOne": "Bu, 1 n\u0259f\u0259r\u0259 bildiri\u015f g\u00f6nd\u0259r\u0259c\u0259k.",
+			"Locked": "Ev sahibi bunun d\u0259yi\u015fm\u0259y\u0259c\u0259yin\u0259 s\u00f6z verib: {{section}}",
+			"BadCapacity": "Maksimum minimumdan b\u00f6y\u00fck v\u0259 art\u0131q g\u0259l\u0259n {{going}} n\u0259f\u0259rd\u0259n az olmamal\u0131d\u0131r.",
+			"Start": "Ba\u015flay\u0131r",
+			"Hours": "Saat",
+			"Minutes": "D\u0259qiq\u0259",
+			"Min": "Minimum",
+			"Max": "Maksimum",
+			"Link": "Ke\u00e7id",
+			"InfoLink": "T\u0259dbir haqq\u0131nda m\u0259lumat ke\u00e7idi",
+			"TicketsLink": "Bilet ke\u00e7idi",
+			"HostTools": "Bu t\u0259dbiri d\u0259yi\u015fdir",
+			"LockMore": "D\u0259yi\u015fm\u0259y\u0259c\u0259yin\u0259 s\u00f6z ver",
+			"Reconfirm": "Vaxt v\u0259 ya yer d\u0259yi\u015fdi. Yen\u0259 g\u0259lirsiniz?",
+			"StillComing": "B\u0259li, yen\u0259 g\u0259lir\u0259m",
+			"CantCome": "Xeyr, g\u0259l\u0259 bilmir\u0259m",
+			"sections": {
+				"time": "Vaxt",
+				"location": "M\u0259kan",
+				"online": "Onlayn ke\u00e7id",
+				"links": "M\u0259lumat v\u0259 bilet ke\u00e7idl\u0259ri",
+				"capacity": "Qrupun say\u0131",
+				"title": "Ba\u015fl\u0131q",
+				"description": "T\u0259svir"
+			}
+		},
+		"extensions": {
+			"Add": "\u018flav\u0259 et",
+			"Settings": "Parametrl\u0259r",
+			"TurnOff": "S\u00f6nd\u00fcr",
+			"TurnOffConfirm": "S\u00f6nd\u00fcr\u00fcls\u00fcn? Qonaqlar\u0131n se\u00e7iml\u0259ri silin\u0259c\u0259k v\u0259 \u00f6d\u0259ni\u015fl\u0259r qaytar\u0131lacaq.",
+			"BadItems": "1 il\u0259 {{max}} aras\u0131nda \u0259\u015fya sadalay\u0131n.",
+			"BadGoal": "H\u0259d\u0259fi kreditl\u0259 daxil edin.",
+			"BadAmount": "Ne\u00e7\u0259 kredit ver\u0259c\u0259yinizi daxil edin.",
+			"HostCannotContribute": "Ev sahibi \u00f6z ian\u0259 toplamas\u0131na t\u00f6hf\u0259 ver\u0259 bilm\u0259z.",
+			"ItemGone": "Bu \u0259\u015fya art\u0131q siyah\u0131da deyil.",
+			"ItemTaken": "Bunu art\u0131q ba\u015fqas\u0131 g\u00f6t\u00fcr\u00fcb: {{item}}",
+			"ChooseAtLeast": "\u018fn az\u0131 bu q\u0259d\u0259r \u0259\u015fya se\u00e7in: {{count}}",
+			"RsvpFirst": "\u018fvv\u0259lc\u0259 g\u0259l\u0259c\u0259yinizi bildirin.",
+			"bring": {
+				"Title": "G\u0259tiril\u0259c\u0259k \u015feyl\u0259r",
+				"MinPerPerson": "H\u0259r qonaq \u0259n az\u0131 g\u0259tirir",
+				"AllowGuestItems": "Qonaqlar \u0259\u015fya \u0259lav\u0259 ed\u0259 bil\u0259r",
+				"Items": "H\u0259r s\u0259tird\u0259 bir \u0259\u015fya. \u0130kisini ist\u0259m\u0259k \u00fc\u00e7\u00fcn x2 \u0259lav\u0259 edin.",
+				"Choose": "N\u0259 g\u0259tir\u0259c\u0259yinizi se\u00e7in",
+				"Note": "Hans\u0131 n\u00f6v? (ist\u0259y\u0259 ba\u011fl\u0131)",
+				"AddOwn": "G\u0259tir\u0259c\u0259yiniz ba\u015fqa bir \u015fey",
+				"Count": "{{howMany}} \u0259d\u0259dd\u0259n {{claimed}}",
+				"Full": "G\u00f6t\u00fcr\u00fcl\u00fcb"
+			},
+			"fundraise": {
+				"Title": "\u0130an\u0259 toplama",
+				"Goal": "Kreditl\u0259 h\u0259d\u0259f",
+				"Purpose": "N\u0259 \u00fc\u00e7\u00fcnd\u00fcr?",
+				"Raised": "{{goal}} kreditd\u0259n {{raised}} toplan\u0131b",
+				"Contribute": "T\u00f6hf\u0259 ver",
+				"Amount": "Kreditl\u0259r",
+				"Confirm": "Ev sahibin\u0259 {{amount}} kredit verilsin?",
+				"Yours": "{{amount}} kredit verdiniz",
+				"Balance": "{{balance}} kreditiniz var"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Yeni T\u0259dbir Planlay\u0131n"
 		},
@@ -141,10 +210,22 @@
 			"updateTeleconference": "Telekonfrans\u0131 yenil\u0259yin",
 			"CancelRequest": "Sor\u011funu l\u0259\u011fv edin",
 			"Join": "Qo\u015fulun",
+			"rsvpMessage": {
+				"Continue": "Davam et",
+				"Title": "Mesaj\u0131n\u0131z",
+				"Prompt": "N\u0259 g\u0259tirirsiniz? V\u0259 ya ba\u015fqalar\u0131 \u00fc\u00e7\u00fcn qeyd yaz\u0131n.",
+				"Placeholder": "m\u0259s. Desert g\u0259tir\u0259c\u0259y\u0259m",
+				"Save": "Yadda saxla",
+				"Add": "Mesaj \u0259lav\u0259 et",
+				"Edit": "Redakt\u0259 et"
+			},
 			"Close": "Ba\u011fla",
 			"NotGoing": "Getmir\u0259m"
 		},
 		"composer": {
+			"Locks": "Sah\u0259l\u0259rin d\u0259yi\u015fdirilm\u0259sinin qar\u015f\u0131s\u0131n\u0131 al",
+			"Addons": "\u018flav\u0259l\u0259r",
+			"AskRsvpMessage": "Cavab ver\u0259nd\u0259 insanlardan mesaj ist\u0259",
 			"SetLocation": "Yerimi t\u0259yin edin",
 			"ChooseActivity": "F\u0259aliyy\u0259t se\u00e7in",
 			"ChoosePublisher": "N\u0259\u015friyyat\u0131 se\u00e7in",
@@ -237,6 +318,8 @@
 		"UserAlreadyCheckedIn": "{{1}} art\u0131q {{2}} t\u0259r\u0259find\u0259n qeydiyyatdan ke\u00e7ib!"
 	},
 	"notifications": {
+		"EventChanged": "T\u0259f\u0259rr\u00fcatlar d\u0259yi\u015fdi: {{{stream.fields.title}}}",
+		"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" {{{call 'message.getInstruction' 'eventTitle'}}} siyah\u0131s\u0131ndan silindi",
 		"EventActivityIn": "{{{stream.fields.title}}} daxilind\u0259 t\u0259dbir f\u0259aliyy\u0259ti",
 		"RecurringRulesChanged": "{{{call 'message.getInstruction' 'eventTitle'}}} t\u0259dbiri \u00fc\u00e7\u00fcn t\u0259krarlanan qaydalar d\u0259yi\u015fdirildi",
 		"ManageEmailSubscriptions": "e-po\u00e7t abun\u0259liyinizi idar\u0259 edin",

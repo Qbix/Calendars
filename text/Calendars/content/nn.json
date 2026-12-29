@@ -46,10 +46,88 @@
         "Sat": "lørdag"
     },
     "event": {
+    	"edit": {
+    		"Edit": "Rediger",
+    		"Save": "Lagre",
+    		"Cancel": "Avbryt",
+    		"Change": "Endre",
+    		"ConfirmTitle": "Varsle gjestene?",
+    		"Confirm": "Dette vil varsle {{count}} personar.",
+    		"ConfirmOne": "Dette vil varsle 1 person.",
+    		"Locked": "Verten lova at dette ikkje skal endrast: {{section}}",
+    		"BadCapacity": "Maksimum må vere større enn minimum, og minst dei {{going}} som allereie kjem.",
+    		"Start": "Startar",
+    		"Hours": "Timar",
+    		"Minutes": "Minutt",
+    		"Min": "Minimum",
+    		"Max": "Maksimum",
+    		"Link": "Lenke",
+    		"InfoLink": "Lenke til informasjon om arrangementet",
+    		"TicketsLink": "Billettlenke",
+    		"HostTools": "Endre dette arrangementet",
+    		"LockMore": "Lov å ikkje endre",
+    		"Reconfirm": "Tidspunktet eller staden er endra. Kjem du framleis?",
+    		"StillComing": "Ja, eg kjem framleis",
+    		"CantCome": "Nei, eg kan ikkje",
+    		"sections": {
+    			"time": "Tid",
+    			"location": "Stad",
+    			"online": "Nettlenke",
+    			"links": "Lenker til informasjon og billettar",
+    			"capacity": "Gruppestorleik",
+    			"title": "Tittel",
+    			"description": "Skildring"
+    		}
+    	},
+    	"extensions": {
+    		"Add": "Legg til",
+    		"Settings": "Innstillingar",
+    		"TurnOff": "Slå av",
+    		"TurnOffConfirm": "Slå av dette? Vala til gjestene blir fjerna og bidrag betalte tilbake.",
+    		"BadItems": "Før opp mellom 1 og {{max}} ting.",
+    		"BadGoal": "Skriv inn eit mål i kredittar.",
+    		"BadAmount": "Skriv inn kor mange kredittar du vil gi.",
+    		"HostCannotContribute": "Verten kan ikkje bidra til si eiga innsamling.",
+    		"ItemGone": "Den tingen står ikkje lenger på lista.",
+    		"ItemTaken": "Nokon andre har allereie teke: {{item}}",
+    		"ChooseAtLeast": "Vel minst så mange ting: {{count}}",
+    		"RsvpFirst": "Sei først at du kjem.",
+    		"bring": {
+    			"Title": "Ting å ta med",
+    			"MinPerPerson": "Kvar gjest tek med minst",
+    			"AllowGuestItems": "Gjestene kan leggje til ting",
+    			"Items": "Éin ting per linje. Legg til x2 for å be om to.",
+    			"Choose": "Vel kva du tek med",
+    			"Note": "Kva slag? (valfritt)",
+    			"AddOwn": "Noko anna du tek med",
+    			"Count": "{{claimed}} av {{howMany}}",
+    			"Full": "Teke"
+    		},
+    		"fundraise": {
+    			"Title": "Innsamling",
+    			"Goal": "Mål i kredittar",
+    			"Purpose": "Kva er det til?",
+    			"Raised": "{{raised}} av {{goal}} kredittar samla inn",
+    			"Contribute": "Bidra",
+    			"Amount": "Kredittar",
+    			"Confirm": "Gi {{amount}} kredittar til verten?",
+    			"Yours": "Du gav {{amount}} kredittar",
+    			"Balance": "Du har {{balance}} kredittar"
+    		}
+    	},
         "preview": {
             "EventComposerDialogTitle": "Planlegg ny begivenhet"
         },
         "tool": {
+        	"rsvpMessage": {
+        		"Continue": "Fortsette",
+        		"Title": "Meldinga di",
+        		"Prompt": "Kva tek du med? Eller legg att eit notat til dei andre.",
+        		"Placeholder": "t.d. Eg tek med dessert",
+        		"Save": "Lagre",
+        		"Add": "Legg til ei melding",
+        		"Edit": "Rediger"
+        	},
             "AreYouIn": "Er du inne?",
             "Yes": "Ja",
             "No": "Nei",
@@ -123,6 +201,9 @@
             "AvailabilityWarning": "Rediger tilgjengeligheten &quot;{{title}}&quot; for å oppdatere tilbakevendende innstillinger"
         },
         "composer": {
+        	"Locks": "Hindre endring av felt",
+        	"Addons": "Tillegg",
+        	"AskRsvpMessage": "Be om ei melding når folk svarer",
             "SetLocation": "Angi min posisjon",
             "ChooseActivity": "Velg en aktivitet",
             "ChoosePublisher": "Velg utgiver",
@@ -209,6 +290,8 @@
         "confirmNo": "Nei"
     },
     "notifications": {
+    	"EventChanged": "Detaljane er endra: {{{stream.fields.title}}}",
+    	"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" vart fjerna frå lista for {{{call 'message.getInstruction' 'eventTitle'}}}",
         "EventActivityIn": "Hendelsesaktivitet i {{{stream.fields.title}}}",
         "RecurringRulesChanged": "Gjentatte regler endret for hendelse {{{call 'message.getInstruction' 'eventTitle'}}}",
         "ManageEmailSubscriptions": "administrer e-postabonnementene dine",

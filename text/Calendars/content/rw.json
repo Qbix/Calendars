@@ -46,10 +46,88 @@
 		"Sat": "Ku wa gatandatu"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Hindura",
+			"Save": "Bika",
+			"Cancel": "Reka",
+			"Change": "Hindura",
+			"ConfirmTitle": "Kumenyesha abatumirwa?",
+			"Confirm": "Ibi bizamenyesha abantu {{count}}.",
+			"ConfirmOne": "Ibi bizamenyesha umuntu 1.",
+			"Locked": "Uwakiriye yasezeranyije ko ibi bitazahinduka: {{section}}",
+			"BadCapacity": "Umubare ntarengwa ugomba kurenga uwo hasi, kandi ntube munsi y'abantu {{going}} bazaza.",
+			"Start": "Itangira",
+			"Hours": "Amasaha",
+			"Minutes": "Iminota",
+			"Min": "Nibura",
+			"Max": "Ntarengwa",
+			"Link": "Ihuza",
+			"InfoLink": "Ihuza ry'amakuru y'igikorwa",
+			"TicketsLink": "Ihuza ry'amatike",
+			"HostTools": "Hindura iki gikorwa",
+			"LockMore": "Sezeranya kutabihindura",
+			"Reconfirm": "Igihe cyangwa ahantu byahindutse. Uracyaza?",
+			"StillComing": "Yego, ndacyaza",
+			"CantCome": "Oya, sinshobora",
+			"sections": {
+				"time": "Igihe",
+				"location": "Ahantu",
+				"online": "Ihuza ryo kuri interineti",
+				"links": "Amahuza y'amakuru n'amatike",
+				"capacity": "Ingano y'itsinda",
+				"title": "Umutwe",
+				"description": "Ibisobanuro"
+			}
+		},
+		"extensions": {
+			"Add": "Ongeraho",
+			"Settings": "Igenamiterere",
+			"TurnOff": "Zimya",
+			"TurnOffConfirm": "Kubizimya? Amahitamo y'abatumirwa azakurwaho n'imisanzu isubizwe.",
+			"BadItems": "Andika ibintu hagati ya 1 na {{max}}.",
+			"BadGoal": "Andika intego mu manota.",
+			"BadAmount": "Andika amanota ugiye gutanga.",
+			"HostCannotContribute": "Uwakiriye ntashobora gutanga umusanzu mu ikusanya rye.",
+			"ItemGone": "Icyo kintu ntikikiri ku rutonde.",
+			"ItemTaken": "Undi muntu yamaze kugifata: {{item}}",
+			"ChooseAtLeast": "Hitamo nibura ibintu bingana gutya: {{count}}",
+			"RsvpFirst": "Banza uvuge ko uzaza.",
+			"bring": {
+				"Title": "Ibyo kuzana",
+				"MinPerPerson": "Buri mutumirwa azana nibura",
+				"AllowGuestItems": "Abatumirwa bashobora kongeramo ibintu",
+				"Items": "Ikintu kimwe kuri buri murongo. Ongeraho x2 usaba bibiri.",
+				"Choose": "Hitamo ibyo uzazana",
+				"Note": "Ubuhe bwoko? (si ngombwa)",
+				"AddOwn": "Ikindi uzazana",
+				"Count": "{{claimed}} kuri {{howMany}}",
+				"Full": "Cyafashwe"
+			},
+			"fundraise": {
+				"Title": "Ikusanya ry'amafaranga",
+				"Goal": "Intego mu manota",
+				"Purpose": "Ni ibyo gukora iki?",
+				"Raised": "Hakusanyijwe amanota {{raised}} kuri {{goal}}",
+				"Contribute": "Tanga umusanzu",
+				"Amount": "Amanota",
+				"Confirm": "Guha uwakiriye amanota {{amount}}?",
+				"Yours": "Watanze amanota {{amount}}",
+				"Balance": "Ufite amanota {{balance}}"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Tegura Igikorwa Gishya"
 		},
 		"tool": {
+			"rsvpMessage": {
+				"Continue": "Komeza",
+				"Title": "Ubutumwa bwawe",
+				"Prompt": "Uzazana iki? Cyangwa usigire abandi ubutumwa.",
+				"Placeholder": "urugero: Nzazana ibiryohera",
+				"Save": "Bika",
+				"Add": "Ongeraho ubutumwa",
+				"Edit": "Hindura"
+			},
 			"HostedBy": "Yakiriwe na {{name}}",
 			"Name": "Izina",
 			"AreYouIn": "Uri mu kibuga?",
@@ -129,6 +207,9 @@
 			"PrepaymentConfirm": "Tuzaguca amafaranga make angana na $1. Uzahabwa umubare ujyanye n&#39;inguzanyo. Izi nguzanyo zizakoreshwa mu kwishyura byose kuri iki gikorwa."
 		},
 		"composer": {
+			"Locks": "Kubuza guhindura imyanya",
+			"Addons": "Inyongera",
+			"AskRsvpMessage": "Saba ubutumwa igihe abantu basubiza",
 			"SetLocation": "Shyiraho Aho Nherereye",
 			"Locally": "mu gace utuyemo",
 			"EventInfoLink": "Ihuza ry&#39;amakuru ku birori",
@@ -254,6 +335,8 @@
 		"confirmNo": "Oya"
 	},
 	"notifications": {
+		"EventChanged": "Amakuru yahindutse: {{{stream.fields.title}}}",
+		"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" cyakuwe ku rutonde rwa {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Ibikorwa by&#39;ibirori muri {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Amategeko ahora agaruka yahinduwe ku gikorwa {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "genzura ifatabuguzi ryawe rya imeri",

@@ -7,6 +7,13 @@ function Calendars_after_Streams_leave($params)
 	$streams     = $params['streams'];      // array of Streams_Stream objects
 	$participants = $params['participants'];
 
+	// release whatever the guest signed up for in the event's extensions
+	foreach ($streams as $stream) {
+		if ($stream->type === 'Calendars/event') {
+			Calendars_Extension::leaveAll($stream, $asUserId);
+		}
+	}
+
 	if (!class_exists('Assets_Credits')) {
 		return true;
 	}

@@ -46,10 +46,88 @@
 		"Sat": "Sabtu"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Ubah",
+			"Save": "Simpan",
+			"Cancel": "Batal",
+			"Change": "Ganti",
+			"ConfirmTitle": "Beri tahu tamu?",
+			"Confirm": "Ini akan memberi tahu {{count}} orang.",
+			"ConfirmOne": "Ini akan memberi tahu 1 orang.",
+			"Locked": "Tuan rumah berjanji ini tidak akan berubah: {{section}}",
+			"BadCapacity": "Maksimum harus lebih besar dari minimum, dan minimal sebanyak {{going}} orang yang sudah akan hadir.",
+			"Start": "Mulai",
+			"Hours": "Jam",
+			"Minutes": "Menit",
+			"Min": "Minimum",
+			"Max": "Maksimum",
+			"Link": "Tautan",
+			"InfoLink": "Tautan info acara",
+			"TicketsLink": "Tautan tiket",
+			"HostTools": "Ubah acara ini",
+			"LockMore": "Janji tidak akan diubah",
+			"Reconfirm": "Waktu atau tempat berubah. Apakah Anda masih akan datang?",
+			"StillComing": "Ya, masih datang",
+			"CantCome": "Tidak, saya tidak bisa",
+			"sections": {
+				"time": "Waktu",
+				"location": "Lokasi",
+				"online": "Tautan daring",
+				"links": "Tautan info dan tiket",
+				"capacity": "Ukuran grup",
+				"title": "Judul",
+				"description": "Deskripsi"
+			}
+		},
+		"extensions": {
+			"Add": "Tambah",
+			"Settings": "Pengaturan",
+			"TurnOff": "Matikan",
+			"TurnOffConfirm": "Matikan ini? Pilihan tamu akan dihapus dan kontribusi dikembalikan.",
+			"BadItems": "Cantumkan antara 1 dan {{max}} item.",
+			"BadGoal": "Masukkan target dalam kredit.",
+			"BadAmount": "Masukkan jumlah kredit yang akan diberikan.",
+			"HostCannotContribute": "Tuan rumah tidak dapat menyumbang ke penggalangannya sendiri.",
+			"ItemGone": "Item itu sudah tidak ada di daftar.",
+			"ItemTaken": "Sudah diambil orang lain: {{item}}",
+			"ChooseAtLeast": "Pilih setidaknya sebanyak ini: {{count}}",
+			"RsvpFirst": "Konfirmasi kehadiran Anda terlebih dahulu.",
+			"bring": {
+				"Title": "Barang untuk dibawa",
+				"MinPerPerson": "Setiap tamu membawa setidaknya",
+				"AllowGuestItems": "Tamu dapat menambahkan item",
+				"Items": "Satu item per baris. Tambahkan x2 untuk meminta dua.",
+				"Choose": "Pilih yang akan Anda bawa",
+				"Note": "Jenis apa? (opsional)",
+				"AddOwn": "Hal lain yang akan Anda bawa",
+				"Count": "{{claimed}} dari {{howMany}}",
+				"Full": "Sudah diambil"
+			},
+			"fundraise": {
+				"Title": "Penggalangan dana",
+				"Goal": "Target dalam kredit",
+				"Purpose": "Untuk apa?",
+				"Raised": "{{raised}} dari {{goal}} kredit terkumpul",
+				"Contribute": "Sumbang",
+				"Amount": "Kredit",
+				"Confirm": "Berikan {{amount}} kredit kepada tuan rumah?",
+				"Yours": "Anda memberikan {{amount}} kredit",
+				"Balance": "Anda punya {{balance}} kredit"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Rencanakan Acara Baru"
 		},
 		"tool": {
+			"rsvpMessage": {
+				"Continue": "Melanjutkan",
+				"Title": "Pesan Anda",
+				"Prompt": "Apa yang Anda bawa? Atau tinggalkan catatan untuk yang lain.",
+				"Placeholder": "mis. Saya akan bawa pencuci mulut",
+				"Save": "Simpan",
+				"Add": "Tambahkan pesan",
+				"Edit": "Ubah"
+			},
 			"HostedBy": "Diselenggarakan oleh {{name}}",
 			"Name": "Nama",
 			"AreYouIn": "Kau di?",
@@ -129,6 +207,9 @@
 			"PrepaymentConfirm": "Kami akan mengenakan biaya nominal sebesar $1. Anda akan menerima sejumlah kredit yang sesuai. Kredit ini akan digunakan untuk mengurangi total pembayaran Anda untuk acara tersebut."
 		},
 		"composer": {
+			"Locks": "Cegah perubahan isian",
+			"Addons": "Pengaya",
+			"AskRsvpMessage": "Minta pesan saat orang mengonfirmasi kehadiran",
 			"SetLocation": "Setel Lokasi Saya",
 			"SetInfoLink": "Setel Tautan ke info tambahan",
 			"ChooseAvailability": "Pilih Layanan yang Tersedia",
@@ -255,6 +336,8 @@
 		"UserAlreadyCheckedIn": "{{1}} sudah melakukan check-in sebelum {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "Detail berubah: {{{stream.fields.title}}}",
+		"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" dihapus dari daftar untuk {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Aktivitas acara di {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Aturan berulang diubah untuk acara {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "kelola langganan email Anda",

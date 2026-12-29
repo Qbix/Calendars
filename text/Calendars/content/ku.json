@@ -46,10 +46,88 @@
         "Sat": "Şemî"
     },
     "event": {
+    	"edit": {
+    		"Edit": "Sererast bike",
+    		"Save": "Tomar bike",
+    		"Cancel": "Betal bike",
+    		"Change": "Biguherîne",
+    		"ConfirmTitle": "Mêvan bên agahdarkirin?",
+    		"Confirm": "Ev ê {{count}} kesan agahdar bike.",
+    		"ConfirmOne": "Ev ê 1 kesî agahdar bike.",
+    		"Locked": "Mazûban soz daye ku ev naguhere: {{section}}",
+    		"BadCapacity": "Divê herî zêde ji herî kêm mezintir be û ne kêmtirî {{going}} kesên ku tên be.",
+    		"Start": "Destpêk",
+    		"Hours": "Saet",
+    		"Minutes": "Deqe",
+    		"Min": "Herî kêm",
+    		"Max": "Herî zêde",
+    		"Link": "Girêdan",
+    		"InfoLink": "Girêdana agahiyên çalakiyê",
+    		"TicketsLink": "Girêdana bilêtê",
+    		"HostTools": "Vê çalakiyê biguherîne",
+    		"LockMore": "Soz bide ku naguherînî",
+    		"Reconfirm": "Dem an cih guherî. Tu hîn jî têyî?",
+    		"StillComing": "Erê, ez hîn jî têm",
+    		"CantCome": "Na, ez nikarim",
+    		"sections": {
+    			"time": "Dem",
+    			"location": "Cih",
+    			"online": "Girêdana serhêl",
+    			"links": "Girêdanên agahî û bilêtan",
+    			"capacity": "Mezinahiya komê",
+    			"title": "Sernav",
+    			"description": "Danasîn"
+    		}
+    	},
+    	"extensions": {
+    		"Add": "Lê zêde bike",
+    		"Settings": "Mîheng",
+    		"TurnOff": "Bigire",
+    		"TurnOffConfirm": "Vê bigirî? Hilbijartinên mêvanan dê bên rakirin û beşdarî bên vegerandin.",
+    		"BadItems": "Di navbera 1 û {{max}} tiştan de binivîse.",
+    		"BadGoal": "Armancekê bi krediyan binivîse.",
+    		"BadAmount": "Binivîse çend kredî bidî.",
+    		"HostCannotContribute": "Mazûban nikare beşdarî berhevkirina xwe bibe.",
+    		"ItemGone": "Ew tişt êdî di lîsteyê de nîne.",
+    		"ItemTaken": "Kesekî din berê girtiye: {{item}}",
+    		"ChooseAtLeast": "Bi kêmanî evqas tiştan hilbijêre: {{count}}",
+    		"RsvpFirst": "Pêşî bêje ku tu têyî.",
+    		"bring": {
+    			"Title": "Tiştên ku bên anîn",
+    			"MinPerPerson": "Her mêvan bi kêmanî tîne",
+    			"AllowGuestItems": "Mêvan dikarin tiştan lê zêde bikin",
+    			"Items": "Di her rêzê de tiştek. Ji bo du heban x2 lê zêde bike.",
+    			"Choose": "Hilbijêre tu yê çi bînî",
+    			"Note": "Kîjan cure? (vebijarkî)",
+    			"AddOwn": "Tiştekî din ku tu yê bînî",
+    			"Count": "{{claimed}} ji {{howMany}}",
+    			"Full": "Hat girtin"
+    		},
+    		"fundraise": {
+    			"Title": "Berhevkirina pereyan",
+    			"Goal": "Armanc bi kredî",
+    			"Purpose": "Ji bo çi ye?",
+    			"Raised": "{{raised}} ji {{goal}} krediyan hat berhevkirin",
+    			"Contribute": "Beşdar bibe",
+    			"Amount": "Kredî",
+    			"Confirm": "{{amount}} krediyan bidî mazûban?",
+    			"Yours": "Te {{amount}} kredî da",
+    			"Balance": "{{balance}} krediyên te hene"
+    		}
+    	},
         "preview": {
             "EventComposerDialogTitle": "Plana Bûyera Nû"
         },
         "tool": {
+        	"rsvpMessage": {
+        		"Continue": "Berdewamkirin",
+        		"Title": "Peyama te",
+        		"Prompt": "Tu yê çi bînî? An ji yên din re nîşeyek bihêle.",
+        		"Placeholder": "mînak: Ez ê şîraniyê bînim",
+        		"Save": "Tomar bike",
+        		"Add": "Peyamekê lê zêde bike",
+        		"Edit": "Sererast bike"
+        	},
             "HostedBy": "Ji hêla {{name}} ve hatî pêşkêş kirin",
             "Name": "Nav",
             "AreYouIn": "Tu li hundir î?",
@@ -127,6 +205,9 @@
             "WebRTCEnded": "Telekonferans bi dawî bû"
         },
         "composer": {
+        	"Locks": "Pêşî li guhertina qadan bigire",
+        	"Addons": "Pêvek",
+        	"AskRsvpMessage": "Dema mirov bersivê didin peyamekê bixwaze",
             "SetLocation": "Cihê Min Set",
             "SetInfoLink": "Girêdanê ji bo agahdariya bêtir saz bikin",
             "ChooseAvailability": "Karûbarê Berdest hilbijêrin",
@@ -252,6 +333,8 @@
         "confirmNo": "Na"
     },
     "notifications": {
+    	"EventChanged": "Hûrgilî guherîn: {{{stream.fields.title}}}",
+    	"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" ji lîsteya {{{call 'message.getInstruction' 'eventTitle'}}} hat rakirin",
         "EventActivityIn": "Çalakiya bûyerê li {{{stream.fields.title}}}",
         "RecurringRulesChanged": "Ji bo bûyerê qaîdeyên dubarekirî hatin guhertin {{{call 'message.getInstruction' 'eventTitle'}}}",
         "ManageEmailSubscriptions": "aboneyên e-nameya xwe birêve bibin",

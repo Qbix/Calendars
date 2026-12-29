@@ -1,0 +1,39 @@
+/* Calendars/join: the "Join online" button on an event held online. Colors fall back to neutral ones, so a site
+ * can set --accent, --accent-soft, --ink, --muted and --line to match its own theme. */
+.Calendars_join_tool { margin: 12px 10px; }
+.Calendars_join_tool[data-state=hidden] { display: none; }
+.Calendars_join_tool:not([data-state=hidden]) {
+	padding: 12px 14px;
+	background: var(--accent-soft, #eef3f8);
+	border-radius: var(--radius-sm, 10px);
+	text-align: left;
+}
+.Calendars_join_tool[data-state=ready] {
+	background: #e8f6ec;
+	border: 1px solid #2eab4f;
+}
+.Calendars_join_button {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	padding: 12px 14px;
+	font-size: 16px;
+	font-weight: 600;
+}
+.Calendars_join_message {
+	margin: 8px 0 0;
+	font-size: 14px;
+	line-height: 1.4;
+	color: var(--muted, #667085);
+}
+.Calendars_join_tool[data-state=waiting] .Calendars_join_message {
+	margin-top: 0;
+	font-size: 15px;
+	color: var(--ink, inherit);
+}
+.Calendars_join_error {
+	color: #b42318;
+}
+.Calendars_join_link {
+	font-weight: 600;
+}

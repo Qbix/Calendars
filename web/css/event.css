@@ -74,6 +74,22 @@
 	text-align: center;
 	white-space: normal;
 }
+.Calendars_event_tool .Calendars_rsvpMessage {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	margin: 10px;
+	font-size: 15px;
+}
+.Calendars_event_tool .Calendars_rsvpMessage[hidden] {
+	display: none;
+}
+.Calendars_rsvpMessage_text {
+	overflow-wrap: anywhere;
+	min-width: 0;
+}
 #page .Calendars_event_tool .Calendars_info {
 	padding: 0 5px;
 }
@@ -567,4 +583,207 @@ body .Q_contextual.Calendars_event_avatar_contextual .Q_listing li * {
 .Q_dialog_content[data-paymenttype=required][data-going=yes] .Calendars_event_redCircle,
 .Q_dialog_content[data-paymenttype=required][data-going=yes] button[name=payToAttend] {
 	display: none;
+}
+/* editing */
+.Calendars_event_tool .Calendars_pencil {
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font-size: 20px;
+	min-width: 40px;
+	min-height: 40px;
+	cursor: pointer;
+	margin-left: auto;
+	flex: 0 0 auto;
+}
+.Calendars_event_tool .Calendars_info .Q_button .Calendars_pencil,
+.Calendars_event_tool .Calendars_participants_info .Calendars_pencil {
+	float: right;
+}
+.Calendars_event_tool .Calendars_event_hostRow,
+.Calendars_event_tool .Calendars_extension h3 {
+	display: flex;
+	align-items: center;
+}
+.Calendars_event_tool .Calendars_event_hostTools,
+.Calendars_event_tool .Calendars_extension,
+.Calendars_event_tool .Calendars_extension_add,
+.Calendars_event_tool .Calendars_reconfirm {
+	box-sizing: border-box;
+	padding: 8px 16px;
+	text-align: left;
+}
+.Calendars_event_tool .Calendars_reconfirm {
+	background: #fff3cd;
+	color: #333;
+}
+.Calendars_event_tool .Calendars_reconfirm .Q_button,
+.Calendars_event_tool .Calendars_extension .Q_button,
+.Calendars_event_tool .Calendars_extension_add .Q_button {
+	display: inline-block;
+	margin: 6px 6px 0 0;
+}
+/* extensions */
+.Calendars_event_tool .Calendars_bring_item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	padding: 4px 0;
+}
+.Calendars_event_tool .Calendars_bring_count,
+.Calendars_event_tool .Calendars_fundraise_balance {
+	opacity: 0.7;
+	font-size: 0.9em;
+}
+.Calendars_event_tool .Calendars_fundraise_people {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+}
+.Calendars_event_tool .Calendars_extension .Users_avatar_tool img {
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+}
+.Calendars_event_tool .Calendars_extension progress {
+	width: 100%;
+}
+.Calendars_event_tool .Calendars_extension input[type=text],
+.Calendars_event_tool .Calendars_extension input[type=number] {
+	max-width: 100%;
+	margin-top: 6px;
+}
+.Calendars_extension_dialog_container .Q_dialog_slot {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+.Calendars_extension_dialog {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	text-align: left;
+}
+.Calendars_dialog_body {
+	box-sizing: border-box;
+	min-height: 0;
+	overflow-y: auto;
+	-webkit-overflow-scrolling: touch;
+	padding: 12px;
+}
+.Calendars_extension_dialog .Calendars_field {
+	display: block;
+	margin-bottom: 10px;
+}
+.Calendars_extension_dialog .Calendars_field input,
+.Calendars_extension_dialog .Calendars_field textarea,
+.Calendars_extension_dialog .Calendars_field select,
+.Calendars_extension_dialog input.Calendars_bring_note {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+}
+/* display:block above would otherwise show the note for items not ticked */
+.Calendars_extension_dialog input.Calendars_bring_note[hidden] {
+	display: none;
+}
+.Calendars_extension_dialog .Calendars_check {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 32px;
+}
+.Calendars_extension_dialog .Q_button {
+	display: block;
+	margin: 12px auto 0;
+}
+.Calendars_extension_dialog .Q_button.Calendars_dialog_ok {
+	box-sizing: border-box;
+	flex: 0 0 auto;
+	width: calc(100% - 24px);
+	min-height: 44px;
+	margin: 12px;
+}
+
+/* sections added below the event info: one card each */
+.Calendars_event_tool .Calendars_event_hostTools,
+.Calendars_event_tool .Calendars_extension {
+	margin: 8px 10px;
+	padding: 12px 14px;
+	background: var(--surface-raised, rgba(128, 128, 128, 0.15));
+	border-radius: var(--radius, 10px);
+}
+.Calendars_event_tool .Calendars_event_hostTools:empty,
+.Calendars_event_tool .Calendars_extension:empty {
+	display: none;
+}
+.Calendars_event_tool .Calendars_extension h3,
+.Calendars_event_tool .Calendars_event_hostTools h3 {
+	margin: 0 0 8px;
+	font-size: 16px;
+}
+.Calendars_event_tool .Calendars_event_hostRow {
+	min-height: 44px;
+	border-top: 1px solid var(--line, rgba(128, 128, 128, 0.25));
+}
+.Calendars_event_tool .Calendars_extension progress {
+	-webkit-appearance: none;
+	appearance: none;
+	height: 8px;
+	border: 0;
+	border-radius: 4px;
+	overflow: hidden;
+	background: rgba(128, 128, 128, 0.35);
+}
+.Calendars_event_tool .Calendars_extension progress::-webkit-progress-bar {
+	background: rgba(128, 128, 128, 0.35);
+}
+.Calendars_event_tool .Calendars_extension progress::-webkit-progress-value {
+	background: var(--accent, #3a7);
+}
+.Calendars_event_tool .Calendars_extension progress::-moz-progress-bar {
+	background: var(--accent, #3a7);
+}
+/* draw the pencil instead of relying on the font's ✎ glyph */
+.Calendars_event_tool .Calendars_pencil {
+	font-size: 0;
+}
+.Calendars_event_tool .Calendars_pencil::before {
+	content: '';
+	display: inline-block;
+	width: 18px;
+	height: 18px;
+	vertical-align: middle;
+	background-color: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.33-2.34a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.33-2.34a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.Calendars_event_tool .Calendars_bring_who {
+	display: flex;
+	flex-wrap: wrap;
+	flex-basis: 100%;
+	gap: 6px;
+}
+/* press and hold shows the touch label, not the image menu */
+.Calendars_event_tool .Calendars_extension [data-touchlabel],
+.Calendars_event_tool .Calendars_extension [data-touchlabel] img {
+	-webkit-touch-callout: none;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+.Calendars_aspect_parking {
+	color: inherit;
+	text-decoration: none;
+}
+#page .Calendars_event_tool .Calendars_info > a.Calendars_aspect_parking {
+	box-sizing: border-box;
+	margin-bottom: 10px;
+}
+
+.Calendars_rides_note {
+	padding: 8px 16px;
+	opacity: 0.8;
 }

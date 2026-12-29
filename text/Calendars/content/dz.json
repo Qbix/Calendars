@@ -46,10 +46,88 @@
 		"Sat": "\u0f49\u0f72\u0f0b\u0f58\u0f0b"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Edit",
+			"Save": "Save",
+			"Cancel": "Cancel",
+			"Change": "Change",
+			"ConfirmTitle": "Notify guests?",
+			"Confirm": "This will notify {{count}} people.",
+			"ConfirmOne": "This will notify 1 person.",
+			"Locked": "The host promised this will not change: {{section}}",
+			"BadCapacity": "The maximum must be larger than the minimum, and at least the {{going}} people already going.",
+			"Start": "Starts",
+			"Hours": "Hours",
+			"Minutes": "Minutes",
+			"Min": "Minimum",
+			"Max": "Maximum",
+			"Link": "Link",
+			"InfoLink": "Event info link",
+			"TicketsLink": "Ticket link",
+			"HostTools": "Change this event",
+			"LockMore": "Promise not to change",
+			"Reconfirm": "The time or place changed. Are you still coming?",
+			"StillComing": "Yes, still coming",
+			"CantCome": "No, I can't",
+			"sections": {
+				"time": "Time",
+				"location": "Location",
+				"online": "Online link",
+				"links": "Info and ticket links",
+				"capacity": "Group size",
+				"title": "Title",
+				"description": "Description"
+			}
+		},
+		"extensions": {
+			"Add": "Add",
+			"Settings": "Settings",
+			"TurnOff": "Turn off",
+			"TurnOffConfirm": "Turn this off? Guests' choices will be removed and contributions returned.",
+			"BadItems": "List between 1 and {{max}} items.",
+			"BadGoal": "Enter a goal in credits.",
+			"BadAmount": "Enter how many credits to give.",
+			"HostCannotContribute": "The host cannot contribute to their own fundraiser.",
+			"ItemGone": "That item is no longer on the list.",
+			"ItemTaken": "Someone else already took: {{item}}",
+			"ChooseAtLeast": "Choose at least this many items: {{count}}",
+			"RsvpFirst": "Say you are coming first.",
+			"bring": {
+				"Title": "Things to bring",
+				"MinPerPerson": "Each guest brings at least",
+				"AllowGuestItems": "Guests can add items",
+				"Items": "One item per line. Add x2 to ask for two.",
+				"Choose": "Choose what you'll bring",
+				"Note": "Which kind? (optional)",
+				"AddOwn": "Something else you'll bring",
+				"Count": "{{claimed}} of {{howMany}}",
+				"Full": "Taken"
+			},
+			"fundraise": {
+				"Title": "Fundraiser",
+				"Goal": "Goal in credits",
+				"Purpose": "What is it for?",
+				"Raised": "{{raised}} of {{goal}} credits raised",
+				"Contribute": "Contribute",
+				"Amount": "Credits",
+				"Confirm": "Give {{amount}} credits to the host?",
+				"Yours": "You gave {{amount}} credits",
+				"Balance": "You have {{balance}} credits"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "\u0f63\u0f66\u0f0b\u0f62\u0f72\u0f58\u0f0b\u0f42\u0f66\u0f62\u0f54\u0f0b\u0f60\u0f46\u0f62\u0f0b\u0f60\u0f42\u0f7c\u0f51\u0f0d"
 		},
 		"tool": {
+			"rsvpMessage": {
+				"Continue": "འཕྲོ་མཐུད།",
+				"Title": "Your message",
+				"Prompt": "What are you bringing? Or leave a note for the others.",
+				"Placeholder": "e.g. I'll bring dessert",
+				"Save": "Save",
+				"Add": "Add a message",
+				"Edit": "Edit"
+			},
 			"HostedBy": "{{name}} \u0f42\u0f59\u0f7c\u0f0b\u0f66\u0f90\u0fb1\u0f7c\u0f44\u0f0b\u0f54\u0f0d",
 			"Name": "\u0f58\u0f72\u0f44",
 			"AreYouIn": "\u0f41\u0fb1\u0f7c\u0f51\u0f0b\u0f53\u0f44\u0f0b\u0f53\u0f0b\u0f61\u0f7c\u0f51\u0f0b\u0f42?",
@@ -129,6 +207,9 @@
 			"PrepaymentConfirm": "\u0f44\u0f0b\u0f56\u0f45\u0f66\u0f0b\u0f40\u0fb1\u0f72\u0f66\u0f0b \u0f58\u0f72\u0f44\u0f0b\u0f5a\u0f72\u0f42\u0f0b\u0f45\u0f53\u0f0b\u0f42\u0fb1\u0f72\u0f0b\u0f60\u0f50\u0f74\u0f66\u0f0b \u0f4c\u0f7c\u0f0b\u0f63\u0f62\u0f0b\u0f21 \u0f56\u0f4f\u0f56\u0f0b\u0f60\u0f7c\u0f44\u0f0b\u0f0d \u0f41\u0fb1\u0f7c\u0f51\u0f0b\u0f40\u0fb1\u0f72\u0f66\u0f0b \u0f56\u0f66\u0f90\u0fb1\u0f72\u0f53\u0f0b\u0f60\u0f42\u0fb2\u0f74\u0f63\u0f0b\u0f42\u0fb1\u0f72\u0f0b\u0f42\u0fb1\u0f44\u0f66\u0f0b\u0f41\u0f0b\u0f51\u0f44\u0f0b\u0f60\u0f41\u0fb2\u0f72\u0f63\u0f0b\u0f4f\u0f7a\u0f0b\u0f50\u0f7c\u0f56\u0f0b\u0f60\u0f7c\u0f44\u0f0b\u0f0d \u0f60\u0f0b\u0f53\u0f72\u0f0b\u0f56\u0f74\u0f0b\u0f63\u0f7c\u0f53\u0f0b\u0f5a\u0f74\u0f0b \u0f63\u0f66\u0f0b\u0f62\u0f72\u0f58\u0f0b\u0f42\u0fb1\u0f72\u0f0b\u0f51\u0f7c\u0f53\u0f0b\u0f63\u0f74\u0f0b \u0f41\u0fb1\u0f7c\u0f51\u0f0b\u0f40\u0fb1\u0f72\u0f0b\u0f42\u0fb3\u0f0b\u0f46\u0f0b\u0f46\u0f0b\u0f5a\u0f44\u0f0b\u0f66\u0fa4\u0fb2\u0f7c\u0f51\u0f0b\u0f53\u0f72\u0f0b\u0f63\u0f74\u0f0b \u0f63\u0f42\u0f0b\u0f63\u0f7a\u0f53\u0f0b\u0f60\u0f50\u0f56\u0f0b\u0f60\u0f7c\u0f44\u0f0b\u0f0d"
 		},
 		"composer": {
+			"Locks": "\u0f66\u0f0b\u0f66\u0f92\u0f7c\u0f0b\u0f5a\u0f74\u0f0b\u0f56\u0f66\u0f92\u0fb1\u0f74\u0f62\u0f0b\u0f56\u0f45\u0f7c\u0f66\u0f0b\u0f60\u0f56\u0f51\u0f0b\u0f53\u0f72\u0f0b\u0f56\u0f40\u0f42\u0f0b\u0f50\u0f56\u0f66\u0f0d",
+			"Addons": "Add-ons",
+			"AskRsvpMessage": "Ask people for a message when they RSVP",
 			"SetLocation": "\u0f44\u0f7a\u0f60\u0f72\u0f0b\u0f42\u0f53\u0f66\u0f0b\u0f41\u0f7c\u0f44\u0f66\u0f0b\u0f42\u0f5e\u0f72\u0f0b\u0f66\u0f92\u0fb2\u0f72\u0f42\u0f0b\u0f60\u0f56\u0f51\u0f0d",
 			"Locally": "\u0f66\u0f0b\u0f42\u0f53\u0f66\u0f0b\u0f53\u0f44\u0f0b\u0f0d",
 			"EventInfoLink": "\u0f56\u0fb1\u0f74\u0f44\u0f0b\u0f62\u0f72\u0f58\u0f0b\u0f56\u0f62\u0fa1\u0f0b\u0f51\u0f7c\u0f53\u0f0b\u0f60\u0f56\u0fb2\u0f7a\u0f63\u0f0b\u0f58\u0f50\u0f74\u0f51\u0f0d",
@@ -254,6 +335,8 @@
 		"confirmNo": "\u0f58\u0f72\u0f44\u0f0c\u0f51\u0f42\u0f7c\u0f0c"
 	},
 	"notifications": {
+		"EventChanged": "Details changed: {{{stream.fields.title}}}",
+		"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" was removed from the list for {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "{{{stream.fields.title}}} \u0f53\u0f44\u0f0b\u0f56\u0fb1\u0f74\u0f44\u0f0b\u0f63\u0f66\u0f0b\u0f63\u0f66\u0f0b\u0f66\u0fa3\u0f0d",
 		"RecurringRulesChanged": "\u0f56\u0fb1\u0f74\u0f44\u0f0b\u0f63\u0f66\u0f0b {{{call 'message.getInstruction' 'eventTitle'}}} \u0f51\u0f7c\u0f53\u0f0b\u0f63\u0f74\u0f0b \u0f56\u0f66\u0f90\u0fb1\u0f62\u0f0b\u0f63\u0f7c\u0f42\u0f0b\u0f63\u0f58\u0f0b\u0f63\u0f74\u0f42\u0f66\u0f0b\u0f5a\u0f74\u0f0b\u0f56\u0f66\u0f92\u0fb1\u0f74\u0f62\u0f0b\u0f56\u0f45\u0f7c\u0f66\u0f0b\u0f60\u0f56\u0f51\u0f0b\u0f61\u0f7c\u0f51\u0f54\u0f0d",
 		"ManageEmailSubscriptions": "\u0f41\u0fb1\u0f7c\u0f51\u0f0b\u0f62\u0f60\u0f72\u0f0b\u0f42\u0fb3\u0f7c\u0f42\u0f0b\u0f60\u0f55\u0fb2\u0f72\u0f53\u0f0b\u0f58\u0f44\u0f42\u0f66\u0f0b\u0f49\u0f7c\u0f0b\u0f5a\u0f74\u0f0b\u0f60\u0f5b\u0f72\u0f53\u0f0b\u0f66\u0f90\u0fb1\u0f7c\u0f44\u0f0b\u0f60\u0f50\u0f56\u0f0d",

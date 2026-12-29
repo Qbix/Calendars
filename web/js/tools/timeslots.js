@@ -145,6 +145,7 @@ Q.Tool.define("Calendars/timeslots", function(options) {
 				var $parent = $(this).closest("li[data-weekday]");
 
 				Q.Dialogs.push({
+					emoji: '➕',
 					className: 'Calendars_timeslot_addslot',
 					title: tool.text.timeslots.AddSlot,
 					template: {

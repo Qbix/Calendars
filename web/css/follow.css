@@ -1,0 +1,30 @@
+/* Calendars/follow: the button to follow a provider. Colors fall back to neutral ones, so a site can set
+ * --accent, --accent-soft, --ink and --muted to match its own theme. */
+.Calendars_follow_tool {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 8px 0;
+}
+.Calendars_follow_tool[data-hidden=true] { display: none; }
+.Calendars_follow_tool.Q_working { opacity: 0.6; pointer-events: none; }
+.Calendars_follow_button {
+	min-height: 40px;
+	padding: 0 16px;
+	border-radius: 20px;
+	border: 1px solid var(--accent, #2d6cdf);
+	background: var(--accent, #2d6cdf);
+	color: var(--on-accent, #fff);
+	font-weight: 600;
+	cursor: pointer;
+}
+.Calendars_follow_tool[data-following=true] .Calendars_follow_button {
+	background: var(--accent-soft, #eef3f8);
+	color: var(--ink, #1d2939);
+}
+.Calendars_follow_count {
+	font-size: 14px;
+	color: var(--muted, #667085);
+}
+/* on an event page the button lines up with the blocks around it */
+.Calendars_event_follow .Calendars_follow_tool { margin: 8px 15px; }

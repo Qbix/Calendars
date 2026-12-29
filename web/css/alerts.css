@@ -1,0 +1,95 @@
+/* Calendars/alerts: the alerts a person has and a form to add one. Colors fall back to neutral ones, so a site
+ * can set --accent, --accent-soft, --ink, --muted and --line to match its own theme. */
+.Calendars_alerts_tool { text-align: left; padding: 4px 16px 16px; }
+.Calendars_alerts_tool.Q_working { opacity: 0.6; pointer-events: none; }
+.Calendars_alerts_title { margin: 0 0 4px; font-size: 20px; color: var(--ink, inherit); }
+.Calendars_alerts_hint { margin: 0 0 12px; color: var(--muted, #667085); }
+.Calendars_alerts_list { list-style: none; margin: 0 0 16px; padding: 0; }
+.Calendars_alerts_item,
+.Calendars_alerts_none {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	min-height: 48px;
+	padding: 6px 12px;
+	margin: 0 0 6px;
+	background: var(--accent-soft, #eef3f8);
+	border-radius: var(--radius-sm, 10px);
+	color: var(--ink, inherit);
+}
+.Calendars_alerts_none { color: var(--muted, #667085); background: none; padding-left: 0; }
+.Calendars_alerts_remove {
+	flex: none;
+	min-height: 36px;
+	padding: 0 12px;
+	border: 1px solid var(--line, #d0d5dd);
+	border-radius: 18px;
+	background: #fff;
+	color: var(--ink, #1d2939);
+	cursor: pointer;
+}
+.Calendars_alerts_form h4 { margin: 0 0 8px; font-size: 16px; color: var(--ink, inherit); }
+.Calendars_alerts_form label { display: block; margin: 0 0 10px; }
+.Calendars_alerts_form label > span { display: block; margin: 0 0 4px; font-size: 14px; color: var(--muted, #667085); }
+.Calendars_alerts_form input,
+.Calendars_alerts_form select {
+	width: 100%;
+	box-sizing: border-box;
+	min-height: 44px;
+	padding: 0 12px;
+	font-size: 16px;
+	border: 1px solid var(--line, #d0d5dd);
+	border-radius: 8px;
+	background: #fff;
+}
+.Calendars_alerts_add {
+	min-height: 44px;
+	padding: 0 20px;
+	border: 1px solid var(--accent, #2d6cdf);
+	border-radius: 22px;
+	background: var(--accent, #2d6cdf);
+	color: #fff;
+	font-weight: 600;
+	cursor: pointer;
+}
+.Calendars_alerts_message { min-height: 1.2em; margin: 8px 0 0; color: var(--muted, #667085); }
+.Calendars_alerts_messaging { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line, #d0d5dd); }
+.Calendars_alerts_messaging h4 { margin: 16px 0 8px; font-size: 16px; color: var(--ink, inherit); }
+.Calendars_alerts_messaging label { display: block; margin: 0 0 10px; }
+.Calendars_alerts_messaging label > span { display: block; margin: 0 0 4px; font-size: 14px; color: var(--muted, #667085); }
+.Calendars_alerts_messaging select {
+	width: 100%;
+	box-sizing: border-box;
+	min-height: 44px;
+	padding: 0 12px;
+	font-size: 16px;
+	border: 1px solid var(--line, #d0d5dd);
+	border-radius: 8px;
+	background: #fff;
+}
+.Calendars_alerts_connect,
+.Calendars_alerts_open {
+	display: inline-block;
+	min-height: 44px;
+	padding: 0 20px;
+	line-height: 44px;
+	border: 1px solid var(--accent, #2d6cdf);
+	border-radius: 22px;
+	background: var(--accent, #2d6cdf);
+	color: #fff;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+}
+.Calendars_alerts_connected { display: inline-block; margin-right: 12px; font-weight: 600; color: var(--ink, inherit); }
+.Calendars_alerts_disconnect {
+	min-height: 44px;
+	margin-left: 8px;
+	padding: 0 16px;
+	border: 1px solid var(--line, #d0d5dd);
+	border-radius: 22px;
+	background: #fff;
+	color: var(--ink, #1d2939);
+	cursor: pointer;
+}

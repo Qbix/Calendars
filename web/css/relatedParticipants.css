@@ -1,0 +1,194 @@
+/* Calendars/relatedParticipants: the people and animals a customer brings to a booking.
+ * The colors fall back to neutral ones, so a site can set --accent, --accent-soft, --accent-strong,
+ * --ink, --muted, --line and --surface to match its own theme. */
+.Calendars_relatedParticipants_tool {
+	margin: 4px 0 14px;
+	padding: 12px 14px;
+	background: var(--accent-soft, #eef3f8);
+	border-radius: var(--radius-sm, 10px);
+	text-align: left;
+}
+.Calendars_relatedParticipants_tool[data-bare=true] {
+	margin: 0;
+	padding: 0;
+	background: none;
+}
+.Calendars_relatedParticipants_tool h3 {
+	margin: 0 0 4px;
+	font-size: 17px;
+	font-weight: 700;
+	color: var(--ink, inherit);
+}
+.Calendars_relatedParticipants_hint {
+	margin: 0 0 8px;
+	font-size: 14px;
+	color: var(--muted, #667085);
+}
+.Calendars_relatedParticipants_list {
+	list-style: none;
+	margin: 0 0 8px;
+	padding: 0;
+}
+.Calendars_relatedParticipants_list li { margin: 0; padding: 0; }
+.Calendars_relatedParticipants_list label {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 44px;
+	cursor: pointer;
+	color: var(--ink, inherit);
+	font-weight: 600;
+}
+.Calendars_relatedParticipants_list input[type=checkbox] {
+	width: 22px;
+	height: 22px;
+	margin: 0;
+	flex: none;
+	accent-color: var(--accent, #0f766e);
+}
+.Calendars_relatedParticipants_list li[data-locked=true] label { cursor: default; }
+.Calendars_relatedParticipants_kind {
+	margin-left: auto;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--accent-strong, #115e59);
+}
+.Calendars_relatedParticipants_empty {
+	margin: 0 0 8px;
+	font-size: 14px;
+	color: var(--muted, #667085);
+}
+.Calendars_relatedParticipants_add {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+}
+.Calendars_relatedParticipants_add input[type=text] {
+	flex: 1 1 140px;
+	min-width: 0;
+	height: 44px;
+	padding: 0 12px;
+	border: 1px solid var(--line, #d0d5dd);
+	border-radius: var(--radius-sm, 10px);
+	background: var(--surface, #fff);
+	font: inherit;
+	font-size: 16px;
+	color: var(--ink, inherit);
+}
+.Calendars_relatedParticipants_add select {
+	flex: 0 0 auto;
+	height: 44px;
+	padding: 0 8px;
+	border: 1px solid var(--line, #d0d5dd);
+	border-radius: var(--radius-sm, 10px);
+	background: var(--surface, #fff);
+	font: inherit;
+	font-size: 16px;
+	color: var(--ink, inherit);
+}
+.Calendars_relatedParticipants_add .Q_button {
+	flex: 0 0 auto;
+	height: 44px;
+	padding: 0 18px;
+}
+/* The reservation sheet and the dialog on the event page */
+.Calendars_service_browser_relatedParticipants .Calendars_relatedParticipants_tool { margin-bottom: 0; }
+/* the other steps keep a column on the left for an icon; this one uses the whole width */
+.Calendars_service_browser_tool .Calendars_step.Calendars_service_browser_relatedParticipants {
+	padding-left: 5px;
+	min-height: 0;
+}
+.Calendars_service_browser_tool .Calendars_step.Calendars_service_browser_relatedParticipants::before { content: none; }
+.Calendars_event_relatedParticipants .Calendars_relatedParticipants_tool { margin: 10px 0; }
+
+/* Calendars/relatedParticipantLabels: the editor an organizer uses in the service, availability and event forms */
+.Calendars_relatedParticipantLabels {
+	margin: 12px 0;
+	padding: 12px 14px;
+	background: var(--accent-soft, #eef3f8);
+	border-radius: var(--radius-sm, 10px);
+	text-align: left;
+	box-sizing: border-box;
+}
+.Calendars_relatedParticipantLabels h4 {
+	margin: 0 0 4px;
+	font-size: 16px;
+	font-weight: 700;
+	color: var(--ink, inherit);
+}
+.Calendars_relatedParticipantLabels_hint {
+	margin: 4px 0 8px;
+	font-size: 13px;
+	line-height: 1.4;
+	color: var(--muted, #667085);
+}
+.Calendars_relatedParticipantLabels_words {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 8px 0;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--ink, inherit);
+}
+.Calendars_relatedParticipantLabels select,
+.Calendars_relatedParticipantLabels input[type=text],
+.Calendars_relatedParticipantLabels input[type=number] {
+	box-sizing: border-box;
+	min-height: 40px;
+	padding: 6px 10px;
+	font-size: 15px;
+	border: 1px solid var(--line, #d0d5dd);
+	border-radius: 8px;
+	background: var(--surface, #fff);
+	color: var(--ink, inherit);
+	width: 100%;
+}
+.Calendars_relatedParticipantLabels_uses {
+	margin: 0;
+	font-size: 14px;
+	color: var(--ink, inherit);
+}
+.Calendars_relatedParticipantLabels_rows { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
+.Calendars_relatedParticipantLabels_row {
+	display: grid;
+	grid-template-columns: 56px 1fr 1fr 40px;
+	grid-template-areas: "icon one many remove" "price price max max";
+	gap: 6px;
+	align-items: center;
+	padding: 8px;
+	background: var(--surface, #fff);
+	border: 1px solid var(--line, #d0d5dd);
+	border-radius: 10px;
+}
+.Calendars_relatedParticipantLabels_row .icon { grid-area: icon; text-align: center; padding-left: 4px; padding-right: 4px; }
+.Calendars_relatedParticipantLabels_row .singular { grid-area: one; min-width: 0; }
+.Calendars_relatedParticipantLabels_row .plural { grid-area: many; min-width: 0; }
+.Calendars_relatedParticipantLabels_row .price { grid-area: price; min-width: 0; }
+.Calendars_relatedParticipantLabels_row .max { grid-area: max; min-width: 0; }
+.Calendars_relatedParticipantLabels_row .remove {
+	grid-area: remove;
+	min-height: 40px;
+	width: 40px;
+	padding: 0;
+	font-size: 22px;
+	line-height: 1;
+	border: 1px solid var(--line, #d0d5dd);
+	border-radius: 8px;
+	background: var(--surface, #fff);
+	color: var(--muted, #667085);
+	cursor: pointer;
+}
+.Calendars_relatedParticipantLabels_dropOff {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 44px;
+	font-size: 15px;
+	font-weight: 600;
+	color: var(--ink, inherit);
+	cursor: pointer;
+}
+.Calendars_relatedParticipantLabels_dropOff input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--accent, #0f766e); }
+.Calendars_relatedParticipantLabels_add { margin: 0 0 4px; }

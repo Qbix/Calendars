@@ -46,10 +46,88 @@
 		"Sat": "l\u00f8rdag"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Rediger",
+			"Save": "Lagre",
+			"Cancel": "Avbryt",
+			"Change": "Endre",
+			"ConfirmTitle": "Varsle gjestene?",
+			"Confirm": "Dette varsler {{count}} personer.",
+			"ConfirmOne": "Dette varsler 1 person.",
+			"Locked": "Verten har lovet at dette ikke endres: {{section}}",
+			"BadCapacity": "Maksimum m\u00e5 v\u00e6re st\u00f8rre enn minimum og minst romme de {{going}} som allerede kommer.",
+			"Start": "Starter",
+			"Hours": "Timer",
+			"Minutes": "Minutter",
+			"Min": "Minimum",
+			"Max": "Maksimum",
+			"Link": "Lenke",
+			"InfoLink": "Lenke til arrangementsinfo",
+			"TicketsLink": "Billettlenke",
+			"HostTools": "Endre arrangementet",
+			"LockMore": "Lov \u00e5 ikke endre",
+			"Reconfirm": "Tid eller sted er endret. Kommer du fortsatt?",
+			"StillComing": "Ja, jeg kommer",
+			"CantCome": "Nei, jeg kan ikke",
+			"sections": {
+				"time": "Tid",
+				"location": "Sted",
+				"online": "Nettlenke",
+				"links": "Info- og billettlenker",
+				"capacity": "Gruppest\u00f8rrelse",
+				"title": "Tittel",
+				"description": "Beskrivelse"
+			}
+		},
+		"extensions": {
+			"Add": "Legg til",
+			"Settings": "Innstillinger",
+			"TurnOff": "Sl\u00e5 av",
+			"TurnOffConfirm": "Sl\u00e5 av? Gjestenes valg fjernes og bidrag betales tilbake.",
+			"BadItems": "Oppgi mellom 1 og {{max}} ting.",
+			"BadGoal": "Oppgi et m\u00e5l i kreditter.",
+			"BadAmount": "Oppgi hvor mange kreditter du vil gi.",
+			"HostCannotContribute": "Verten kan ikke bidra til sin egen innsamling.",
+			"ItemGone": "Den tingen st\u00e5r ikke lenger p\u00e5 lista.",
+			"ItemTaken": "Noen andre har allerede tatt: {{item}}",
+			"ChooseAtLeast": "Velg minst s\u00e5 mange ting: {{count}}",
+			"RsvpFirst": "Meld deg p\u00e5 f\u00f8rst.",
+			"bring": {
+				"Title": "Ting \u00e5 ta med",
+				"MinPerPerson": "Hver gjest tar med minst",
+				"AllowGuestItems": "Gjester kan legge til ting",
+				"Items": "\u00c9n ting per linje. Legg til x2 for \u00e5 be om to.",
+				"Choose": "Velg hva du tar med",
+				"Note": "Hvilken type? (valgfritt)",
+				"AddOwn": "Noe annet du tar med",
+				"Count": "{{claimed}} av {{howMany}}",
+				"Full": "Tatt"
+			},
+			"fundraise": {
+				"Title": "Innsamling",
+				"Goal": "M\u00e5l i kreditter",
+				"Purpose": "Hva g\u00e5r det til?",
+				"Raised": "{{raised}} av {{goal}} kreditter samlet inn",
+				"Contribute": "Bidra",
+				"Amount": "Kreditter",
+				"Confirm": "Gi {{amount}} kreditter til verten?",
+				"Yours": "Du ga {{amount}} kreditter",
+				"Balance": "Du har {{balance}} kreditter"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Planlegg nytt arrangement"
 		},
 		"tool": {
+			"rsvpMessage": {
+				"Continue": "Fortsette",
+				"Title": "Meldingen din",
+				"Prompt": "Hva tar du med? Eller legg igjen en hilsen til de andre.",
+				"Placeholder": "f.eks. Jeg tar med dessert",
+				"Save": "Lagre",
+				"Add": "Legg til en melding",
+				"Edit": "Rediger"
+			},
 			"HostedBy": "Vert av {{name}}",
 			"Name": "Navn",
 			"AreYouIn": "Er du med?",
@@ -129,6 +207,9 @@
 			"PrepaymentConfirm": "Vi tar et nominelt gebyr p\u00e5 1 dollar. Du vil motta tilsvarende antall kreditter. Disse kredittene vil bli brukt mot full betaling for arrangementet."
 		},
 		"composer": {
+			"Locks": "Hindre endring av felt",
+			"Addons": "Tillegg",
+			"AskRsvpMessage": "Be om en melding ved p\u00e5melding",
 			"SetLocation": "Angi Min posisjon",
 			"SetInfoLink": "Sett lenke til tilleggsinformasjon",
 			"ChooseAvailability": "Velg Tilgjengelig tjeneste",
@@ -255,6 +336,8 @@
 		"UserAlreadyCheckedIn": "{{1}} var allerede sjekket inn av {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "Detaljer endret: {{{stream.fields.title}}}",
+		"ItemRemoved": "\u00ab{{{call 'message.getInstruction' 'item'}}}\u00bb ble fjernet fra lista for {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Aktivitetsaktivitet i {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Gjentakende regler endret for arrangementet {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "administrere e-postabonnementene dine",

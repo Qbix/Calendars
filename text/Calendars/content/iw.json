@@ -46,10 +46,88 @@
         "Sat": "יום שבת"
     },
     "event": {
+    	"edit": {
+    		"Edit": "עריכה",
+    		"Save": "שמירה",
+    		"Cancel": "ביטול",
+    		"Change": "שינוי",
+    		"ConfirmTitle": "להודיע לאורחים?",
+    		"Confirm": "{{count}} אנשים יקבלו הודעה.",
+    		"ConfirmOne": "אדם אחד יקבל הודעה.",
+    		"Locked": "המארח הבטיח שזה לא ישתנה: {{section}}",
+    		"BadCapacity": "המקסימום צריך להיות גדול מהמינימום, ולפחות {{going}} האנשים שכבר מגיעים.",
+    		"Start": "מתחיל",
+    		"Hours": "שעות",
+    		"Minutes": "דקות",
+    		"Min": "מינימום",
+    		"Max": "מקסימום",
+    		"Link": "קישור",
+    		"InfoLink": "קישור למידע על האירוע",
+    		"TicketsLink": "קישור לכרטיסים",
+    		"HostTools": "שינוי האירוע",
+    		"LockMore": "להבטיח לא לשנות",
+    		"Reconfirm": "השעה או המקום השתנו. עדיין מגיעים?",
+    		"StillComing": "כן, עדיין מגיעים",
+    		"CantCome": "לא, אי אפשר",
+    		"sections": {
+    			"time": "זמן",
+    			"location": "מיקום",
+    			"online": "קישור מקוון",
+    			"links": "קישורי מידע וכרטיסים",
+    			"capacity": "גודל הקבוצה",
+    			"title": "כותרת",
+    			"description": "תיאור"
+    		}
+    	},
+    	"extensions": {
+    		"Add": "הוספה",
+    		"Settings": "הגדרות",
+    		"TurnOff": "כיבוי",
+    		"TurnOffConfirm": "לכבות? בחירות האורחים יוסרו והתרומות יוחזרו.",
+    		"BadItems": "יש לרשום בין 1 ל-{{max}} פריטים.",
+    		"BadGoal": "יש להזין יעד בקרדיטים.",
+    		"BadAmount": "יש להזין כמה קרדיטים לתת.",
+    		"HostCannotContribute": "המארח לא יכול לתרום למגבית של עצמו.",
+    		"ItemGone": "הפריט כבר לא ברשימה.",
+    		"ItemTaken": "מישהו אחר כבר לקח: {{item}}",
+    		"ChooseAtLeast": "יש לבחור לפחות כמות זו של פריטים: {{count}}",
+    		"RsvpFirst": "קודם יש לאשר הגעה.",
+    		"bring": {
+    			"Title": "דברים להביא",
+    			"MinPerPerson": "כל אורח מביא לפחות",
+    			"AllowGuestItems": "אורחים יכולים להוסיף פריטים",
+    			"Items": "פריט אחד בכל שורה. הוסיפו x2 כדי לבקש שניים.",
+    			"Choose": "בחרו מה תביאו",
+    			"Note": "איזה סוג? (לא חובה)",
+    			"AddOwn": "משהו נוסף שתביאו",
+    			"Count": "{{claimed}} מתוך {{howMany}}",
+    			"Full": "תפוס"
+    		},
+    		"fundraise": {
+    			"Title": "מגבית",
+    			"Goal": "יעד בקרדיטים",
+    			"Purpose": "למה זה מיועד?",
+    			"Raised": "נאספו {{raised}} מתוך {{goal}} קרדיטים",
+    			"Contribute": "תרומה",
+    			"Amount": "קרדיטים",
+    			"Confirm": "לתת {{amount}} קרדיטים למארח?",
+    			"Yours": "נתתם {{amount}} קרדיטים",
+    			"Balance": "יש לכם {{balance}} קרדיטים"
+    		}
+    	},
         "preview": {
             "EventComposerDialogTitle": "תכנן אירוע חדש"
         },
         "tool": {
+        	"rsvpMessage": {
+        		"Continue": "לְהַמשִׁיך",
+        		"Title": "ההודעה שלך",
+        		"Prompt": "מה תביאו? או השאירו פתק לאחרים.",
+        		"Placeholder": "למשל: אביא קינוח",
+        		"Save": "שמירה",
+        		"Add": "הוספת הודעה",
+        		"Edit": "עריכה"
+        	},
             "HostedBy": "מתארח על ידי {{name}}",
             "Name": "שֵׁם",
             "AreYouIn": "אתה ב?",
@@ -127,6 +205,9 @@
             "WebRTCEnded": "הועידה הטלפונית הסתיימה"
         },
         "composer": {
+        	"Locks": "מניעת שינוי שדות",
+        	"Addons": "תוספות",
+        	"AskRsvpMessage": "לבקש הודעה ממי שמאשר הגעה",
             "SetLocation": "הגדר את המיקום שלי",
             "SetInfoLink": "הגדר קישור למידע נוסף",
             "ChooseAvailability": "בחר שירות זמין",
@@ -252,6 +333,8 @@
         "confirmNo": "לא"
     },
     "notifications": {
+    	"EventChanged": "הפרטים השתנו: {{{stream.fields.title}}}",
+    	"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" הוסר מהרשימה של {{{call 'message.getInstruction' 'eventTitle'}}}",
         "EventActivityIn": "פעילות אירוע ב-{{{stream.fields.title}}}",
         "RecurringRulesChanged": "כללים חוזרים השתנו עבור האירוע {{{call 'message.getInstruction' 'eventTitle'}}}",
         "ManageEmailSubscriptions": "לנהל את מנויי האימייל שלך",

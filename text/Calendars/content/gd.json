@@ -46,10 +46,88 @@
         "Sat": "Disathairne"
     },
     "event": {
+    	"edit": {
+    		"Edit": "Deasaich",
+    		"Save": "Sàbhail",
+    		"Cancel": "Sguir dheth",
+    		"Change": "Atharraich",
+    		"ConfirmTitle": "Innis do na h-aoighean?",
+    		"Confirm": "Gheibh {{count}} daoine brath.",
+    		"ConfirmOne": "Gheibh 1 neach brath.",
+    		"Locked": "Gheall an t-aoigheir nach atharraich seo: {{section}}",
+    		"BadCapacity": "Feumaidh an àireamh as motha a bhith nas motha na an àireamh as lugha, agus co-dhiù na {{going}} a tha a' tighinn mu thràth.",
+    		"Start": "A' tòiseachadh",
+    		"Hours": "Uairean",
+    		"Minutes": "Mionaidean",
+    		"Min": "As lugha",
+    		"Max": "As motha",
+    		"Link": "Ceangal",
+    		"InfoLink": "Ceangal fiosrachaidh an tachartais",
+    		"TicketsLink": "Ceangal thiogaidean",
+    		"HostTools": "Atharraich an tachartas seo",
+    		"LockMore": "Geall nach atharraich",
+    		"Reconfirm": "Dh'atharraich an t-àm no an t-àite. A bheil thu fhathast a' tighinn?",
+    		"StillComing": "Tha, tha mi a' tighinn",
+    		"CantCome": "Chan eil, cha ghabh e",
+    		"sections": {
+    			"time": "Àm",
+    			"location": "Àite",
+    			"online": "Ceangal air loidhne",
+    			"links": "Ceanglaichean fiosrachaidh is thiogaidean",
+    			"capacity": "Meud a' bhuidhinn",
+    			"title": "Tiotal",
+    			"description": "Tuairisgeul"
+    		}
+    	},
+    	"extensions": {
+    		"Add": "Cuir ris",
+    		"Settings": "Roghainnean",
+    		"TurnOff": "Cuir dheth",
+    		"TurnOffConfirm": "An cuir thu seo dheth? Thèid roghainnean nan aoighean a thoirt air falbh agus tabhartasan a thilleadh.",
+    		"BadItems": "Liostaich eadar 1 is {{max}} nithean.",
+    		"BadGoal": "Cuir a-steach amas ann an creideasan.",
+    		"BadAmount": "Cuir a-steach cia mheud creideas a bheir thu.",
+    		"HostCannotContribute": "Chan urrainn don aoigheir cur ris a' chruinneachadh aige fhèin.",
+    		"ItemGone": "Chan eil an nì sin air an liosta tuilleadh.",
+    		"ItemTaken": "Ghabh cuideigin eile e mu thràth: {{item}}",
+    		"ChooseAtLeast": "Tagh co-dhiù uiread seo de nithean: {{count}}",
+    		"RsvpFirst": "Innis gu bheil thu a' tighinn an toiseach.",
+    		"bring": {
+    			"Title": "Rudan ri thoirt leat",
+    			"MinPerPerson": "Bheir gach aoigh co-dhiù",
+    			"AllowGuestItems": "Faodaidh aoighean nithean a chur ris",
+    			"Items": "Aon nì gach loidhne. Cuir x2 ris gus dhà iarraidh.",
+    			"Choose": "Tagh na bheir thu leat",
+    			"Note": "Dè an seòrsa? (roghainneil)",
+    			"AddOwn": "Rud eile a bheir thu leat",
+    			"Count": "{{claimed}} à {{howMany}}",
+    			"Full": "Air a ghabhail"
+    		},
+    		"fundraise": {
+    			"Title": "Cruinneachadh airgid",
+    			"Goal": "Amas ann an creideasan",
+    			"Purpose": "Carson a tha e?",
+    			"Raised": "{{raised}} à {{goal}} creideas air a chruinneachadh",
+    			"Contribute": "Cuir ris",
+    			"Amount": "Creideasan",
+    			"Confirm": "Thoir {{amount}} creideas don aoigheir?",
+    			"Yours": "Thug thu {{amount}} creideas",
+    			"Balance": "Tha {{balance}} creideas agad"
+    		}
+    	},
         "preview": {
             "EventComposerDialogTitle": "Dealbhaich Tachartas Ùr"
         },
         "tool": {
+        	"rsvpMessage": {
+        		"Continue": "Lean air adhart",
+        		"Title": "An teachdaireachd agad",
+        		"Prompt": "Dè bheir thu leat? No fàg nòta do chàch.",
+        		"Placeholder": "m.e. Bheir mi mìlseag",
+        		"Save": "Sàbhail",
+        		"Add": "Cuir teachdaireachd ris",
+        		"Edit": "Deasaich"
+        	},
             "HostedBy": "Air aoigheachd le {{name}}",
             "Name": "Ainm",
             "AreYouIn": "A bheil thu a-staigh?",
@@ -127,6 +205,9 @@
             "WebRTCEnded": "Thàinig tele-cho-labhairt gu crìch"
         },
         "composer": {
+        	"Locks": "Bac atharrachadh raointean",
+        	"Addons": "Tuilleadain",
+        	"AskRsvpMessage": "Iarr teachdaireachd nuair a fhreagras daoine",
             "SetLocation": "Suidhich mo shuidheachadh",
             "SetInfoLink": "Suidhich Ceangal gu fiosrachadh a bharrachd",
             "ChooseAvailability": "Tagh Seirbheis a tha ri fhaotainn",
@@ -252,6 +333,8 @@
         "confirmNo": "Chan eil"
     },
     "notifications": {
+    	"EventChanged": "Dh'atharraich am fiosrachadh: {{{stream.fields.title}}}",
+    	"ItemRemoved": "Chaidh \"{{{call 'message.getInstruction' 'item'}}}\" a thoirt far an liosta airson {{{call 'message.getInstruction' 'eventTitle'}}}",
         "EventActivityIn": "Gnìomh tachartais ann an {{{stream.fields.title}}}",
         "RecurringRulesChanged": "Riaghailtean ath-chuairteachaidh air an atharrachadh airson tachartas {{{call 'message.getInstruction' 'eventTitle'}}}",
         "ManageEmailSubscriptions": "stiùir na fo-sgrìobhaidhean post-d agad",

@@ -74,7 +74,7 @@ function Calendars_recurring_Calendars_event($params) {
 	// will participate it later if user participated to recurring category
 	$recurringInfo['skipParticipating'] = true;
 
-	$newStartTime = Calendars_Recurring::calculateTime($startTime, $recurringInfo);
+	$newStartTime = Calendars_Recurring::calculateTime($startTime, $recurringInfo, $timezoneName);
 
 	// if for some reason new start date didn't calculated - need to log this
 	// return this method (not throw Exception) to allow further events processing
@@ -109,6 +109,8 @@ function Calendars_recurring_Calendars_event($params) {
 		"peopleMin" => $eventStream->getAttribute("peopleMin"),
 		"peopleMax" => $eventStream->getAttribute("peopleMax"),
 		"experienceId" => null,
+		"askRsvpMessage" => $eventStream->getAttribute("askRsvpMessage"),
+		"lockedFields" => $eventStream->getAttribute("lockedFields"),
 		"recurring" => $recurringInfo,
 		"icon" => $eventStream->icon
 	);
@@ -117,6 +119,9 @@ function Calendars_recurring_Calendars_event($params) {
 	}
 
 	$newEvent = Calendars_Event::create($fields, true);
+	if ($newEvent instanceof Streams_Stream) {
+		Calendars_Extension::copyAll($eventStream, $newEvent, $eventStream->publisherId);
+	}
 
 	processRecurringEvent ($newEvent, $recurringStream);
 
@@ -146,39 +151,56 @@ function processRecurringEvent ($newEvent, $recurringStream) {
 
 	/***** SEARCH RELATED RECURRING TRIPS AND CREATE NEW AND RELATE TO CURRENT EVENT *****/
 	// get related trips recurring categories
-	$relatedTripsRecurringCategories = Streams::related(
+	// drivers' series are private to them, but follow this event
+	$relations = Streams::related(
 		$recurringStream->publisherId,
 		$recurringStream->publisherId,
 		$recurringStream->name,
 		true,
 		array(
 			"type" => "Travel/trip",
-			"streamsOnly" => true
+			"relationsOnly" => true,
+			"skipAccess" => true
 		)
 	);
+	$relatedTripsRecurringCategories = array();
+	foreach ($relations as $relation) {
+		$category = Streams_Stream::fetch(
+			$relation->fromPublisherId, $relation->fromPublisherId, $relation->fromStreamName
+		);
+		if ($category) {
+			$relatedTripsRecurringCategories[] = $category;
+		}
+	}
 
 	foreach($relatedTripsRecurringCategories as $recurringTripCategory){
 		$tripRecurringDays = $recurringTripCategory->getAttribute("days") ?: array();
 
 		// if trips recurring days don't contain new event day - skip
-		if (!in_array($weekDay, $tripRecurringDays) && !in_array($monthDay, $tripRecurringDays)) {
+		if (!Calendars_Recurring::hasDay($tripRecurringDays, $weekDay)
+		&& !Calendars_Recurring::hasDay($tripRecurringDays, $monthDay)) {
 			continue;
 		}
 
 		// get last recurring trip related to this category
 		$lastRecurringTrip = Calendars_Recurring::getLastStream($recurringTripCategory);
 
-		// execute event to create next trip or return already created trip (if next trip created before this event)
-		$newTrip = Q::event('Calendars/recurring/Travel/trip', array(
-			'relatedStream' => $lastRecurringTrip,
-			'recurringStream' => $recurringTripCategory,
-			'relateToEvent' => $newEvent
-		));
+		// one ride failing mustn't stop the others, or the guests below
+		try {
+			// execute event to create next trip or return already created trip (if next trip created before this event)
+			$newTrip = Q::event('Calendars/recurring/Travel/trip', array(
+				'relatedStream' => $lastRecurringTrip,
+				'recurringStream' => $recurringTripCategory,
+				'relateToEvent' => $newEvent
+			));
 
-		// may be new trip already created
-		// then relate last created recurring trip to this new recurring event
-		if ($newTrip instanceof Streams_Stream && class_exists('Travel_Trip')) {
-			Travel_Trip::relateTo($newTrip, $newEvent);
+			// may be new trip already created
+			// then relate last created recurring trip to this new recurring event
+			if ($newTrip instanceof Streams_Stream && class_exists('Travel_Trip')) {
+				Travel_Trip::relateTo($newTrip, $newEvent);
+			}
+		} catch (Exception $e) {
+			Q::log($e->getMessage(), 'recurring');
 		}
 	}
 
@@ -226,10 +248,15 @@ function processRecurringEvent ($newEvent, $recurringStream) {
 			Users::setLoggedInUser($participant->userId);
 
 			// join user to event with autoCharge option
-			Calendars_Event::going($newEvent, $participant->userId, 'yes', array(
-				"autoCharge" => true,
-				"relatedParticipants" => Q::ifset($extra, "relatedParticipants", array())
-			));
+			try {
+				Calendars_Event::going($newEvent, $participant->userId, 'yes', array(
+					"autoCharge" => true,
+					"relatedParticipants" => Q::ifset($extra, "relatedParticipants", array())
+				));
+			} catch (Exception $e) {
+				// e.g. full, or not enough credits: the others still get theirs
+				Q::log($participant->userId . ': ' . $e->getMessage(), 'recurring');
+			}
 		}
 	}
 }

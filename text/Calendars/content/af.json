@@ -46,6 +46,75 @@
 		"Sat": "Saterdag"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Wysig",
+			"Save": "Stoor",
+			"Cancel": "Kanselleer",
+			"Change": "Verander",
+			"ConfirmTitle": "Stel gaste in kennis?",
+			"Confirm": "Dit sal {{count}} mense in kennis stel.",
+			"ConfirmOne": "Dit sal 1 persoon in kennis stel.",
+			"Locked": "Die gasheer het belowe dit sal nie verander nie: {{section}}",
+			"BadCapacity": "Die maksimum moet groter wees as die minimum, en minstens die {{going}} mense wat reeds kom.",
+			"Start": "Begin",
+			"Hours": "Ure",
+			"Minutes": "Minute",
+			"Min": "Minimum",
+			"Max": "Maksimum",
+			"Link": "Skakel",
+			"InfoLink": "Skakel vir geleentheidsinligting",
+			"TicketsLink": "Kaartjieskakel",
+			"HostTools": "Wysig hierdie geleentheid",
+			"LockMore": "Belowe om nie te verander nie",
+			"Reconfirm": "Die tyd of plek het verander. Kom jy steeds?",
+			"StillComing": "Ja, ek kom steeds",
+			"CantCome": "Nee, ek kan nie",
+			"sections": {
+				"time": "Tyd",
+				"location": "Plek",
+				"online": "Aanlyn skakel",
+				"links": "Skakels vir inligting en kaartjies",
+				"capacity": "Groepgrootte",
+				"title": "Titel",
+				"description": "Beskrywing"
+			}
+		},
+		"extensions": {
+			"Add": "Voeg by",
+			"Settings": "Instellings",
+			"TurnOff": "Skakel af",
+			"TurnOffConfirm": "Skakel dit af? Gaste se keuses sal verwyder en bydraes terugbetaal word.",
+			"BadItems": "Lys tussen 1 en {{max}} items.",
+			"BadGoal": "Voer 'n teiken in krediete in.",
+			"BadAmount": "Voer in hoeveel krediete jy wil gee.",
+			"HostCannotContribute": "Die gasheer kan nie tot sy eie fondsinsameling bydra nie.",
+			"ItemGone": "Daardie item is nie meer op die lys nie.",
+			"ItemTaken": "Iemand anders het dit reeds gevat: {{item}}",
+			"ChooseAtLeast": "Kies ten minste soveel items: {{count}}",
+			"RsvpFirst": "S\u00ea eers dat jy kom.",
+			"bring": {
+				"Title": "Dinge om saam te bring",
+				"MinPerPerson": "Elke gas bring ten minste",
+				"AllowGuestItems": "Gaste kan items byvoeg",
+				"Items": "Een item per re\u00ebl. Voeg x2 by om twee te vra.",
+				"Choose": "Kies wat jy sal bring",
+				"Note": "Watter soort? (opsioneel)",
+				"AddOwn": "Iets anders wat jy sal bring",
+				"Count": "{{claimed}} van {{howMany}}",
+				"Full": "Gevat"
+			},
+			"fundraise": {
+				"Title": "Fondsinsameling",
+				"Goal": "Teiken in krediete",
+				"Purpose": "Waarvoor is dit?",
+				"Raised": "{{raised}} van {{goal}} krediete ingesamel",
+				"Contribute": "Dra by",
+				"Amount": "Krediete",
+				"Confirm": "Gee {{amount}} krediete aan die gasheer?",
+				"Yours": "Jy het {{amount}} krediete gegee",
+				"Balance": "Jy het {{balance}} krediete"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Beplan nuwe geleentheid"
 		},
@@ -141,10 +210,22 @@
 			"updateTeleconference": "Opdatering van telekonferensie",
 			"CancelRequest": "Kanselleer Versoek",
 			"Join": "Sluit aan",
+			"rsvpMessage": {
+				"Continue": "Aanhou",
+				"Title": "Jou boodskap",
+				"Prompt": "Wat bring jy? Of los 'n nota vir die ander.",
+				"Placeholder": "bv. Ek sal nagereg bring",
+				"Save": "Stoor",
+				"Add": "Voeg 'n boodskap by",
+				"Edit": "Wysig"
+			},
 			"Close": "Maak toe",
 			"NotGoing": "Nie Gaan"
 		},
 		"composer": {
+			"Locks": "Verhoed dat velde verander word",
+			"Addons": "Byvoegings",
+			"AskRsvpMessage": "Vra mense vir 'n boodskap wanneer hulle antwoord",
 			"SetLocation": "Stel My ligging",
 			"ChooseActivity": "Kies &#39;n aktiwiteit",
 			"ChoosePublisher": "Kies Uitgewer",
@@ -237,6 +318,8 @@
 		"UserAlreadyCheckedIn": "{{1}} is reeds deur {{2}} aangemeld!"
 	},
 	"notifications": {
+		"EventChanged": "Besonderhede verander: {{{stream.fields.title}}}",
+		"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" is van die lys vir {{{call 'message.getInstruction' 'eventTitle'}}} verwyder",
 		"EventActivityIn": "Gebeurtenisaktiwiteit in {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Herhalende re\u00ebls verander vir geleentheid {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "bestuur jou e-posintekeninge",

@@ -46,10 +46,88 @@
         "Sat": "Бямба гариг"
     },
     "event": {
+    	"edit": {
+    		"Edit": "Засах",
+    		"Save": "Хадгалах",
+    		"Cancel": "Болих",
+    		"Change": "Өөрчлөх",
+    		"ConfirmTitle": "Зочдод мэдэгдэх үү?",
+    		"Confirm": "{{count}} хүнд мэдэгдэнэ.",
+    		"ConfirmOne": "1 хүнд мэдэгдэнэ.",
+    		"Locked": "Зохион байгуулагч үүнийг өөрчлөхгүй гэж амласан: {{section}}",
+    		"BadCapacity": "Дээд тоо нь доод тооноос их, ирэх {{going}} хүнээс багагүй байх ёстой.",
+    		"Start": "Эхлэх",
+    		"Hours": "Цаг",
+    		"Minutes": "Минут",
+    		"Min": "Доод тоо",
+    		"Max": "Дээд тоо",
+    		"Link": "Холбоос",
+    		"InfoLink": "Арга хэмжээний мэдээллийн холбоос",
+    		"TicketsLink": "Тасалбарын холбоос",
+    		"HostTools": "Энэ арга хэмжээг өөрчлөх",
+    		"LockMore": "Өөрчлөхгүй гэж амлах",
+    		"Reconfirm": "Цаг эсвэл газар өөрчлөгдлөө. Та ирсээр байх уу?",
+    		"StillComing": "Тийм, ирнэ",
+    		"CantCome": "Үгүй, чадахгүй",
+    		"sections": {
+    			"time": "Цаг",
+    			"location": "Байршил",
+    			"online": "Онлайн холбоос",
+    			"links": "Мэдээлэл ба тасалбарын холбоос",
+    			"capacity": "Бүлгийн хэмжээ",
+    			"title": "Гарчиг",
+    			"description": "Тайлбар"
+    		}
+    	},
+    	"extensions": {
+    		"Add": "Нэмэх",
+    		"Settings": "Тохиргоо",
+    		"TurnOff": "Унтраах",
+    		"TurnOffConfirm": "Унтраах уу? Зочдын сонголт устаж, хандив буцаагдана.",
+    		"BadItems": "1-ээс {{max}} хүртэл зүйл жагсаана уу.",
+    		"BadGoal": "Зорилгоо кредитээр оруулна уу.",
+    		"BadAmount": "Өгөх кредитийн тоог оруулна уу.",
+    		"HostCannotContribute": "Зохион байгуулагч өөрийн хандивт мөнгө оруулах боломжгүй.",
+    		"ItemGone": "Тэр зүйл жагсаалтад байхгүй болсон.",
+    		"ItemTaken": "Өөр хүн аль хэдийн авсан: {{item}}",
+    		"ChooseAtLeast": "Дор хаяж ийм тооны зүйл сонгоно уу: {{count}}",
+    		"RsvpFirst": "Эхлээд ирэхээ мэдэгдэнэ үү.",
+    		"bring": {
+    			"Title": "Авчрах зүйлс",
+    			"MinPerPerson": "Зочин бүр дор хаяж авчирна",
+    			"AllowGuestItems": "Зочид зүйл нэмж болно",
+    			"Items": "Мөр бүрт нэг зүйл. Хоёрыг хүсвэл x2 нэмнэ үү.",
+    			"Choose": "Юу авчрахаа сонгоно уу",
+    			"Note": "Ямар төрөл? (заавал биш)",
+    			"AddOwn": "Өөр авчрах зүйл",
+    			"Count": "{{howMany}}-с {{claimed}}",
+    			"Full": "Авсан"
+    		},
+    		"fundraise": {
+    			"Title": "Хандив цуглуулах",
+    			"Goal": "Кредитээр зорилго",
+    			"Purpose": "Энэ юунд зориулагдсан бэ?",
+    			"Raised": "{{goal}} кредитээс {{raised}} цугларсан",
+    			"Contribute": "Хандивлах",
+    			"Amount": "Кредит",
+    			"Confirm": "Зохион байгуулагчид {{amount}} кредит өгөх үү?",
+    			"Yours": "Та {{amount}} кредит өгсөн",
+    			"Balance": "Танд {{balance}} кредит байна"
+    		}
+    	},
         "preview": {
             "EventComposerDialogTitle": "Шинэ арга хэмжээ төлөвлө"
         },
         "tool": {
+        	"rsvpMessage": {
+        		"Continue": "Үргэлжлүүлэх",
+        		"Title": "Таны мессеж",
+        		"Prompt": "Та юу авчрах вэ? Эсвэл бусдад тэмдэглэл үлдээнэ үү.",
+        		"Placeholder": "ж: Би амттан авчирна",
+        		"Save": "Хадгалах",
+        		"Add": "Мессеж нэмэх",
+        		"Edit": "Засах"
+        	},
             "HostedBy": "Хөтлөгч {{name}}",
             "Name": "Нэр",
             "AreYouIn": "Та байгаа?",
@@ -127,6 +205,9 @@
             "WebRTCEnded": "Телеконференц дууслаа"
         },
         "composer": {
+        	"Locks": "Талбар өөрчлөхийг хориглох",
+        	"Addons": "Нэмэлтүүд",
+        	"AskRsvpMessage": "Хариу өгөхөд мессеж асуух",
             "SetLocation": "Миний байршлыг тохируулах",
             "SetInfoLink": "Нэмэлт мэдээлэл авах холбоосыг тохируулна уу",
             "ChooseAvailability": "Боломжтой үйлчилгээг сонгоно уу",
@@ -252,6 +333,8 @@
         "confirmNo": "Үгүй"
     },
     "notifications": {
+    	"EventChanged": "Дэлгэрэнгүй өөрчлөгдсөн: {{{stream.fields.title}}}",
+    	"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" {{{call 'message.getInstruction' 'eventTitle'}}} жагсаалтаас хасагдлаа",
         "EventActivityIn": "{{{stream.fields.title}}} дахь үйл явдлын үйл ажиллагаа",
         "RecurringRulesChanged": "{{{call 'message.getInstruction' 'eventTitle'}}} үйл явдлын давтагдах дүрэм өөрчлөгдсөн",
         "ManageEmailSubscriptions": "и-мэйл захиалгаа удирдах",

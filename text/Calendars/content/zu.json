@@ -46,10 +46,88 @@
 		"Sat": "NgoMgqibelo"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Hlela",
+			"Save": "Londoloza",
+			"Cancel": "Khansela",
+			"Change": "Shintsha",
+			"ConfirmTitle": "Azise izivakashi?",
+			"Confirm": "Lokhu kuzokwazisa abantu abangu-{{count}}.",
+			"ConfirmOne": "Lokhu kuzokwazisa umuntu o-1.",
+			"Locked": "Umbungazi uthembise ukuthi lokhu ngeke kushintshe: {{section}}",
+			"BadCapacity": "Inani eliphezulu kufanele libe likhulu kunelincane, futhi lingabi ngaphansi kwabangu-{{going}} abeza.",
+			"Start": "Kuqala",
+			"Hours": "Amahora",
+			"Minutes": "Imizuzu",
+			"Min": "Ubuncane",
+			"Max": "Ubuningi",
+			"Link": "Isixhumanisi",
+			"InfoLink": "Isixhumanisi solwazi lomcimbi",
+			"TicketsLink": "Isixhumanisi samathikithi",
+			"HostTools": "Shintsha lo mcimbi",
+			"LockMore": "Thembisa ukungashintshi",
+			"Reconfirm": "Isikhathi noma indawo ishintshile. Usazofika?",
+			"StillComing": "Yebo, ngisazofika",
+			"CantCome": "Cha, angikwazi",
+			"sections": {
+				"time": "Isikhathi",
+				"location": "Indawo",
+				"online": "Isixhumanisi se-inthanethi",
+				"links": "Izixhumanisi zolwazi nezamathikithi",
+				"capacity": "Usayizi weqembu",
+				"title": "Isihloko",
+				"description": "Incazelo"
+			}
+		},
+		"extensions": {
+			"Add": "Engeza",
+			"Settings": "Izilungiselelo",
+			"TurnOff": "Vala",
+			"TurnOffConfirm": "Uvale lokhu? Ukukhetha kwezivakashi kuzosuswa neminikelo ibuyiselwe.",
+			"BadItems": "Bhala izinto eziphakathi kuka-1 no-{{max}}.",
+			"BadGoal": "Faka umgomo ngamakhredithi.",
+			"BadAmount": "Faka inani lamakhredithi ozowanika.",
+			"HostCannotContribute": "Umbungazi akakwazi ukunikela eqoqweni lakhe.",
+			"ItemGone": "Leyo nto ayisekho ohlwini.",
+			"ItemTaken": "Omunye usevele uyithathile: {{item}}",
+			"ChooseAtLeast": "Khetha okungenani izinto ezingaka: {{count}}",
+			"RsvpFirst": "Qala usho ukuthi uyeza.",
+			"bring": {
+				"Title": "Izinto okufanele uziphathe",
+				"MinPerPerson": "Isivakashi ngasinye siletha okungenani",
+				"AllowGuestItems": "Izivakashi zingangeza izinto",
+				"Items": "Into eyodwa emgqeni. Engeza u-x2 ukucela ezimbili.",
+				"Choose": "Khetha ozokuletha",
+				"Note": "Hlobo luni? (uma uthanda)",
+				"AddOwn": "Enye into ozoyiletha",
+				"Count": "{{claimed}} kwezingu-{{howMany}}",
+				"Full": "Ithathiwe"
+			},
+			"fundraise": {
+				"Title": "Ukuqoqwa kwemali",
+				"Goal": "Umgomo ngamakhredithi",
+				"Purpose": "Ngeyani?",
+				"Raised": "Kuqoqwe amakhredithi angu-{{raised}} kwangu-{{goal}}",
+				"Contribute": "Nikela",
+				"Amount": "Amakhredithi",
+				"Confirm": "Unike umbungazi amakhredithi angu-{{amount}}?",
+				"Yours": "Unikele ngamakhredithi angu-{{amount}}",
+				"Balance": "Unamakhredithi angu-{{balance}}"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Hlela Umcimbi Omusha"
 		},
 		"tool": {
+			"rsvpMessage": {
+				"Continue": "Qhubeka",
+				"Title": "Umlayezo wakho",
+				"Prompt": "Uletha ini? Noma shiyela abanye inothi.",
+				"Placeholder": "isib. Ngizoletha uphudingi",
+				"Save": "Londoloza",
+				"Add": "Engeza umlayezo",
+				"Edit": "Hlela"
+			},
 			"HostedBy": "Umbuki zindwendwe ngu- {{name}}",
 			"Name": "Igama",
 			"AreYouIn": "Ungenile?",
@@ -129,6 +207,9 @@
 			"PrepaymentConfirm": "Sizokhokhisa imali encane engu-$1. Uzothola inani elifanele lamakhredithi. Lawa makhredithi azosetshenziswa ekukhokhweni kwakho okugcwele komcimbi."
 		},
 		"composer": {
+			"Locks": "Vimbela ukushintsha izinkambu",
+			"Addons": "Izengezo",
+			"AskRsvpMessage": "Cela umlayezo lapho abantu bephendula",
 			"SetLocation": "Setha Indawo Yami",
 			"SetInfoLink": "Setha isixhumanisi olwazini olwengeziwe",
 			"ChooseAvailability": "Khetha Isevisi Etholakalayo",
@@ -255,6 +336,8 @@
 		"UserAlreadyCheckedIn": "{{1}} isivele ingenile nge- {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "Imininingwane ishintshile: {{{stream.fields.title}}}",
+		"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" kususiwe ohlwini lwe-{{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Umsebenzi womcimbi kokuthi {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Imithetho eqhubekayo ishintshile yomcimbi {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "phatha ukubhalisa kwakho kwe-imeyili",

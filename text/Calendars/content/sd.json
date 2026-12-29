@@ -46,10 +46,88 @@
         "Sat": "ڇنڇر"
     },
     "event": {
+    	"edit": {
+    		"Edit": "ترميم",
+    		"Save": "محفوظ ڪريو",
+    		"Cancel": "رد ڪريو",
+    		"Change": "تبديل ڪريو",
+    		"ConfirmTitle": "مهمانن کي اطلاع ڏيون؟",
+    		"Confirm": "هي {{count}} ماڻهن کي اطلاع ڏيندو.",
+    		"ConfirmOne": "هي 1 ماڻهوءَ کي اطلاع ڏيندو.",
+    		"Locked": "ميزبان واعدو ڪيو آهي ته هي نه بدلبو: {{section}}",
+    		"BadCapacity": "وڌ ۾ وڌ تعداد گهٽ ۾ گهٽ کان وڏو ۽ ايندڙ {{going}} ماڻهن کان گهٽ نه هجي.",
+    		"Start": "شروعات",
+    		"Hours": "ڪلاڪ",
+    		"Minutes": "منٽ",
+    		"Min": "گهٽ ۾ گهٽ",
+    		"Max": "وڌ ۾ وڌ",
+    		"Link": "لنڪ",
+    		"InfoLink": "تقريب جي معلومات جو لنڪ",
+    		"TicketsLink": "ٽڪيٽ لنڪ",
+    		"HostTools": "هي تقريب تبديل ڪريو",
+    		"LockMore": "نه بدلڻ جو واعدو ڪريو",
+    		"Reconfirm": "وقت يا جڳهه بدلجي وئي. ڇا توهان اڃا اچي رهيا آهيو؟",
+    		"StillComing": "ها، اچان ٿو",
+    		"CantCome": "نه، نٿو اچي سگهان",
+    		"sections": {
+    			"time": "وقت",
+    			"location": "هنڌ",
+    			"online": "آن لائين لنڪ",
+    			"links": "معلومات ۽ ٽڪيٽ لنڪ",
+    			"capacity": "گروپ جي ماپ",
+    			"title": "عنوان",
+    			"description": "تفصيل"
+    		}
+    	},
+    	"extensions": {
+    		"Add": "شامل ڪريو",
+    		"Settings": "سيٽنگون",
+    		"TurnOff": "بند ڪريو",
+    		"TurnOffConfirm": "هي بند ڪريون؟ مهمانن جون چونڊون هٽايون وينديون ۽ عطيا واپس ٿيندا.",
+    		"BadItems": "1 کان {{max}} تائين شيون لکو.",
+    		"BadGoal": "ڪريڊٽ ۾ هدف لکو.",
+    		"BadAmount": "لکو ته ڪيترا ڪريڊٽ ڏيندا.",
+    		"HostCannotContribute": "ميزبان پنهنجي فنڊ ۾ حصو نٿو وجهي سگهي.",
+    		"ItemGone": "اها شيءِ هاڻي فهرست ۾ ناهي.",
+    		"ItemTaken": "ٻئي ڪنهن اڳ ۾ ئي کنئي: {{item}}",
+    		"ChooseAtLeast": "گهٽ ۾ گهٽ ايتريون شيون چونڊيو: {{count}}",
+    		"RsvpFirst": "پهرين ٻڌايو ته توهان اچي رهيا آهيو.",
+    		"bring": {
+    			"Title": "آڻڻ جون شيون",
+    			"MinPerPerson": "هر مهمان گهٽ ۾ گهٽ آڻي",
+    			"AllowGuestItems": "مهمان شيون شامل ڪري سگهن ٿا",
+    			"Items": "هر سٽ ۾ هڪ شيءِ. ٻه گهرڻ لاءِ x2 لڳايو.",
+    			"Choose": "چونڊيو ته توهان ڇا آڻيندا",
+    			"Note": "ڪهڙو قسم؟ (اختياري)",
+    			"AddOwn": "ٻيو ڪجهه جيڪو توهان آڻيندا",
+    			"Count": "{{howMany}} مان {{claimed}}",
+    			"Full": "کنيو ويو"
+    		},
+    		"fundraise": {
+    			"Title": "فنڊ گڏ ڪرڻ",
+    			"Goal": "ڪريڊٽ ۾ هدف",
+    			"Purpose": "هي ڇا لاءِ آهي؟",
+    			"Raised": "{{goal}} مان {{raised}} ڪريڊٽ گڏ ٿيا",
+    			"Contribute": "حصو وجهو",
+    			"Amount": "ڪريڊٽ",
+    			"Confirm": "ميزبان کي {{amount}} ڪريڊٽ ڏيون؟",
+    			"Yours": "توهان {{amount}} ڪريڊٽ ڏنا",
+    			"Balance": "توهان وٽ {{balance}} ڪريڊٽ آهن"
+    		}
+    	},
         "preview": {
             "EventComposerDialogTitle": "پلان نئون واقعو"
         },
         "tool": {
+        	"rsvpMessage": {
+        		"Continue": "جاري رکو",
+        		"Title": "توهان جو پيغام",
+        		"Prompt": "توهان ڇا آڻي رهيا آهيو؟ يا ٻين لاءِ نوٽ ڇڏيو.",
+        		"Placeholder": "مثال: مان مٺائي آڻيندس",
+        		"Save": "محفوظ ڪريو",
+        		"Add": "پيغام شامل ڪريو",
+        		"Edit": "ترميم"
+        	},
             "HostedBy": "ميزباني ڪيل {{name}}",
             "Name": "نالو",
             "AreYouIn": "ڇا تون راضي آهين؟",
@@ -127,6 +205,9 @@
             "WebRTCEnded": "ٽيلي ڪانفرنس ختم ٿي وئي"
         },
         "composer": {
+        	"Locks": "فيلڊن جي تبديلي روڪيو",
+        	"Addons": "اضافي خاصيتون",
+        	"AskRsvpMessage": "جواب ڏيڻ وقت ماڻهن کان پيغام گهرو",
             "SetLocation": "سيٽ ڪريو منهنجو مقام",
             "SetInfoLink": "اضافي معلومات لاءِ لنڪ سيٽ ڪريو",
             "ChooseAvailability": "چونڊيو دستياب خدمت",
@@ -252,6 +333,8 @@
         "confirmNo": "نه"
     },
     "notifications": {
+    	"EventChanged": "تفصيل بدلجي ويا: {{{stream.fields.title}}}",
+    	"ItemRemoved": "{{{call 'message.getInstruction' 'eventTitle'}}} جي فهرست مان \"{{{call 'message.getInstruction' 'item'}}}\" هٽايو ويو",
         "EventActivityIn": "واقعي جي سرگرمي ۾ {{{stream.fields.title}}}",
         "RecurringRulesChanged": "ايونٽ لاءِ بار بار ضابطا تبديل ڪيا ويا {{{call 'message.getInstruction' 'eventTitle'}}}",
         "ManageEmailSubscriptions": "پنھنجي اي ميل رڪنيت کي منظم ڪريو",

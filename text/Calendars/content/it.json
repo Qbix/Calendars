@@ -46,6 +46,75 @@
 		"Sat": "Sabato"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Modifica",
+			"Save": "Salva",
+			"Cancel": "Annulla",
+			"Change": "Cambia",
+			"ConfirmTitle": "Avvisare gli invitati?",
+			"Confirm": "Verranno avvisate {{count}} persone.",
+			"ConfirmOne": "Verr\u00e0 avvisata 1 persona.",
+			"Locked": "L'organizzatore ha promesso che questo non cambier\u00e0: {{section}}",
+			"BadCapacity": "Il massimo deve superare il minimo e includere almeno le {{going}} persone che gi\u00e0 partecipano.",
+			"Start": "Inizio",
+			"Hours": "Ore",
+			"Minutes": "Minuti",
+			"Min": "Minimo",
+			"Max": "Massimo",
+			"Link": "Link",
+			"InfoLink": "Link informativo dell'evento",
+			"TicketsLink": "Link ai biglietti",
+			"HostTools": "Modifica questo evento",
+			"LockMore": "Prometti di non cambiare",
+			"Reconfirm": "L'ora o il luogo \u00e8 cambiato. Vieni ancora?",
+			"StillComing": "S\u00ec, vengo ancora",
+			"CantCome": "No, non posso",
+			"sections": {
+				"time": "Orario",
+				"location": "Luogo",
+				"online": "Link online",
+				"links": "Link a informazioni e biglietti",
+				"capacity": "Dimensione del gruppo",
+				"title": "Titolo",
+				"description": "Descrizione"
+			}
+		},
+		"extensions": {
+			"Add": "Aggiungi",
+			"Settings": "Impostazioni",
+			"TurnOff": "Disattiva",
+			"TurnOffConfirm": "Disattivare? Le scelte degli invitati verranno rimosse e i contributi restituiti.",
+			"BadItems": "Indica da 1 a {{max}} articoli.",
+			"BadGoal": "Inserisci un obiettivo in crediti.",
+			"BadAmount": "Inserisci quanti crediti dare.",
+			"HostCannotContribute": "L'organizzatore non pu\u00f2 contribuire alla propria raccolta.",
+			"ItemGone": "Quell'articolo non \u00e8 pi\u00f9 in lista.",
+			"ItemTaken": "Qualcun altro ha gi\u00e0 preso: {{item}}",
+			"ChooseAtLeast": "Scegli almeno questo numero di articoli: {{count}}",
+			"RsvpFirst": "Prima conferma che vieni.",
+			"bring": {
+				"Title": "Cose da portare",
+				"MinPerPerson": "Ogni invitato porta almeno",
+				"AllowGuestItems": "Gli invitati possono aggiungere articoli",
+				"Items": "Un articolo per riga. Aggiungi x2 per chiederne due.",
+				"Choose": "Scegli cosa porterai",
+				"Note": "Di che tipo? (facoltativo)",
+				"AddOwn": "Qualcos'altro che porterai",
+				"Count": "{{claimed}} di {{howMany}}",
+				"Full": "Preso"
+			},
+			"fundraise": {
+				"Title": "Raccolta fondi",
+				"Goal": "Obiettivo in crediti",
+				"Purpose": "A cosa serve?",
+				"Raised": "{{raised}} di {{goal}} crediti raccolti",
+				"Contribute": "Contribuisci",
+				"Amount": "Crediti",
+				"Confirm": "Dare {{amount}} crediti all'organizzatore?",
+				"Yours": "Hai dato {{amount}} crediti",
+				"Balance": "Hai {{balance}} crediti"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Pianifica un nuovo evento"
 		},
@@ -140,10 +209,22 @@
 			"updateTeleconference": "Teleconferenza di aggiornamento",
 			"CancelRequest": "Richiesta di annullamento",
 			"Join": "Giuntura",
+			"rsvpMessage": {
+				"Continue": "Continua",
+				"Title": "Il tuo messaggio",
+				"Prompt": "Cosa porti? Oppure lascia una nota agli altri.",
+				"Placeholder": "es. Porto il dolce",
+				"Save": "Salva",
+				"Add": "Aggiungi un messaggio",
+				"Edit": "Modifica"
+			},
 			"Close": "Vicino",
 			"NotGoing": "Non andr\u00f2"
 		},
 		"composer": {
+			"Locks": "Impedisci la modifica dei campi",
+			"Addons": "Componenti aggiuntivi",
+			"AskRsvpMessage": "Chiedi un messaggio a chi conferma la presenza",
 			"SetLocation": "Imposta la mia posizione",
 			"SetInfoLink": "Imposta Link su informazioni aggiuntive",
 			"ChooseAvailability": "Scegli Servizio disponibile",
@@ -271,6 +352,8 @@
 		"UserAlreadyCheckedIn": "{{1}} \u00e8 gi\u00e0 stato registrato da {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "Dettagli modificati: {{{stream.fields.title}}}",
+		"ItemRemoved": "\u00ab{{{call 'message.getInstruction' 'item'}}}\u00bb \u00e8 stato rimosso dalla lista per {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Attivit\u00e0 dell&#39;evento in {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Regole ricorrenti modificate per l&#39;evento {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "gestisci le tue iscrizioni e-mail",

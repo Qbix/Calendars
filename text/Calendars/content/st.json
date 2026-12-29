@@ -46,10 +46,88 @@
         "Sat": "Moqebelo"
     },
     "event": {
+    	"edit": {
+    		"Edit": "Lokisa",
+    		"Save": "Boloka",
+    		"Cancel": "Hlakola",
+    		"Change": "Fetola",
+    		"ConfirmTitle": "Tsebisa baeti?",
+    		"Confirm": "Sena se tla tsebisa batho ba {{count}}.",
+    		"ConfirmOne": "Sena se tla tsebisa motho a le 1.",
+    		"Locked": "Moamoheli o tshepisitse hore sena se ke ke sa fetoha: {{section}}",
+    		"BadCapacity": "Palo e hodimodimo e tlameha ho feta e tlasetlase, mme e se be ka tlase ho ba {{going}} ba tlang.",
+    		"Start": "E qala",
+    		"Hours": "Dihora",
+    		"Minutes": "Metsotso",
+    		"Min": "Bonyane",
+    		"Max": "Boholo",
+    		"Link": "Sehokelo",
+    		"InfoLink": "Sehokelo sa tlhahisoleseding ya ketsahalo",
+    		"TicketsLink": "Sehokelo sa ditekete",
+    		"HostTools": "Fetola ketsahalo ena",
+    		"LockMore": "Tshepisa ho se fetole",
+    		"Reconfirm": "Nako kapa sebaka se fetohile. O sa ntsane o tla?",
+    		"StillComing": "E, ke sa tla",
+    		"CantCome": "Tjhe, nke ke ka kgona",
+    		"sections": {
+    			"time": "Nako",
+    			"location": "Sebaka",
+    			"online": "Sehokelo sa inthanete",
+    			"links": "Dihokelo tsa tlhahisoleseding le ditekete",
+    			"capacity": "Boholo ba sehlopha",
+    			"title": "Sehlooho",
+    			"description": "Tlhaloso"
+    		}
+    	},
+    	"extensions": {
+    		"Add": "Kenya",
+    		"Settings": "Ditlhophiso",
+    		"TurnOff": "Tima",
+    		"TurnOffConfirm": "Tima sena? Dikgetho tsa baeti di tla tloswa mme menehelo e kgutliswe.",
+    		"BadItems": "Ngola dintho tse pakeng tsa 1 le {{max}}.",
+    		"BadGoal": "Kenya sepheo ka dikhredite.",
+    		"BadAmount": "Kenya hore o fana ka dikhredite tse kae.",
+    		"HostCannotContribute": "Moamoheli a ke ke a kenya letsoho pokellong ya hae.",
+    		"ItemGone": "Ntho eo ha e sa le lenaneng.",
+    		"ItemTaken": "Motho e mong o se a e nkile: {{item}}",
+    		"ChooseAtLeast": "Kgetha bonyane dintho tse kana: {{count}}",
+    		"RsvpFirst": "Pele o re o a tla.",
+    		"bring": {
+    			"Title": "Dintho tseo o ka di tlisang",
+    			"MinPerPerson": "Moeti ka mong o tlisa bonyane",
+    			"AllowGuestItems": "Baeti ba ka eketsa dintho",
+    			"Items": "Ntho e le nngwe moleng. Kenya x2 ho kopa tse pedi.",
+    			"Choose": "Kgetha seo o tla se tlisa",
+    			"Note": "Mofuta ofe? (ha o rata)",
+    			"AddOwn": "Ntho e nngwe eo o tla e tlisa",
+    			"Count": "{{claimed}} ho tse {{howMany}}",
+    			"Full": "E nkilwe"
+    		},
+    		"fundraise": {
+    			"Title": "Pokello ya tjhelete",
+    			"Goal": "Sepheo ka dikhredite",
+    			"Purpose": "Ke ya eng?",
+    			"Raised": "Ho bokelletswe dikhredite tse {{raised}} ho tse {{goal}}",
+    			"Contribute": "Nehela",
+    			"Amount": "Dikhredite",
+    			"Confirm": "Fa moamoheli dikhredite tse {{amount}}?",
+    			"Yours": "O fane ka dikhredite tse {{amount}}",
+    			"Balance": "O na le dikhredite tse {{balance}}"
+    		}
+    	},
         "preview": {
             "EventComposerDialogTitle": "Rera Ketsahalo e Ncha"
         },
         "tool": {
+        	"rsvpMessage": {
+        		"Continue": "Tswella",
+        		"Title": "Molaetsa wa hao",
+        		"Prompt": "O tlisa eng? Kapa siela ba bang molaetsa.",
+        		"Placeholder": "mohl. Ke tla tlisa dimonamonane",
+        		"Save": "Boloka",
+        		"Add": "Kenya molaetsa",
+        		"Edit": "Lokisa"
+        	},
             "HostedBy": "E hlophisitsoeng ke {{name}}",
             "Name": "Lebitso",
             "AreYouIn": "O kene?",
@@ -127,6 +205,9 @@
             "WebRTCEnded": "Teleconference e felile"
         },
         "composer": {
+        	"Locks": "Thibela ho fetola masimo",
+        	"Addons": "Dikeketso",
+        	"AskRsvpMessage": "Kopa molaetsa ha batho ba araba",
             "SetLocation": "Beha Sebaka sa Ka",
             "SetInfoLink": "Beha Sehokelo ho lintlha tse ling",
             "ChooseAvailability": "Khetha Tšebeletso e fumanehang",
@@ -252,6 +333,8 @@
         "confirmNo": "Che"
     },
     "notifications": {
+    	"EventChanged": "Dintlha di fetohile: {{{stream.fields.title}}}",
+    	"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" e tlositswe lenaneng la {{{call 'message.getInstruction' 'eventTitle'}}}",
         "EventActivityIn": "Ketsahalo e {{{stream.fields.title}}}",
         "RecurringRulesChanged": "Melao e phetoang khafetsa bakeng sa ketsahalo {{{call 'message.getInstruction' 'eventTitle'}}}",
         "ManageEmailSubscriptions": "laola lipehelo tsa hau tsa lengolo-tsoibila",

@@ -46,10 +46,88 @@
         "Sat": "sabato"
     },
     "event": {
+    	"edit": {
+    		"Edit": "Redakti",
+    		"Save": "Konservi",
+    		"Cancel": "Nuligi",
+    		"Change": "Ŝanĝi",
+    		"ConfirmTitle": "Ĉu sciigi la gastojn?",
+    		"Confirm": "Ĉi tio sciigos {{count}} homojn.",
+    		"ConfirmOne": "Ĉi tio sciigos 1 homon.",
+    		"Locked": "La gastiganto promesis, ke ĉi tio ne ŝanĝiĝos: {{section}}",
+    		"BadCapacity": "La maksimumo devas esti pli granda ol la minimumo, kaj almenaŭ la {{going}} jam venontaj.",
+    		"Start": "Komenciĝas",
+    		"Hours": "Horoj",
+    		"Minutes": "Minutoj",
+    		"Min": "Minimumo",
+    		"Max": "Maksimumo",
+    		"Link": "Ligilo",
+    		"InfoLink": "Ligilo al informoj pri la evento",
+    		"TicketsLink": "Ligilo al biletoj",
+    		"HostTools": "Ŝanĝi ĉi tiun eventon",
+    		"LockMore": "Promesi ne ŝanĝi",
+    		"Reconfirm": "La tempo aŭ loko ŝanĝiĝis. Ĉu vi ankoraŭ venos?",
+    		"StillComing": "Jes, mi ankoraŭ venos",
+    		"CantCome": "Ne, mi ne povas",
+    		"sections": {
+    			"time": "Tempo",
+    			"location": "Loko",
+    			"online": "Reta ligilo",
+    			"links": "Ligiloj al informoj kaj biletoj",
+    			"capacity": "Grandeco de la grupo",
+    			"title": "Titolo",
+    			"description": "Priskribo"
+    		}
+    	},
+    	"extensions": {
+    		"Add": "Aldoni",
+    		"Settings": "Agordoj",
+    		"TurnOff": "Malŝalti",
+    		"TurnOffConfirm": "Ĉu malŝalti? La elektoj de gastoj estos forigitaj kaj la kontribuoj redonitaj.",
+    		"BadItems": "Listigu inter 1 kaj {{max}} erojn.",
+    		"BadGoal": "Enigu celon en kreditoj.",
+    		"BadAmount": "Enigu kiom da kreditoj doni.",
+    		"HostCannotContribute": "La gastiganto ne povas kontribui al sia propra kolekto.",
+    		"ItemGone": "Tiu ero ne plu estas en la listo.",
+    		"ItemTaken": "Iu alia jam prenis: {{item}}",
+    		"ChooseAtLeast": "Elektu almenaŭ tiom da eroj: {{count}}",
+    		"RsvpFirst": "Unue diru, ke vi venos.",
+    		"bring": {
+    			"Title": "Alportindaĵoj",
+    			"MinPerPerson": "Ĉiu gasto alportas almenaŭ",
+    			"AllowGuestItems": "Gastoj povas aldoni erojn",
+    			"Items": "Unu ero en ĉiu linio. Aldonu x2 por peti du.",
+    			"Choose": "Elektu kion vi alportos",
+    			"Note": "Kiaspeca? (nedeviga)",
+    			"AddOwn": "Io alia, kion vi alportos",
+    			"Count": "{{claimed}} el {{howMany}}",
+    			"Full": "Prenita"
+    		},
+    		"fundraise": {
+    			"Title": "Monkolekto",
+    			"Goal": "Celo en kreditoj",
+    			"Purpose": "Por kio ĝi estas?",
+    			"Raised": "{{raised}} el {{goal}} kreditoj kolektitaj",
+    			"Contribute": "Kontribui",
+    			"Amount": "Kreditoj",
+    			"Confirm": "Ĉu doni {{amount}} kreditojn al la gastiganto?",
+    			"Yours": "Vi donis {{amount}} kreditojn",
+    			"Balance": "Vi havas {{balance}} kreditojn"
+    		}
+    	},
         "preview": {
             "EventComposerDialogTitle": "Planu Novan Eventon"
         },
         "tool": {
+        	"rsvpMessage": {
+        		"Continue": "Daŭrigu",
+        		"Title": "Via mesaĝo",
+        		"Prompt": "Kion vi alportos? Aŭ lasu noton por la aliaj.",
+        		"Placeholder": "ekz. Mi alportos deserton",
+        		"Save": "Konservi",
+        		"Add": "Aldoni mesaĝon",
+        		"Edit": "Redakti"
+        	},
             "HostedBy": "Gastigita de {{name}}",
             "Name": "Nomo",
             "AreYouIn": "Ĉu vi estas ene?",
@@ -127,6 +205,9 @@
             "WebRTCEnded": "Telekonferenco finiĝis"
         },
         "composer": {
+        	"Locks": "Malpermesi ŝanĝon de kampoj",
+        	"Addons": "Aldonaĵoj",
+        	"AskRsvpMessage": "Peti mesaĝon kiam homoj respondas",
             "SetLocation": "Agordu Mian Lokon",
             "SetInfoLink": "Agordu Ligon al pliaj informoj",
             "ChooseAvailability": "Elektu Disponebla Servo",
@@ -252,6 +333,8 @@
         "confirmNo": "Ne"
     },
     "notifications": {
+    	"EventChanged": "Detaloj ŝanĝiĝis: {{{stream.fields.title}}}",
+    	"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" estis forigita el la listo por {{{call 'message.getInstruction' 'eventTitle'}}}",
         "EventActivityIn": "Eventagado en {{{stream.fields.title}}}",
         "RecurringRulesChanged": "Revenantaj reguloj ŝanĝitaj por evento {{{call 'message.getInstruction' 'eventTitle'}}}",
         "ManageEmailSubscriptions": "administru viajn retpoŝtajn abonojn",

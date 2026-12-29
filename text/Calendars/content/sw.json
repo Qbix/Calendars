@@ -46,6 +46,75 @@
 		"Sat": "Jumamosi"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Hariri",
+			"Save": "Hifadhi",
+			"Cancel": "Ghairi",
+			"Change": "Badilisha",
+			"ConfirmTitle": "Uwaarifu wageni?",
+			"Confirm": "Hii itawaarifu watu {{count}}.",
+			"ConfirmOne": "Hii itamwarifu mtu 1.",
+			"Locked": "Mwenyeji aliahidi kuwa hii haitabadilika: {{section}}",
+			"BadCapacity": "Kiwango cha juu lazima kizidi cha chini, na kisipungue watu {{going}} wanaokuja tayari.",
+			"Start": "Inaanza",
+			"Hours": "Saa",
+			"Minutes": "Dakika",
+			"Min": "Kiwango cha chini",
+			"Max": "Kiwango cha juu",
+			"Link": "Kiungo",
+			"InfoLink": "Kiungo cha maelezo ya tukio",
+			"TicketsLink": "Kiungo cha tiketi",
+			"HostTools": "Badilisha tukio hili",
+			"LockMore": "Ahidi kutobadilisha",
+			"Reconfirm": "Muda au mahali pamebadilika. Bado unakuja?",
+			"StillComing": "Ndiyo, bado nakuja",
+			"CantCome": "Hapana, siwezi",
+			"sections": {
+				"time": "Muda",
+				"location": "Mahali",
+				"online": "Kiungo cha mtandaoni",
+				"links": "Viungo vya maelezo na tiketi",
+				"capacity": "Ukubwa wa kikundi",
+				"title": "Kichwa",
+				"description": "Maelezo"
+			}
+		},
+		"extensions": {
+			"Add": "Ongeza",
+			"Settings": "Mipangilio",
+			"TurnOff": "Zima",
+			"TurnOffConfirm": "Uzime hili? Chaguo za wageni zitaondolewa na michango kurudishwa.",
+			"BadItems": "Orodhesha vitu kati ya 1 na {{max}}.",
+			"BadGoal": "Weka lengo kwa krediti.",
+			"BadAmount": "Weka krediti ngapi utatoa.",
+			"HostCannotContribute": "Mwenyeji hawezi kuchangia mchango wake mwenyewe.",
+			"ItemGone": "Kitu hicho hakipo tena kwenye orodha.",
+			"ItemTaken": "Mtu mwingine tayari amekichukua: {{item}}",
+			"ChooseAtLeast": "Chagua angalau vitu kadiri hii: {{count}}",
+			"RsvpFirst": "Sema kwanza kuwa unakuja.",
+			"bring": {
+				"Title": "Vitu vya kuleta",
+				"MinPerPerson": "Kila mgeni analeta angalau",
+				"AllowGuestItems": "Wageni wanaweza kuongeza vitu",
+				"Items": "Kitu kimoja kwa kila mstari. Ongeza x2 kuomba viwili.",
+				"Choose": "Chagua utakacholeta",
+				"Note": "Aina gani? (si lazima)",
+				"AddOwn": "Kitu kingine utakacholeta",
+				"Count": "{{claimed}} kati ya {{howMany}}",
+				"Full": "Kimechukuliwa"
+			},
+			"fundraise": {
+				"Title": "Mchango",
+				"Goal": "Lengo kwa krediti",
+				"Purpose": "Ni kwa ajili ya nini?",
+				"Raised": "Krediti {{raised}} kati ya {{goal}} zimekusanywa",
+				"Contribute": "Changia",
+				"Amount": "Krediti",
+				"Confirm": "Umpe mwenyeji krediti {{amount}}?",
+				"Yours": "Umetoa krediti {{amount}}",
+				"Balance": "Una krediti {{balance}}"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Panga Tukio Jipya"
 		},
@@ -140,10 +209,22 @@
 			"updateTeleconference": "Sasisha Mkutano wa Televisheni",
 			"CancelRequest": "Ghairi Ombi",
 			"Join": "Jiunge",
+			"rsvpMessage": {
+				"Continue": "Endelea",
+				"Title": "Ujumbe wako",
+				"Prompt": "Unaleta nini? Au waachie wengine ujumbe.",
+				"Placeholder": "mf. Nitaleta kitindamlo",
+				"Save": "Hifadhi",
+				"Add": "Ongeza ujumbe",
+				"Edit": "Hariri"
+			},
 			"Close": "Funga",
 			"NotGoing": "Hawaendi"
 		},
 		"composer": {
+			"Locks": "Zuia kubadilisha sehemu",
+			"Addons": "Viongezi",
+			"AskRsvpMessage": "Omba ujumbe watu wanapothibitisha kuja",
 			"SetLocation": "Weka Mahali Pangu",
 			"SetInfoLink": "Weka Kiungo kwa maelezo ya ziada",
 			"ChooseAvailability": "Chagua Huduma Inayopatikana",
@@ -271,6 +352,8 @@
 		"UserAlreadyCheckedIn": "{{1}} tayari imesajiliwa na {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "Maelezo yamebadilika: {{{stream.fields.title}}}",
+		"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" kimeondolewa kwenye orodha ya {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Shughuli ya tukio katika {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Sheria zinazojirudia zimebadilishwa kwa tukio {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "dhibiti usajili wako wa barua pepe",

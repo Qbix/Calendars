@@ -46,10 +46,88 @@
         "Sat": "Satidee"
     },
     "event": {
+    	"edit": {
+    		"Edit": "Ṣàtúnṣe",
+    		"Save": "Fipamọ́",
+    		"Cancel": "Fagilé",
+    		"Change": "Yípadà",
+    		"ConfirmTitle": "Ṣé ká sọ fún àwọn àlejò?",
+    		"Confirm": "Èyí yóò sọ fún ènìyàn {{count}}.",
+    		"ConfirmOne": "Èyí yóò sọ fún ènìyàn 1.",
+    		"Locked": "Olùgbàlejò ṣèlérí pé èyí kò ní yípadà: {{section}}",
+    		"BadCapacity": "Iye tó pọ̀ jù gbọ́dọ̀ ju èyí tó kéré jù lọ, kò sì gbọ́dọ̀ dín sí {{going}} tó ti ń bọ̀.",
+    		"Start": "Ó bẹ̀rẹ̀",
+    		"Hours": "Wákàtí",
+    		"Minutes": "Ìṣẹ́jú",
+    		"Min": "Ó kéré jù",
+    		"Max": "Ó pọ̀ jù",
+    		"Link": "Ìtọ́kasí",
+    		"InfoLink": "Ìtọ́kasí ìròyìn ayẹyẹ",
+    		"TicketsLink": "Ìtọ́kasí tíkẹ́ẹ̀tì",
+    		"HostTools": "Yí ayẹyẹ yìí padà",
+    		"LockMore": "Ṣèlérí pé kò ní yípadà",
+    		"Reconfirm": "Àkókò tàbí ibi ti yípadà. Ṣé o ṣì ń bọ̀?",
+    		"StillComing": "Bẹ́ẹ̀ni, mo ṣì ń bọ̀",
+    		"CantCome": "Rárá, mi ò lè wá",
+    		"sections": {
+    			"time": "Àkókò",
+    			"location": "Ibi",
+    			"online": "Ìtọ́kasí orí ayélujára",
+    			"links": "Àwọn ìtọ́kasí ìròyìn àti tíkẹ́ẹ̀tì",
+    			"capacity": "Ìwọ̀n ẹgbẹ́",
+    			"title": "Àkọlé",
+    			"description": "Àpèjúwe"
+    		}
+    	},
+    	"extensions": {
+    		"Add": "Fikún",
+    		"Settings": "Ètò",
+    		"TurnOff": "Pa á",
+    		"TurnOffConfirm": "Ṣé ká pa èyí? A ó yọ àwọn àṣàyàn àlejò kúrò, a ó sì dá owó àfikún padà.",
+    		"BadItems": "Kọ ohun láti 1 sí {{max}}.",
+    		"BadGoal": "Tẹ àfojúsùn ní kírẹ́dítì.",
+    		"BadAmount": "Tẹ iye kírẹ́dítì tí o fẹ́ fún.",
+    		"HostCannotContribute": "Olùgbàlejò kò lè dá owó sí àkójọ tirẹ̀.",
+    		"ItemGone": "Ohun náà kò sí nínú àtòjọ mọ́.",
+    		"ItemTaken": "Ẹlòmíràn ti mú un: {{item}}",
+    		"ChooseAtLeast": "Yan ó kéré tán iye ohun yìí: {{count}}",
+    		"RsvpFirst": "Kọ́kọ́ sọ pé o ń bọ̀.",
+    		"bring": {
+    			"Title": "Àwọn ohun tí a ó mú wá",
+    			"MinPerPerson": "Àlejò kọ̀ọ̀kan mú wá ó kéré tán",
+    			"AllowGuestItems": "Àwọn àlejò lè fi ohun kún un",
+    			"Items": "Ohun kan ní ìlà kan. Fi x2 kún un láti béèrè méjì.",
+    			"Choose": "Yan ohun tí o máa mú wá",
+    			"Note": "Irú èwo? (kò pọn dandan)",
+    			"AddOwn": "Ohun mìíràn tí o máa mú wá",
+    			"Count": "{{claimed}} nínú {{howMany}}",
+    			"Full": "Ti mú"
+    		},
+    		"fundraise": {
+    			"Title": "Ìkówójọ",
+    			"Goal": "Àfojúsùn ní kírẹ́dítì",
+    			"Purpose": "Kí ni ó wà fún?",
+    			"Raised": "A ti kó kírẹ́dítì {{raised}} nínú {{goal}} jọ",
+    			"Contribute": "Dá sí i",
+    			"Amount": "Kírẹ́dítì",
+    			"Confirm": "Fún olùgbàlejò ní kírẹ́dítì {{amount}}?",
+    			"Yours": "O fúnni ní kírẹ́dítì {{amount}}",
+    			"Balance": "O ní kírẹ́dítì {{balance}}"
+    		}
+    	},
         "preview": {
             "EventComposerDialogTitle": "Gbero New Iṣẹlẹ"
         },
         "tool": {
+        	"rsvpMessage": {
+        		"Continue": "Tesiwaju",
+        		"Title": "Ọ̀rọ̀ rẹ",
+        		"Prompt": "Kí lo ń mú bọ̀? Tàbí fi ọ̀rọ̀ sílẹ̀ fún àwọn yòókù.",
+        		"Placeholder": "bí àpẹẹrẹ: Màá mú oúnjẹ aládùn wá",
+        		"Save": "Fipamọ́",
+        		"Add": "Fi ọ̀rọ̀ kún un",
+        		"Edit": "Ṣàtúnṣe"
+        	},
             "HostedBy": "Ti gbalejo nipasẹ {{name}}",
             "Name": "Oruko",
             "AreYouIn": "Se o wa ninu?",
@@ -127,6 +205,9 @@
             "WebRTCEnded": "Teleconference ti pari"
         },
         "composer": {
+        	"Locks": "Dènà yíyí àwọn pápá padà",
+        	"Addons": "Àwọn àfikún",
+        	"AskRsvpMessage": "Béèrè ọ̀rọ̀ nígbà tí ènìyàn bá ń fèsì",
             "SetLocation": "Ṣeto Ipo Mi",
             "SetInfoLink": "Ṣeto Ọna asopọ si alaye afikun",
             "ChooseAvailability": "Yan Iṣẹ Wa",
@@ -252,6 +333,8 @@
         "confirmNo": "Rara"
     },
     "notifications": {
+    	"EventChanged": "Àlàyé ti yípadà: {{{stream.fields.title}}}",
+    	"ItemRemoved": "A ti yọ \"{{{call 'message.getInstruction' 'item'}}}\" kúrò nínú àtòjọ fún {{{call 'message.getInstruction' 'eventTitle'}}}",
         "EventActivityIn": "Iṣẹlẹ ni {{{stream.fields.title}}}",
         "RecurringRulesChanged": "Awọn ofin loorekoore yipada fun iṣẹlẹ {{{call 'message.getInstruction' 'eventTitle'}}}",
         "ManageEmailSubscriptions": "ṣakoso awọn alabapin imeeli rẹ",

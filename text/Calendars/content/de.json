@@ -46,6 +46,75 @@
 		"Sat": "Samstag"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Bearbeiten",
+			"Save": "Speichern",
+			"Cancel": "Abbrechen",
+			"Change": "\u00c4ndern",
+			"ConfirmTitle": "G\u00e4ste benachrichtigen?",
+			"Confirm": "Damit werden {{count}} Personen benachrichtigt.",
+			"ConfirmOne": "Damit wird 1 Person benachrichtigt.",
+			"Locked": "Der Gastgeber hat versprochen, dass sich dies nicht \u00e4ndert: {{section}}",
+			"BadCapacity": "Das Maximum muss gr\u00f6\u00dfer als das Minimum sein und mindestens die {{going}} bereits Zugesagten umfassen.",
+			"Start": "Beginn",
+			"Hours": "Stunden",
+			"Minutes": "Minuten",
+			"Min": "Minimum",
+			"Max": "Maximum",
+			"Link": "Link",
+			"InfoLink": "Link zu Veranstaltungsinfos",
+			"TicketsLink": "Ticketlink",
+			"HostTools": "Diese Veranstaltung \u00e4ndern",
+			"LockMore": "Versprechen, nicht zu \u00e4ndern",
+			"Reconfirm": "Zeit oder Ort haben sich ge\u00e4ndert. Kommst du noch?",
+			"StillComing": "Ja, ich komme noch",
+			"CantCome": "Nein, ich kann nicht",
+			"sections": {
+				"time": "Zeit",
+				"location": "Ort",
+				"online": "Online-Link",
+				"links": "Info- und Ticketlinks",
+				"capacity": "Gruppengr\u00f6\u00dfe",
+				"title": "Titel",
+				"description": "Beschreibung"
+			}
+		},
+		"extensions": {
+			"Add": "Hinzuf\u00fcgen",
+			"Settings": "Einstellungen",
+			"TurnOff": "Ausschalten",
+			"TurnOffConfirm": "Ausschalten? Die Auswahl der G\u00e4ste wird entfernt und Beitr\u00e4ge werden erstattet.",
+			"BadItems": "Gib zwischen 1 und {{max}} Dinge an.",
+			"BadGoal": "Gib ein Ziel in Credits ein.",
+			"BadAmount": "Gib ein, wie viele Credits du geben m\u00f6chtest.",
+			"HostCannotContribute": "Der Gastgeber kann nicht zur eigenen Sammlung beitragen.",
+			"ItemGone": "Dieser Eintrag steht nicht mehr auf der Liste.",
+			"ItemTaken": "Jemand anderes hat das schon \u00fcbernommen: {{item}}",
+			"ChooseAtLeast": "W\u00e4hle mindestens so viele Dinge: {{count}}",
+			"RsvpFirst": "Sage zuerst zu.",
+			"bring": {
+				"Title": "Mitzubringende Dinge",
+				"MinPerPerson": "Jeder Gast bringt mindestens",
+				"AllowGuestItems": "G\u00e4ste k\u00f6nnen Eintr\u00e4ge hinzuf\u00fcgen",
+				"Items": "Ein Eintrag pro Zeile. Mit x2 werden zwei erbeten.",
+				"Choose": "W\u00e4hle, was du mitbringst",
+				"Note": "Welche Sorte? (optional)",
+				"AddOwn": "Noch etwas, das du mitbringst",
+				"Count": "{{claimed}} von {{howMany}}",
+				"Full": "Vergeben"
+			},
+			"fundraise": {
+				"Title": "Spendensammlung",
+				"Goal": "Ziel in Credits",
+				"Purpose": "Wof\u00fcr ist es?",
+				"Raised": "{{raised}} von {{goal}} Credits gesammelt",
+				"Contribute": "Beitragen",
+				"Amount": "Credits",
+				"Confirm": "Dem Gastgeber {{amount}} Credits geben?",
+				"Yours": "Du hast {{amount}} Credits gegeben",
+				"Balance": "Du hast {{balance}} Credits"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Neue Veranstaltung planen"
 		},
@@ -140,10 +209,22 @@
 			"updateTeleconference": "Aktualisierung der Telefonkonferenz",
 			"CancelRequest": "Stornierungsanfrage",
 			"Join": "Verbinden",
+			"rsvpMessage": {
+				"Continue": "Fortsetzen",
+				"Title": "Deine Nachricht",
+				"Prompt": "Was bringst du mit? Oder hinterlasse den anderen eine Notiz.",
+				"Placeholder": "z. B. Ich bringe Nachtisch mit",
+				"Save": "Speichern",
+				"Add": "Nachricht hinzuf\u00fcgen",
+				"Edit": "Bearbeiten"
+			},
 			"Close": "Schlie\u00dfen",
 			"NotGoing": "Ich gehe nicht"
 		},
 		"composer": {
+			"Locks": "\u00c4nderungen an Feldern verhindern",
+			"Addons": "Erweiterungen",
+			"AskRsvpMessage": "Bei der Zusage um eine Nachricht bitten",
 			"SetLocation": "Meinen Standort festlegen",
 			"SetInfoLink": "Link zu Zusatzinfos setzen",
 			"ChooseAvailability": "W\u00e4hlen Sie Verf\u00fcgbarer Dienst",
@@ -271,6 +352,8 @@
 		"UserAlreadyCheckedIn": "{{1}} wurde bereits von {{2}} eingecheckt!"
 	},
 	"notifications": {
+		"EventChanged": "Details ge\u00e4ndert: {{{stream.fields.title}}}",
+		"ItemRemoved": "\u201e{{{call 'message.getInstruction' 'item'}}}\u201c wurde von der Liste f\u00fcr {{{call 'message.getInstruction' 'eventTitle'}}} entfernt",
 		"EventActivityIn": "Ereignisaktivit\u00e4t in {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Wiederkehrende Regeln f\u00fcr Ereignis {{{call 'message.getInstruction' 'eventTitle'}}} ge\u00e4ndert",
 		"ManageEmailSubscriptions": "Verwalten Sie Ihre E-Mail-Abonnements",

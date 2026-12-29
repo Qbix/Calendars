@@ -48,9 +48,37 @@ function Calendars_after_Streams_relateTo_Calendars_event ($params) {
 		return true;
 	}
 
-	if (class_exists("Assets_Credits")) {
-		$needCredits = Assets_Credits::convert($amount, $currency, "credits");
-		$autoCharge = true;
-		Assets_Credits::spend($needCredits, Assets::JOINED_PAID_STREAM, $stream->publisherId, @compact("toPublisherId", "toStreamName", "fromPublisherId", "fromStreamName", "autoCharge"));
+	if (class_exists("Assets")) {
+		// Charge on the server through the Assets payment gate. It converts the
+		// event's price to credits, tops the user up via their payment method if
+		// they are short (autoCharge), and transfers the credits to the event
+		// publisher so leaving before the event can refund them (see
+		// Calendars/after/Streams_unrelateTo_Calendars_event). The price and
+		// currency come from the event stream, never from the client.
+		//
+		// Previously this called Assets_Credits::spend() with the arguments in
+		// the wrong positions (amount where communityId goes, the reason string
+		// where the amount goes, and so on) and burned the credits, so refunds
+		// had nothing to draw from.
+		$result = Assets::pay(
+			$event->getAttribute("communityId") ?: null,
+			$stream->publisherId, // the registering user pays
+			$amount,              // event price, in the event's own currency
+			Assets::JOINED_PAID_STREAM,
+			array(
+				"currency"        => $currency,
+				"toUserId"        => $event->publisherId, // holder; refundable
+				"toPublisherId"   => $toPublisherId,
+				"toStreamName"    => $toStreamName,
+				"fromPublisherId" => $fromPublisherId,
+				"fromStreamName"  => $fromStreamName,
+				"autoCharge"      => true
+			)
+		);
+		if (empty($result["success"])) {
+			throw new Assets_Exception_NotEnoughCredits(array(
+				"missing" => Q::ifset($result, "details", "needCredits", $amount)
+			));
+		}
 	}
 }

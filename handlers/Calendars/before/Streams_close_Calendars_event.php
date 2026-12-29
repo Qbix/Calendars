@@ -12,6 +12,9 @@ function Calendars_before_Streams_close_Calendars_event($params) {
 		return;
 	}
 
+	// return contributions, etc.
+	Calendars_Extension::releaseAll($stream);
+
 	// leave all participants from event to return credits if event paid
 	$participants = Streams_Participant::select()->where(array(
 		"publisherId" => $stream->publisherId,

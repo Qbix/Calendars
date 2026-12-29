@@ -46,6 +46,75 @@
 		"Sat": "s\u00e2mb\u0103t\u0103"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Editeaz\u0103",
+			"Save": "Salveaz\u0103",
+			"Cancel": "Anuleaz\u0103",
+			"Change": "Schimb\u0103",
+			"ConfirmTitle": "Anun\u021b\u0103m invita\u021bii?",
+			"Confirm": "Vor fi anun\u021bate {{count}} persoane.",
+			"ConfirmOne": "Va fi anun\u021bat\u0103 1 persoan\u0103.",
+			"Locked": "Gazda a promis c\u0103 aceasta nu se va schimba: {{section}}",
+			"BadCapacity": "Maximul trebuie s\u0103 dep\u0103\u0219easc\u0103 minimul \u0219i s\u0103 includ\u0103 cel pu\u021bin cele {{going}} persoane care vin deja.",
+			"Start": "\u00cencepe",
+			"Hours": "Ore",
+			"Minutes": "Minute",
+			"Min": "Minim",
+			"Max": "Maxim",
+			"Link": "Link",
+			"InfoLink": "Link cu informa\u021bii despre eveniment",
+			"TicketsLink": "Link pentru bilete",
+			"HostTools": "Modific\u0103 evenimentul",
+			"LockMore": "Promite c\u0103 nu se schimb\u0103",
+			"Reconfirm": "Ora sau locul s-a schimbat. Mai vii?",
+			"StillComing": "Da, mai vin",
+			"CantCome": "Nu, nu pot",
+			"sections": {
+				"time": "Ora",
+				"location": "Locul",
+				"online": "Link online",
+				"links": "Linkuri pentru informa\u021bii \u0219i bilete",
+				"capacity": "M\u0103rimea grupului",
+				"title": "Titlu",
+				"description": "Descriere"
+			}
+		},
+		"extensions": {
+			"Add": "Adaug\u0103",
+			"Settings": "Set\u0103ri",
+			"TurnOff": "Dezactiveaz\u0103",
+			"TurnOffConfirm": "Dezactivezi? Alegerile invita\u021bilor vor fi \u0219terse \u0219i contribu\u021biile returnate.",
+			"BadItems": "Introdu \u00eentre 1 \u0219i {{max}} articole.",
+			"BadGoal": "Introdu un obiectiv \u00een credite.",
+			"BadAmount": "Introdu c\u00e2te credite dai.",
+			"HostCannotContribute": "Gazda nu poate contribui la propria colect\u0103.",
+			"ItemGone": "Articolul nu mai este pe list\u0103.",
+			"ItemTaken": "Altcineva a luat deja: {{item}}",
+			"ChooseAtLeast": "Alege cel pu\u021bin at\u00e2tea articole: {{count}}",
+			"RsvpFirst": "Confirm\u0103 mai \u00eent\u00e2i c\u0103 vii.",
+			"bring": {
+				"Title": "Lucruri de adus",
+				"MinPerPerson": "Fiecare invitat aduce cel pu\u021bin",
+				"AllowGuestItems": "Invita\u021bii pot ad\u0103uga articole",
+				"Items": "Un articol pe r\u00e2nd. Adaug\u0103 x2 pentru a cere dou\u0103.",
+				"Choose": "Alege ce aduci",
+				"Note": "Ce fel? (op\u021bional)",
+				"AddOwn": "Altceva ce aduci",
+				"Count": "{{claimed}} din {{howMany}}",
+				"Full": "Luat"
+			},
+			"fundraise": {
+				"Title": "Colect\u0103",
+				"Goal": "Obiectiv \u00een credite",
+				"Purpose": "Pentru ce este?",
+				"Raised": "{{raised}} din {{goal}} credite str\u00e2nse",
+				"Contribute": "Contribuie",
+				"Amount": "Credite",
+				"Confirm": "Dai gazdei {{amount}} credite?",
+				"Yours": "Ai dat {{amount}} credite",
+				"Balance": "Ai {{balance}} credite"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Planifica\u021bi un nou eveniment"
 		},
@@ -140,10 +209,22 @@
 			"updateTeleconference": "Actualizare teleconferin\u021b\u0103",
 			"CancelRequest": "Anulare solicitare",
 			"Join": "Al\u0103tur\u0103-te",
+			"rsvpMessage": {
+				"Continue": "Continua",
+				"Title": "Mesajul t\u0103u",
+				"Prompt": "Ce aduci? Sau las\u0103 un mesaj pentru ceilal\u021bi.",
+				"Placeholder": "de ex. Aduc desertul",
+				"Save": "Salveaz\u0103",
+				"Add": "Adaug\u0103 un mesaj",
+				"Edit": "Editeaz\u0103"
+			},
 			"Close": "Aproape",
 			"NotGoing": "Nu merg"
 		},
 		"composer": {
+			"Locks": "\u00cempiedic\u0103 modificarea c\u00e2mpurilor",
+			"Addons": "Suplimente",
+			"AskRsvpMessage": "Cere un mesaj la confirmarea particip\u0103rii",
 			"SetLocation": "Seta\u021bi loca\u021bia mea",
 			"SetInfoLink": "Seta\u021bi Link pentru informa\u021bii suplimentare",
 			"ChooseAvailability": "Alege\u021bi Serviciu disponibil",
@@ -271,6 +352,8 @@
 		"UserAlreadyCheckedIn": "{{1}} a fost deja \u00eenregistrat de {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "Detalii modificate: {{{stream.fields.title}}}",
+		"ItemRemoved": "\u201e{{{call 'message.getInstruction' 'item'}}}\u201d a fost scos de pe lista pentru {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Activitatea evenimentului \u00een {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Regulile recurente au fost modificate pentru eveniment {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "gestiona\u021bi-v\u0103 abonamentele de e-mail",

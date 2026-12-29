@@ -46,6 +46,75 @@
 		"Sat": "\u0161e\u0161tadienis"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Redaguoti",
+			"Save": "I\u0161saugoti",
+			"Cancel": "At\u0161aukti",
+			"Change": "Keisti",
+			"ConfirmTitle": "Prane\u0161ti sve\u010diams?",
+			"Confirm": "Bus prane\u0161ta {{count}} \u017emon\u0117ms.",
+			"ConfirmOne": "Bus prane\u0161ta 1 \u017emogui.",
+			"Locked": "\u0160eimininkas pa\u017ead\u0117jo, kad tai nesikeis: {{section}}",
+			"BadCapacity": "Did\u017eiausias skai\u010dius turi vir\u0161yti ma\u017eiausi\u0105 ir b\u016bti ne ma\u017eesnis u\u017e jau ateinan\u010di\u0173 skai\u010di\u0173 ({{going}}).",
+			"Start": "Prad\u017eia",
+			"Hours": "Valandos",
+			"Minutes": "Minut\u0117s",
+			"Min": "Ma\u017eiausiai",
+			"Max": "Daugiausiai",
+			"Link": "Nuoroda",
+			"InfoLink": "Renginio informacijos nuoroda",
+			"TicketsLink": "Biliet\u0173 nuoroda",
+			"HostTools": "Keisti \u0161\u012f rengin\u012f",
+			"LockMore": "Pa\u017ead\u0117ti nekeisti",
+			"Reconfirm": "Pasikeit\u0117 laikas arba vieta. Ar vis dar ateisite?",
+			"StillComing": "Taip, ateisiu",
+			"CantCome": "Ne, negaliu",
+			"sections": {
+				"time": "Laikas",
+				"location": "Vieta",
+				"online": "Internetin\u0117 nuoroda",
+				"links": "Informacijos ir biliet\u0173 nuorodos",
+				"capacity": "Grup\u0117s dydis",
+				"title": "Pavadinimas",
+				"description": "Apra\u0161ymas"
+			}
+		},
+		"extensions": {
+			"Add": "Prid\u0117ti",
+			"Settings": "Nustatymai",
+			"TurnOff": "I\u0161jungti",
+			"TurnOffConfirm": "I\u0161jungti? Sve\u010di\u0173 pasirinkimai bus pa\u0161alinti, o \u012fna\u0161ai gr\u0105\u017einti.",
+			"BadItems": "I\u0161vardykite nuo 1 iki {{max}} daikt\u0173.",
+			"BadGoal": "\u012eveskite tiksl\u0105 kreditais.",
+			"BadAmount": "\u012eveskite, kiek kredit\u0173 skirti.",
+			"HostCannotContribute": "\u0160eimininkas negali aukoti savo paties rinkliavai.",
+			"ItemGone": "To daikto s\u0105ra\u0161e neb\u0117ra.",
+			"ItemTaken": "Ka\u017ekas kitas jau pa\u0117m\u0117: {{item}}",
+			"ChooseAtLeast": "Pasirinkite bent tiek daikt\u0173: {{count}}",
+			"RsvpFirst": "Pirmiausia patvirtinkite, kad ateisite.",
+			"bring": {
+				"Title": "K\u0105 atsine\u0161ti",
+				"MinPerPerson": "Kiekvienas sve\u010dias atne\u0161a bent",
+				"AllowGuestItems": "Sve\u010diai gali prid\u0117ti daikt\u0173",
+				"Items": "Po vien\u0105 daikt\u0105 eilut\u0117je. Nor\u0117dami dviej\u0173, prid\u0117kite x2.",
+				"Choose": "Pasirinkite, k\u0105 atne\u0161ite",
+				"Note": "Kokios r\u016b\u0161ies? (neprivaloma)",
+				"AddOwn": "Dar kas nors, k\u0105 atne\u0161ite",
+				"Count": "{{claimed}} i\u0161 {{howMany}}",
+				"Full": "U\u017eimta"
+			},
+			"fundraise": {
+				"Title": "L\u0117\u0161\u0173 rinkimas",
+				"Goal": "Tikslas kreditais",
+				"Purpose": "Kam tai skirta?",
+				"Raised": "Surinkta {{raised}} i\u0161 {{goal}} kredit\u0173",
+				"Contribute": "Prisid\u0117ti",
+				"Amount": "Kreditai",
+				"Confirm": "Skirti \u0161eimininkui {{amount}} kredit\u0173?",
+				"Yours": "Skyr\u0117te {{amount}} kredit\u0173",
+				"Balance": "Turite {{balance}} kredit\u0173"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Suplanuokite nauj\u0105 \u012fvyk\u012f"
 		},
@@ -140,10 +209,22 @@
 			"updateTeleconference": "Atnaujinta telekonferencija",
 			"CancelRequest": "At\u0161aukti u\u017eklaus\u0105",
 			"Join": "Prisijungti",
+			"rsvpMessage": {
+				"Continue": "Tęsti",
+				"Title": "J\u016bs\u0173 \u017einut\u0117",
+				"Prompt": "K\u0105 atne\u0161ite? Arba palikite pastab\u0105 kitiems.",
+				"Placeholder": "pvz. Atne\u0161iu desert\u0105",
+				"Save": "I\u0161saugoti",
+				"Add": "Prid\u0117ti \u017einut\u0119",
+				"Edit": "Redaguoti"
+			},
 			"Close": "U\u017edaryti",
 			"NotGoing": "Nei\u0161eisiu"
 		},
 		"composer": {
+			"Locks": "Neleisti keisti lauk\u0173",
+			"Addons": "Priedai",
+			"AskRsvpMessage": "Pra\u0161yti \u017einut\u0117s, kai \u017emon\u0117s atsako \u012f kvietim\u0105",
 			"SetLocation": "Nustatyti Mano viet\u0105",
 			"SetInfoLink": "Nustatyti nuorod\u0105 \u012f papildom\u0105 informacij\u0105",
 			"ChooseAvailability": "Pasirinkite prieinam\u0105 paslaug\u0105",
@@ -271,6 +352,8 @@
 		"UserAlreadyCheckedIn": "{{1}} jau u\u017eregistravo {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "Pasikeit\u0117 informacija: {{{stream.fields.title}}}",
+		"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" pa\u0161alinta i\u0161 renginio {{{call 'message.getInstruction' 'eventTitle'}}} s\u0105ra\u0161o",
 		"EventActivityIn": "\u012evyki\u0173 veikla {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Pakeistas pasikartojan\u010dios \u012fvykio {{{call 'message.getInstruction' 'eventTitle'}}} taisykl\u0117s",
 		"ManageEmailSubscriptions": "tvarkyti savo el. pa\u0161to prenumeratas",

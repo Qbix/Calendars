@@ -104,7 +104,7 @@ class Calendars_Recurring
 	 * @param {array} $recurringInfo Required.
 	 * @return number|bool Unix timestamp for new start date
 	 */
-	static function calculateTime ($time, $recurringInfo) {
+	static function calculateTime ($time, $recurringInfo, $timezoneName = null) {
 		if (!is_array($recurringInfo['days']) || !count($recurringInfo['days'])) {
 			//TODO log "wrong days"
 			return false;
@@ -115,6 +115,10 @@ class Calendars_Recurring
 
 		// get current timestamp for UTC timezone
 		$date_utc = (new DateTime(null, new DateTimeZone("UTC")))->getTimestamp();
+
+		// days of the week, and the time of day, are those where it takes place
+		$local = new DateTime('@' . (int)$time);
+		$local->setTimezone(new DateTimeZone($timezoneName ?: 'UTC'));
 
 		// for weekly period
 		if ($recurringInfo['period'] == "weekly") {
@@ -132,16 +136,33 @@ class Calendars_Recurring
 					return false;
 				}
 
-				$newTime = (int)$time + ($days * 24 * 60 * 60);
+				$next = clone $local;
+				$next->modify("+$days day"); // keeps the same hour across DST
+				$newTime = $next->getTimestamp();
 
 				// if new time > current time and week day in array of recurring days - we found next day
-				if ($newTime > $date_utc && in_array(date("D", $newTime), array_keys($recurringInfo['days']))) {
+				if ($newTime > $date_utc && self::hasDay($recurringInfo['days'], $next->format('D'))) {
 					break;
 				}
 			}
 		}
 
 		return $newTime;
+	}
+	/**
+	 * Whether a day is among recurring days, which are stored either as a
+	 * list of days, or as days mapped to their time slots
+	 * @method hasDay
+	 * @static
+	 * @param {array|object} $days
+	 * @param {string|int} $day such as "Fri", or a day of the month
+	 * @return {boolean}
+	 */
+	static function hasDay ($days, $day) {
+		$days = (array)$days;
+		return array_key_exists($day, $days) && is_array($days[$day])
+			|| array_key_exists($day, $days) && is_object($days[$day])
+			|| in_array((string)$day, array_filter($days, 'is_string'), true);
 	}
 	/**
 	 * get last added recurring stream to recurring category
@@ -227,12 +248,15 @@ class Calendars_Recurring
 		// recurring category already defined
 		if (empty($recurringInfo['recurringCategory'])) {
 			// if days is array of days, reformat it to array with keys days and values empty array
+			$normalized = array();
 			foreach ($recurringInfo["days"] as $day => $timeSlots) {
-				if (!is_array($timeSlots)) {
-					$recurringInfo["days"][$timeSlots] = array();
-					unset($recurringInfo[$day]);
+				if (is_array($timeSlots)) {
+					$normalized[$day] = $timeSlots;
+				} else {
+					$normalized[$timeSlots] = array();
 				}
 			}
+			$recurringInfo["days"] = $normalized;
 			$recurringCategory = self::create($stream->publisherId, $recurringInfo);
 		} else {
 			$recurringCategory = self::toStream($recurringInfo['recurringCategory']);

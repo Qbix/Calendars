@@ -46,6 +46,75 @@
 		"Sat": "s\u00e1bado"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Editar",
+			"Save": "Guardar",
+			"Cancel": "Cancelar",
+			"Change": "Cambiar",
+			"ConfirmTitle": "\u00bfAvisar a los invitados?",
+			"Confirm": "Esto avisar\u00e1 a {{count}} personas.",
+			"ConfirmOne": "Esto avisar\u00e1 a 1 persona.",
+			"Locked": "El anfitri\u00f3n prometi\u00f3 que esto no cambiar\u00e1: {{section}}",
+			"BadCapacity": "El m\u00e1ximo debe ser mayor que el m\u00ednimo y al menos las {{going}} personas que ya van.",
+			"Start": "Empieza",
+			"Hours": "Horas",
+			"Minutes": "Minutos",
+			"Min": "M\u00ednimo",
+			"Max": "M\u00e1ximo",
+			"Link": "Enlace",
+			"InfoLink": "Enlace de informaci\u00f3n del evento",
+			"TicketsLink": "Enlace de entradas",
+			"HostTools": "Cambiar este evento",
+			"LockMore": "Prometer no cambiar",
+			"Reconfirm": "Cambi\u00f3 la hora o el lugar. \u00bfSigues viniendo?",
+			"StillComing": "S\u00ed, sigo yendo",
+			"CantCome": "No, no puedo",
+			"sections": {
+				"time": "Hora",
+				"location": "Lugar",
+				"online": "Enlace en l\u00ednea",
+				"links": "Enlaces de informaci\u00f3n y entradas",
+				"capacity": "Tama\u00f1o del grupo",
+				"title": "T\u00edtulo",
+				"description": "Descripci\u00f3n"
+			}
+		},
+		"extensions": {
+			"Add": "A\u00f1adir",
+			"Settings": "Ajustes",
+			"TurnOff": "Desactivar",
+			"TurnOffConfirm": "\u00bfDesactivar? Se quitar\u00e1n las elecciones de los invitados y se devolver\u00e1n las aportaciones.",
+			"BadItems": "Indica entre 1 y {{max}} art\u00edculos.",
+			"BadGoal": "Introduce una meta en cr\u00e9ditos.",
+			"BadAmount": "Introduce cu\u00e1ntos cr\u00e9ditos dar.",
+			"HostCannotContribute": "El anfitri\u00f3n no puede aportar a su propia colecta.",
+			"ItemGone": "Ese art\u00edculo ya no est\u00e1 en la lista.",
+			"ItemTaken": "Otra persona ya eligi\u00f3: {{item}}",
+			"ChooseAtLeast": "Elige al menos esta cantidad de art\u00edculos: {{count}}",
+			"RsvpFirst": "Primero confirma que vienes.",
+			"bring": {
+				"Title": "Cosas para traer",
+				"MinPerPerson": "Cada invitado trae al menos",
+				"AllowGuestItems": "Los invitados pueden a\u00f1adir art\u00edculos",
+				"Items": "Un art\u00edculo por l\u00ednea. A\u00f1ade x2 para pedir dos.",
+				"Choose": "Elige lo que traer\u00e1s",
+				"Note": "\u00bfDe qu\u00e9 tipo? (opcional)",
+				"AddOwn": "Otra cosa que traer\u00e1s",
+				"Count": "{{claimed}} de {{howMany}}",
+				"Full": "Ocupado"
+			},
+			"fundraise": {
+				"Title": "Colecta",
+				"Goal": "Meta en cr\u00e9ditos",
+				"Purpose": "\u00bfPara qu\u00e9 es?",
+				"Raised": "{{raised}} de {{goal}} cr\u00e9ditos recaudados",
+				"Contribute": "Aportar",
+				"Amount": "Cr\u00e9ditos",
+				"Confirm": "\u00bfDar {{amount}} cr\u00e9ditos al anfitri\u00f3n?",
+				"Yours": "Diste {{amount}} cr\u00e9ditos",
+				"Balance": "Tienes {{balance}} cr\u00e9ditos"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Planificar nuevo evento"
 		},
@@ -140,10 +209,22 @@
 			"updateTeleconference": "Actualizaci\u00f3n por teleconferencia",
 			"CancelRequest": "Solicitud de cancelaci\u00f3n",
 			"Join": "Unirse",
+			"rsvpMessage": {
+				"Continue": "Continuar",
+				"Title": "Tu mensaje",
+				"Prompt": "\u00bfQu\u00e9 vas a traer? O deja una nota para los dem\u00e1s.",
+				"Placeholder": "p. ej. Yo llevo el postre",
+				"Save": "Guardar",
+				"Add": "A\u00f1adir un mensaje",
+				"Edit": "Editar"
+			},
 			"Close": "Cerca",
 			"NotGoing": "No voy"
 		},
 		"composer": {
+			"Locks": "Impedir cambios en campos",
+			"Addons": "Complementos",
+			"AskRsvpMessage": "Pedir un mensaje a quienes confirmen asistencia",
 			"SetLocation": "Establecer mi ubicaci\u00f3n",
 			"SetInfoLink": "Establecer enlace a informaci\u00f3n adicional",
 			"ChooseAvailability": "Elija el servicio disponible",
@@ -271,6 +352,8 @@
 		"UserAlreadyCheckedIn": "{{1}} ya fue registrado por {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "Cambiaron los detalles: {{{stream.fields.title}}}",
+		"ItemRemoved": "\u00ab{{{call 'message.getInstruction' 'item'}}}\u00bb se quit\u00f3 de la lista de {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Actividad de eventos en {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Se cambiaron las reglas recurrentes para el evento {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "administrar sus suscripciones de correo electr\u00f3nico",

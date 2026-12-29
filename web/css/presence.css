@@ -1,0 +1,61 @@
+/* Calendars/presence: who was at an online event, and how much of it. Colors fall back to neutral ones, so a site
+ * can set --accent, --accent-soft, --ink, --muted and --line to match its own theme. */
+.Calendars_presence_tool { margin: 12px 10px; }
+.Calendars_presence_tool[data-state=hidden] { display: none; }
+.Calendars_presence_tool:not([data-state=hidden]) {
+	padding: 12px 14px;
+	background: var(--accent-soft, #eef3f8);
+	border-radius: var(--radius-sm, 10px);
+	text-align: left;
+}
+.Calendars_presence_title { margin: 0 0 8px; font-size: 16px; }
+.Calendars_presence_line { margin: 4px 0; font-size: 14px; }
+.Calendars_presence_receipt { margin-top: 6px; padding: 6px 12px; font-size: 14px; }
+.Calendars_presence_receipt_json {
+	margin: 8px 0 0; padding: 8px; max-height: 180px; overflow: auto; font-size: 12px;
+	background: #fff; border: 1px solid var(--line, #d5dbe3); border-radius: 6px;
+}
+.Calendars_presence_signature { margin: 6px 0; font-size: 12px; color: var(--muted, #667085); word-break: break-all; }
+.Calendars_presence_check { margin: 4px 0; font-size: 14px; font-weight: 600; }
+.Calendars_presence_check[data-valid=true] { color: #1a7f4b; }
+.Calendars_presence_check[data-valid=false] { color: #b42318; }
+.Calendars_presence_settings { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line, #d5dbe3); }
+.Calendars_presence_hint { margin: 0 0 6px; font-size: 13px; color: var(--muted, #667085); }
+.Calendars_presence_option { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 14px; }
+.Calendars_presence_hostsees { justify-content: space-between; }
+.Calendars_presence_hostsees select { max-width: 60%; padding: 6px; }
+.Calendars_presence_save { margin-top: 6px; padding: 8px 14px; font-size: 14px; }
+.Calendars_presence_people { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line, #d5dbe3); }
+.Calendars_presence_aggregate { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
+.Calendars_presence_list { margin: 0; padding: 0; list-style: none; }
+.Calendars_presence_person {
+	display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px;
+	padding: 6px 0; border-top: 1px solid var(--line, #d5dbe3); font-size: 14px;
+}
+.Calendars_presence_person[data-present=true] .Calendars_presence_name::before {
+	content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #1a7f4b;
+}
+.Calendars_presence_name { font-weight: 600; flex: 1 1 120px; min-width: 0; overflow-wrap: anywhere; }
+.Calendars_presence_time { color: var(--muted, #667085); }
+.Calendars_presence_bar { display: inline-block; width: 44px; height: 8px; background: #fff; border: 1px solid var(--line, #d5dbe3); border-radius: 4px; overflow: hidden; }
+.Calendars_presence_bar i { display: block; height: 100%; background: var(--accent, #0f766e); }
+.Calendars_presence_bar[data-what=attention] i { background: #b7791f; }
+.Calendars_presence_bar[data-what=match] i { background: #5b57c7; }
+.Calendars_presence_live { flex: 1 0 100%; font-size: 12px; color: var(--muted, #667085); }
+.Calendars_presence_live:empty { display: none; }
+/* the card that asks before the camera is used */
+.Calendars_presence_consent { margin: 10px 0 0; padding: 10px 12px; background: #fff; border: 1px solid var(--accent, #0f766e); border-radius: 8px; text-align: left; font-size: 14px; }
+.Calendars_presence_consent p { margin: 0 0 8px; }
+.Calendars_presence_consent .Q_button { margin: 0 6px 4px 0; padding: 8px 12px; font-size: 14px; }
+.Calendars_presence_consent_no { background: #fff; color: var(--accent, #0f766e); border: 1px solid var(--accent, #0f766e); }
+/* the eye tracking calibration */
+.Calendars_presence_calibrate { position: fixed; inset: 0; z-index: 2147483001; background: rgba(255,255,255,0.96); }
+.Calendars_presence_calibrate_text { position: absolute; top: 40%; left: 10%; right: 10%; text-align: center; font-size: 16px; }
+.Calendars_presence_calibrate_skip { position: absolute; bottom: 12px; right: 12px; }
+.Calendars_presence_calibrate_dot {
+	position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0;
+	border: 2px solid var(--accent, #0f766e); border-radius: 50%; background: #fff;
+}
+.Calendars_presence_calibrate_dot[data-clicks="1"] { background: #cfe8e4; }
+.Calendars_presence_calibrate_dot[data-clicks="2"] { background: #7fc1b9; }
+.Calendars_presence_calibrate_done { background: var(--accent, #0f766e); }

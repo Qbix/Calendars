@@ -39,6 +39,19 @@ function Calendars_event_delete($params)
 		}
 	}
 
+	// tell the guests, unless it's already over or already cancelled
+	if ($stream->getAttribute('state') !== 'closed'
+	and (int)$stream->getAttribute('startTime') > time()) {
+		$stream->post($userId, array(
+			'type' => 'Calendars/event/cancelled',
+			'instructions' => array(
+				'eventTitle' => $stream->title,
+				'startTime' => (int)$stream->getAttribute('startTime'),
+				'timezoneName' => $stream->getAttribute('timezoneName')
+			)
+		), true);
+	}
+
 	// set state to closed and send message to handle this event on client
 	$stream->setAttribute("state", "closed");
 	$stream->changed();

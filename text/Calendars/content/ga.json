@@ -46,6 +46,75 @@
 		"Sat": "D\u00e9 Sathairn"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Cuir in eagar",
+			"Save": "S\u00e1bh\u00e1il",
+			"Cancel": "Cealaigh",
+			"Change": "Athraigh",
+			"ConfirmTitle": "Cuir a\u00edonna ar an eolas?",
+			"Confirm": "Cuirfear {{count}} duine ar an eolas.",
+			"ConfirmOne": "Cuirfear 1 duine ar an eolas.",
+			"Locked": "Gheall an t-\u00f3stach nach n-athr\u00f3far \u00e9 seo: {{section}}",
+			"BadCapacity": "N\u00ed m\u00f3r an t-uasmh\u00e9id a bheith n\u00edos m\u00f3 n\u00e1 an t-\u00edosmh\u00e9id, agus ar a laghad an {{going}} at\u00e1 ag teacht cheana.",
+			"Start": "Tosa\u00edonn",
+			"Hours": "Uaireanta",
+			"Minutes": "N\u00f3im\u00e9id",
+			"Min": "\u00cdosmh\u00e9id",
+			"Max": "Uasmh\u00e9id",
+			"Link": "Nasc",
+			"InfoLink": "Nasc eolais na h\u00f3c\u00e1ide",
+			"TicketsLink": "Nasc tic\u00e9ad",
+			"HostTools": "Athraigh an \u00f3c\u00e1id seo",
+			"LockMore": "Geall gan athr\u00fa",
+			"Reconfirm": "D'athraigh an t-am n\u00f3 an \u00e1it. An bhfuil t\u00fa f\u00f3s ag teacht?",
+			"StillComing": "T\u00e1, t\u00e1im f\u00f3s ag teacht",
+			"CantCome": "N\u00edl, n\u00ed f\u00e9idir liom",
+			"sections": {
+				"time": "Am",
+				"location": "Su\u00edomh",
+				"online": "Nasc ar l\u00edne",
+				"links": "Naisc eolais agus tic\u00e9ad",
+				"capacity": "M\u00e9id an ghr\u00fapa",
+				"title": "Teideal",
+				"description": "Cur s\u00edos"
+			}
+		},
+		"extensions": {
+			"Add": "Cuir leis",
+			"Settings": "Socruithe",
+			"TurnOff": "M\u00fach",
+			"TurnOffConfirm": "\u00c9 seo a mh\u00fachadh? Bainfear roghanna na n-a\u00edonna agus ais\u00edocfar rann\u00edoca\u00edochta\u00ed.",
+			"BadItems": "Liostaigh idir 1 agus {{max}} m\u00edr.",
+			"BadGoal": "Cuir isteach sprioc i gcreidmheasanna.",
+			"BadAmount": "Cuir isteach c\u00e9 mh\u00e9ad creidmheas le tabhairt.",
+			"HostCannotContribute": "N\u00ed f\u00e9idir leis an \u00f3stach cur lena chiste f\u00e9in.",
+			"ItemGone": "N\u00edl an mh\u00edr sin ar an liosta a thuilleadh.",
+			"ItemTaken": "Th\u00f3g duine eile \u00e9 cheana: {{item}}",
+			"ChooseAtLeast": "Roghnaigh an l\u00edon m\u00edreanna seo ar a laghad: {{count}}",
+			"RsvpFirst": "Abair go bhfuil t\u00fa ag teacht ar dt\u00fas.",
+			"bring": {
+				"Title": "Ruda\u00ed le tabhairt leat",
+				"MinPerPerson": "Tugann gach aoi ar a laghad",
+				"AllowGuestItems": "Is f\u00e9idir le ha\u00edonna m\u00edreanna a chur leis",
+				"Items": "M\u00edr amh\u00e1in in aghaidh na l\u00edne. Cuir x2 leis chun dh\u00e1 cheann a iarraidh.",
+				"Choose": "Roghnaigh cad a thabharfaidh t\u00fa",
+				"Note": "C\u00e9n cine\u00e1l? (roghnach)",
+				"AddOwn": "Rud eile a thabharfaidh t\u00fa",
+				"Count": "{{claimed}} as {{howMany}}",
+				"Full": "T\u00f3gtha"
+			},
+			"fundraise": {
+				"Title": "Tioms\u00fa airgid",
+				"Goal": "Sprioc i gcreidmheasanna",
+				"Purpose": "Cad chuige \u00e9?",
+				"Raised": "{{raised}} as {{goal}} creidmheas bailithe",
+				"Contribute": "Cuir leis an gciste",
+				"Amount": "Creidmheasanna",
+				"Confirm": "{{amount}} creidmheas a thabhairt don \u00f3stach?",
+				"Yours": "Thug t\u00fa {{amount}} creidmheas",
+				"Balance": "T\u00e1 {{balance}} creidmheas agat"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Imeacht Nua a Phlean\u00e1il"
 		},
@@ -140,10 +209,22 @@
 			"updateTeleconference": "Nuashonr\u00fa ar Theilechomhdh\u00e1il",
 			"CancelRequest": "Cealaigh an tIarratas",
 			"Join": "B\u00edg\u00ed Linn",
+			"rsvpMessage": {
+				"Continue": "Leanúint ar aghaidh",
+				"Title": "Do theachtaireacht",
+				"Prompt": "Cad at\u00e1 \u00e1 thabhairt agat? N\u00f3 f\u00e1g n\u00f3ta do na daoine eile.",
+				"Placeholder": "m.sh. Tabharfaidh m\u00e9 milseog",
+				"Save": "S\u00e1bh\u00e1il",
+				"Add": "Cuir teachtaireacht leis",
+				"Edit": "Cuir in eagar"
+			},
 			"Close": "D\u00fan",
 			"NotGoing": "N\u00ed ag Dul"
 		},
 		"composer": {
+			"Locks": "Cosc athr\u00fa r\u00e9ims\u00ed",
+			"Addons": "Breise\u00e1in",
+			"AskRsvpMessage": "Iarr teachtaireacht nuair a fhreagra\u00edonn daoine",
 			"SetLocation": "Socraigh Mo Shu\u00edomh",
 			"SetInfoLink": "Socraigh Nasc le faisn\u00e9is bhreise",
 			"ChooseAvailability": "Roghnaigh Seirbh\u00eds at\u00e1 ar F\u00e1il",
@@ -271,6 +352,8 @@
 		"UserAlreadyCheckedIn": "Bh\u00ed {{1}} cl\u00e1raithe isteach cheana f\u00e9in ag {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "D'athraigh na sonra\u00ed: {{{stream.fields.title}}}",
+		"ItemRemoved": "Baineadh \"{{{call 'message.getInstruction' 'item'}}}\" den liosta le haghaidh {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Gn\u00edomha\u00edocht imeachta i {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Athra\u00edodh na rialacha athfhillteacha le haghaidh imeacht {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "bainistigh do sh\u00ednti\u00fais r\u00edomhphoist",

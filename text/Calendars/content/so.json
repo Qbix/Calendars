@@ -46,10 +46,88 @@
         "Sat": "Sabti"
     },
     "event": {
+    	"edit": {
+    		"Edit": "Wax ka beddel",
+    		"Save": "Keydi",
+    		"Cancel": "Jooji",
+    		"Change": "Beddel",
+    		"ConfirmTitle": "Martida ma la ogeysiiyaa?",
+    		"Confirm": "Tani waxay ogeysiin doontaa {{count}} qof.",
+    		"ConfirmOne": "Tani waxay ogeysiin doontaa 1 qof.",
+    		"Locked": "Martigeliyuhu wuxuu ballanqaaday inaan tan la beddeli doonin: {{section}}",
+    		"BadCapacity": "Tirada ugu badan waa inay ka weyn tahay tan ugu yar, oo aanay ka yarayn {{going}} qof oo hore u imanayay.",
+    		"Start": "Waxay bilaabmaysaa",
+    		"Hours": "Saacado",
+    		"Minutes": "Daqiiqado",
+    		"Min": "Ugu yar",
+    		"Max": "Ugu badan",
+    		"Link": "Xiriiriye",
+    		"InfoLink": "Xiriiriyaha macluumaadka munaasabadda",
+    		"TicketsLink": "Xiriiriyaha tigidhka",
+    		"HostTools": "Beddel munaasabaddan",
+    		"LockMore": "Ballanqaad inaadan beddelin",
+    		"Reconfirm": "Waqtiga ama meesha ayaa isbeddelay. Weli ma imanaysaa?",
+    		"StillComing": "Haa, weli waan imanayaa",
+    		"CantCome": "Maya, ma awoodo",
+    		"sections": {
+    			"time": "Waqti",
+    			"location": "Goob",
+    			"online": "Xiriiriye khadka ah",
+    			"links": "Xiriiriyayaasha macluumaadka iyo tigidhada",
+    			"capacity": "Baaxadda kooxda",
+    			"title": "Cinwaan",
+    			"description": "Sharaxaad"
+    		}
+    	},
+    	"extensions": {
+    		"Add": "Ku dar",
+    		"Settings": "Dejinta",
+    		"TurnOff": "Dami",
+    		"TurnOffConfirm": "Ma la damiyaa? Doorashooyinka martida waa la saari doonaa, tabarucaadkana waa la celin doonaa.",
+    		"BadItems": "Qor inta u dhaxaysa 1 iyo {{max}} shay.",
+    		"BadGoal": "Geli hadaf ku qiimaysan dhibco.",
+    		"BadAmount": "Geli inta dhibcood ee aad bixinayso.",
+    		"HostCannotContribute": "Martigeliyuhu kama qaybqaadan karo ururintiisa.",
+    		"ItemGone": "Shaygaas liiska kuma jiro hadda.",
+    		"ItemTaken": "Qof kale ayaa hore u qaatay: {{item}}",
+    		"ChooseAtLeast": "Dooro ugu yaraan tiradan shay: {{count}}",
+    		"RsvpFirst": "Marka hore sheeg inaad imanayso.",
+    		"bring": {
+    			"Title": "Waxyaabaha la keenayo",
+    			"MinPerPerson": "Marti kasta waxay keentaa ugu yaraan",
+    			"AllowGuestItems": "Martidu waxay ku dari karaan shay",
+    			"Items": "Hal shay sadar kasta. Ku dar x2 si aad laba u codsato.",
+    			"Choose": "Dooro waxaad keenayso",
+    			"Note": "Noocee? (ikhtiyaari)",
+    			"AddOwn": "Wax kale oo aad keenayso",
+    			"Count": "{{claimed}} ka mid ah {{howMany}}",
+    			"Full": "Waa la qaatay"
+    		},
+    		"fundraise": {
+    			"Title": "Lacag ururin",
+    			"Goal": "Hadafka dhibcaha",
+    			"Purpose": "Maxaa loogu talagalay?",
+    			"Raised": "{{raised}} ka mid ah {{goal}} dhibcood ayaa la ururiyay",
+    			"Contribute": "Ku biiri",
+    			"Amount": "Dhibco",
+    			"Confirm": "Ma siinaysaa martigeliyaha {{amount}} dhibcood?",
+    			"Yours": "Waxaad bixisay {{amount}} dhibcood",
+    			"Balance": "Waxaad haysataa {{balance}} dhibcood"
+    		}
+    	},
         "preview": {
             "EventComposerDialogTitle": "Qorshee Dhacdo Cusub"
         },
         "tool": {
+        	"rsvpMessage": {
+        		"Continue": "Sii wad",
+        		"Title": "Fariintaada",
+        		"Prompt": "Maxaad keenaysaa? Ama fariin uga tag kuwa kale.",
+        		"Placeholder": "tusaale: Waxaan keeni doonaa macmacaan",
+        		"Save": "Keydi",
+        		"Add": "Ku dar fariin",
+        		"Edit": "Wax ka beddel"
+        	},
             "HostedBy": "Waxaa marti galiyay {{name}}",
             "Name": "Magaca",
             "AreYouIn": "Ma ku jirtaa?",
@@ -127,6 +205,9 @@
             "WebRTCEnded": "Teleconference ayaa dhamaaday"
         },
         "composer": {
+        	"Locks": "Ka hortag beddelka goobaha",
+        	"Addons": "Dheeraad",
+        	"AskRsvpMessage": "Weydiiso fariin marka dadku ka jawaabaan",
             "SetLocation": "Deji goobtayda",
             "SetInfoLink": "Deji isku xidhka macluumaad dheeri ah",
             "ChooseAvailability": "Dooro adeegga la heli karo",
@@ -252,6 +333,8 @@
         "confirmNo": "Maya"
     },
     "notifications": {
+    	"EventChanged": "Faahfaahinta ayaa isbeddelay: {{{stream.fields.title}}}",
+    	"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" waa laga saaray liiska {{{call 'message.getInstruction' 'eventTitle'}}}",
         "EventActivityIn": "Dhaqdhaqaaqa dhacdada {{{stream.fields.title}}}",
         "RecurringRulesChanged": "Xeerarka soo noqnoqda ayaa isbedelay dhacdada {{{call 'message.getInstruction' 'eventTitle'}}}",
         "ManageEmailSubscriptions": "maamul isdiiwaangelintaada iimaylka",

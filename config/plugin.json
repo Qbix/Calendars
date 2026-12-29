@@ -2,7 +2,7 @@
 	"Q": {
 		"pluginInfo": {
 			"Calendars": {
-				"version": "0.5.6",
+				"version": "0.5.7",
 				"compatible": "0.1",
 				"requires": {
 					"Users": "1.0",
@@ -18,6 +18,7 @@
 			"Q/responseExtras": ["Calendars/before/Q_responseExtras"],
 			"Q/sessionExtras": ["Calendars/before/Q_sessionExtras"],
 			"Streams/close/Assets/service": ["Calendars/before/Streams_close_Assets_service"],
+			"Streams/Stream/save/Calendars/event": ["Calendars/before/Streams_Stream_save_Calendars_event"],
 			"Streams/close/Calendars/event": ["Calendars/before/Streams_close_Calendars_event"],
 			"Db/Row/Streams_Participant/save": ["Calendars/before/Streams_Participant"]
 		},
@@ -162,6 +163,24 @@
 					"adminLevel": 20
 				}
 			},
+			"Calendars/bring": {
+				"create": false,
+				"close": false,
+				"edit": false,
+				"defaults": {"title": "Things to bring", "icon": "default", "readLevel": 0, "writeLevel": 0, "adminLevel": 0}
+			},
+			"Calendars/bring/item": {
+				"create": false,
+				"close": false,
+				"edit": false,
+				"defaults": {"title": "Item", "icon": "default", "readLevel": 0, "writeLevel": 0, "adminLevel": 0}
+			},
+			"Calendars/fundraise": {
+				"create": false,
+				"close": false,
+				"edit": false,
+				"defaults": {"title": "Fundraiser", "icon": "default", "readLevel": 0, "writeLevel": 0, "adminLevel": 0}
+			},
 			"Calendars/event": {
 				"emoji": "🕒",
 				"defaults": {
@@ -179,10 +198,26 @@
 						"post": true
 					},
 					"Calendars/going": {
+						"skipAuthor": true,
 						"subject": ["Calendars/content", ["notifications", "EventActivityIn"]]
 					},
 					"Calendars/checkin": {
 						"post": false
+					},
+					"Calendars/event/changed": {
+						"post": false,
+						"skipAuthor": true,
+						"subject": "{{{call \"message.subject\" language avatar}}}"
+					},
+					"Calendars/event/cancelled": {
+						"post": false,
+						"skipAuthor": true,
+						"subject": "{{{call \"message.subject\" language avatar}}}"
+					},
+					"Calendars/bring/claimed": {
+						"post": false,
+						"skipAuthor": true,
+						"subject": "{{{call \"message.subject\" language avatar}}}"
 					},
 					"Calendars/event/webrtc/started": {
 						"post": false
@@ -202,8 +237,7 @@
 					"filter": {
 						"messages": {
 							"Calendars/going": {
-								"instructions": {"going": "yes"},
-								"participant": {"going": "maybe"}
+								"instructions": {"going": "yes"}
 							}
 						},
 						"notifications": 0
@@ -280,6 +314,10 @@
 				"messages": {
 					"Calendars/reminder": {
 						"subject": ["Calendars/content", ["notifications", "Calendars/reminder"]]
+					},
+					"Calendars/bring/removed": {
+						"post": false,
+						"subject": "{{{call \"message.subject\" language avatar}}}"
 					}
 				}
 			}
@@ -327,6 +365,10 @@
 			"teleconference": true
 		},
 		"event": {
+			"extensions": {
+				"Calendars/bring": {"class": "Calendars_Bring", "tool": "Calendars/event/bring"},
+				"Calendars/fundraise": {"class": "Calendars_Fundraise", "tool": "Calendars/event/fundraise"}
+			},
 			"hideIfNoParticipants": false,
 			"hideLocationIfNotPaid": true,
 			"templateStyle": "classic", /* can be "classic", "tall", "square" */

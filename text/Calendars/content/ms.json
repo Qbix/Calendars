@@ -46,6 +46,75 @@
 		"Sat": "Sabtu"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Sunting",
+			"Save": "Simpan",
+			"Cancel": "Batal",
+			"Change": "Tukar",
+			"ConfirmTitle": "Maklumkan tetamu?",
+			"Confirm": "Ini akan memaklumkan {{count}} orang.",
+			"ConfirmOne": "Ini akan memaklumkan 1 orang.",
+			"Locked": "Tuan rumah berjanji ini tidak akan berubah: {{section}}",
+			"BadCapacity": "Maksimum mesti lebih besar daripada minimum, dan sekurang-kurangnya {{going}} orang yang sudah akan hadir.",
+			"Start": "Mula",
+			"Hours": "Jam",
+			"Minutes": "Minit",
+			"Min": "Minimum",
+			"Max": "Maksimum",
+			"Link": "Pautan",
+			"InfoLink": "Pautan maklumat acara",
+			"TicketsLink": "Pautan tiket",
+			"HostTools": "Ubah acara ini",
+			"LockMore": "Janji tidak akan diubah",
+			"Reconfirm": "Masa atau tempat telah berubah. Adakah anda masih akan datang?",
+			"StillComing": "Ya, masih datang",
+			"CantCome": "Tidak, saya tidak dapat",
+			"sections": {
+				"time": "Masa",
+				"location": "Lokasi",
+				"online": "Pautan dalam talian",
+				"links": "Pautan maklumat dan tiket",
+				"capacity": "Saiz kumpulan",
+				"title": "Tajuk",
+				"description": "Keterangan"
+			}
+		},
+		"extensions": {
+			"Add": "Tambah",
+			"Settings": "Tetapan",
+			"TurnOff": "Matikan",
+			"TurnOffConfirm": "Matikan ini? Pilihan tetamu akan dibuang dan sumbangan dipulangkan.",
+			"BadItems": "Senaraikan antara 1 hingga {{max}} item.",
+			"BadGoal": "Masukkan sasaran dalam kredit.",
+			"BadAmount": "Masukkan jumlah kredit untuk diberi.",
+			"HostCannotContribute": "Tuan rumah tidak boleh menyumbang kepada kutipannya sendiri.",
+			"ItemGone": "Item itu tiada lagi dalam senarai.",
+			"ItemTaken": "Orang lain sudah mengambilnya: {{item}}",
+			"ChooseAtLeast": "Pilih sekurang-kurangnya sebanyak ini: {{count}}",
+			"RsvpFirst": "Sahkan kehadiran anda dahulu.",
+			"bring": {
+				"Title": "Barang untuk dibawa",
+				"MinPerPerson": "Setiap tetamu membawa sekurang-kurangnya",
+				"AllowGuestItems": "Tetamu boleh menambah item",
+				"Items": "Satu item setiap baris. Tambah x2 untuk minta dua.",
+				"Choose": "Pilih apa yang anda akan bawa",
+				"Note": "Jenis apa? (pilihan)",
+				"AddOwn": "Benda lain yang anda akan bawa",
+				"Count": "{{claimed}} daripada {{howMany}}",
+				"Full": "Sudah diambil"
+			},
+			"fundraise": {
+				"Title": "Kutipan dana",
+				"Goal": "Sasaran dalam kredit",
+				"Purpose": "Untuk apa?",
+				"Raised": "{{raised}} daripada {{goal}} kredit dikumpul",
+				"Contribute": "Sumbang",
+				"Amount": "Kredit",
+				"Confirm": "Beri {{amount}} kredit kepada tuan rumah?",
+				"Yours": "Anda memberi {{amount}} kredit",
+				"Balance": "Anda ada {{balance}} kredit"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Rancang Acara Baharu"
 		},
@@ -140,10 +209,22 @@
 			"updateTeleconference": "Kemas Kini Telepersidangan",
 			"CancelRequest": "Batalkan Permintaan",
 			"Join": "Sertai",
+			"rsvpMessage": {
+				"Continue": "teruskan",
+				"Title": "Mesej anda",
+				"Prompt": "Apa yang anda bawa? Atau tinggalkan nota untuk yang lain.",
+				"Placeholder": "cth. Saya akan bawa pencuci mulut",
+				"Save": "Simpan",
+				"Add": "Tambah mesej",
+				"Edit": "Sunting"
+			},
 			"Close": "Tutup",
 			"NotGoing": "Tidak Akan Pergi"
 		},
 		"composer": {
+			"Locks": "Halang perubahan medan",
+			"Addons": "Tambahan",
+			"AskRsvpMessage": "Minta mesej apabila orang mengesahkan kehadiran",
 			"SetLocation": "Tetapkan Lokasi Saya",
 			"SetInfoLink": "Tetapkan Pautan kepada maklumat tambahan",
 			"ChooseAvailability": "Pilih Perkhidmatan Tersedia",
@@ -271,6 +352,8 @@
 		"UserAlreadyCheckedIn": "{{1}} sudah didaftar masuk oleh {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "Butiran berubah: {{{stream.fields.title}}}",
+		"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" telah dibuang daripada senarai {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Aktiviti acara dalam {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Peraturan berulang ditukar untuk acara {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "menguruskan langganan e-mel anda",

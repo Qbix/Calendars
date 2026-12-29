@@ -46,6 +46,75 @@
 		"Sat": "\ud1a0\uc694\uc77c"
 	},
 	"event": {
+		"edit": {
+			"Edit": "\ud3b8\uc9d1",
+			"Save": "\uc800\uc7a5",
+			"Cancel": "\ucde8\uc18c",
+			"Change": "\ubcc0\uacbd",
+			"ConfirmTitle": "\uac8c\uc2a4\ud2b8\uc5d0\uac8c \uc54c\ub9b4\uae4c\uc694?",
+			"Confirm": "{{count}}\uba85\uc5d0\uac8c \uc54c\ub9bc\uc774 \uac11\ub2c8\ub2e4.",
+			"ConfirmOne": "1\uba85\uc5d0\uac8c \uc54c\ub9bc\uc774 \uac11\ub2c8\ub2e4.",
+			"Locked": "\uc8fc\ucd5c\uc790\uac00 \ubcc0\uacbd\ud558\uc9c0 \uc54a\uaca0\ub2e4\uace0 \uc57d\uc18d\ud55c \ud56d\ubaa9\uc785\ub2c8\ub2e4: {{section}}",
+			"BadCapacity": "\ucd5c\ub300 \uc778\uc6d0\uc740 \ucd5c\uc18c \uc778\uc6d0\ubcf4\ub2e4 \ud06c\uace0, \uc774\ubbf8 \ucc38\uc11d\ud558\ub294 {{going}}\uba85 \uc774\uc0c1\uc774\uc5b4\uc57c \ud569\ub2c8\ub2e4.",
+			"Start": "\uc2dc\uc791",
+			"Hours": "\uc2dc\uac04",
+			"Minutes": "\ubd84",
+			"Min": "\ucd5c\uc18c",
+			"Max": "\ucd5c\ub300",
+			"Link": "\ub9c1\ud06c",
+			"InfoLink": "\ud589\uc0ac \uc815\ubcf4 \ub9c1\ud06c",
+			"TicketsLink": "\ud2f0\ucf13 \ub9c1\ud06c",
+			"HostTools": "\uc774 \ud589\uc0ac \ubcc0\uacbd",
+			"LockMore": "\ubcc0\uacbd\ud558\uc9c0 \uc54a\uae30\ub85c \uc57d\uc18d",
+			"Reconfirm": "\uc2dc\uac04 \ub610\ub294 \uc7a5\uc18c\uac00 \ubc14\ub00c\uc5c8\uc2b5\ub2c8\ub2e4. \uadf8\ub798\ub3c4 \uc624\uc2dc\ub098\uc694?",
+			"StillComing": "\ub124, \uac08\uac8c\uc694",
+			"CantCome": "\uc544\ub2c8\uc694, \ubabb \uac00\uc694",
+			"sections": {
+				"time": "\uc2dc\uac04",
+				"location": "\uc7a5\uc18c",
+				"online": "\uc628\ub77c\uc778 \ub9c1\ud06c",
+				"links": "\uc815\ubcf4 \ubc0f \ud2f0\ucf13 \ub9c1\ud06c",
+				"capacity": "\uc778\uc6d0",
+				"title": "\uc81c\ubaa9",
+				"description": "\uc124\uba85"
+			}
+		},
+		"extensions": {
+			"Add": "\ucd94\uac00",
+			"Settings": "\uc124\uc815",
+			"TurnOff": "\ub044\uae30",
+			"TurnOffConfirm": "\ub04c\uae4c\uc694? \uac8c\uc2a4\ud2b8\uc758 \uc120\ud0dd\uc740 \uc0ad\uc81c\ub418\uace0 \ud6c4\uc6d0\uae08\uc740 \ubc18\ud658\ub429\ub2c8\ub2e4.",
+			"BadItems": "1\uac1c\uc5d0\uc11c {{max}}\uac1c \uc0ac\uc774\uc758 \ud56d\ubaa9\uc744 \uc785\ub825\ud558\uc138\uc694.",
+			"BadGoal": "\ubaa9\ud45c \ud06c\ub808\ub527\uc744 \uc785\ub825\ud558\uc138\uc694.",
+			"BadAmount": "\uc904 \ud06c\ub808\ub527 \uc218\ub97c \uc785\ub825\ud558\uc138\uc694.",
+			"HostCannotContribute": "\uc8fc\ucd5c\uc790\ub294 \uc790\uc2e0\uc758 \ubaa8\uae08\uc5d0 \ud6c4\uc6d0\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4.",
+			"ItemGone": "\uadf8 \ud56d\ubaa9\uc740 \ub354 \uc774\uc0c1 \ubaa9\ub85d\uc5d0 \uc5c6\uc2b5\ub2c8\ub2e4.",
+			"ItemTaken": "\ub2e4\ub978 \uc0ac\ub78c\uc774 \uc774\ubbf8 \ub9e1\uc558\uc2b5\ub2c8\ub2e4: {{item}}",
+			"ChooseAtLeast": "\ucd5c\uc18c \uc774 \uac1c\uc218\ub9cc\ud07c \uace0\ub974\uc138\uc694: {{count}}",
+			"RsvpFirst": "\uba3c\uc800 \ucc38\uc11d \uc5ec\ubd80\ub97c \uc54c\ub824 \uc8fc\uc138\uc694.",
+			"bring": {
+				"Title": "\uac00\uc838\uc62c \uac83",
+				"MinPerPerson": "\uac8c\uc2a4\ud2b8\ub2f9 \ucd5c\uc18c \uac1c\uc218",
+				"AllowGuestItems": "\uac8c\uc2a4\ud2b8\uac00 \ud56d\ubaa9\uc744 \ucd94\uac00\ud560 \uc218 \uc788\uc74c",
+				"Items": "\ud55c \uc904\uc5d0 \ud56d\ubaa9 \ud558\ub098. \ub450 \uac1c\uac00 \ud544\uc694\ud558\uba74 x2\ub97c \ubd99\uc774\uc138\uc694.",
+				"Choose": "\uac00\uc838\uc62c \uac83 \uace0\ub974\uae30",
+				"Note": "\uc5b4\ub5a4 \uc885\ub958\uc778\uac00\uc694? (\uc120\ud0dd)",
+				"AddOwn": "\uadf8 \ubc16\uc5d0 \uac00\uc838\uc62c \uac83",
+				"Count": "{{howMany}}\uac1c \uc911 {{claimed}}\uac1c",
+				"Full": "\ub9c8\uac10"
+			},
+			"fundraise": {
+				"Title": "\ubaa8\uae08",
+				"Goal": "\ubaa9\ud45c \ud06c\ub808\ub527",
+				"Purpose": "\ubb34\uc5c7\uc744 \uc704\ud55c \ubaa8\uae08\uc778\uac00\uc694?",
+				"Raised": "{{goal}} \ud06c\ub808\ub527 \uc911 {{raised}} \ubaa8\uae08\ub428",
+				"Contribute": "\ud6c4\uc6d0\ud558\uae30",
+				"Amount": "\ud06c\ub808\ub527",
+				"Confirm": "\uc8fc\ucd5c\uc790\uc5d0\uac8c {{amount}} \ud06c\ub808\ub527\uc744 \uc904\uae4c\uc694?",
+				"Yours": "{{amount}} \ud06c\ub808\ub527\uc744 \uc8fc\uc168\uc2b5\ub2c8\ub2e4",
+				"Balance": "\ubcf4\uc720 \ud06c\ub808\ub527: {{balance}}"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "\uc0c8\ub85c\uc6b4 \uc774\ubca4\ud2b8 \uacc4\ud68d"
 		},
@@ -140,10 +209,22 @@
 			"updateTeleconference": "\uc5c5\ub370\uc774\ud2b8 \uc804\ud654 \ud68c\uc758",
 			"CancelRequest": "\ucde8\uc18c \uc694\uccad",
 			"Join": "\uac00\uc785\ud558\ub2e4",
+			"rsvpMessage": {
+				"Continue": "계속하다",
+				"Title": "\uba54\uc2dc\uc9c0",
+				"Prompt": "\ubb34\uc5c7\uc744 \uac00\uc838\uc624\uc2dc\ub098\uc694? \ub2e4\ub978 \uc0ac\ub78c\uc5d0\uac8c \uba54\ubaa8\ub97c \ub0a8\uaca8\ub3c4 \ub429\ub2c8\ub2e4.",
+				"Placeholder": "\uc608: \ub514\uc800\ud2b8\ub97c \uac00\uc838\uac08\uac8c\uc694",
+				"Save": "\uc800\uc7a5",
+				"Add": "\uba54\uc2dc\uc9c0 \ucd94\uac00",
+				"Edit": "\ud3b8\uc9d1"
+			},
 			"Close": "\ub2eb\ub2e4",
 			"NotGoing": "\uc548 \uac08 \uac70\uc608\uc694"
 		},
 		"composer": {
+			"Locks": "\ud56d\ubaa9 \ubcc0\uacbd \uae08\uc9c0",
+			"Addons": "\ubd80\uac00 \uae30\ub2a5",
+			"AskRsvpMessage": "\ucc38\uc11d \uc751\ub2f5 \uc2dc \uba54\uc2dc\uc9c0 \uc694\uccad",
 			"SetLocation": "\ub0b4 \uc704\uce58 \uc124\uc815",
 			"SetInfoLink": "\ucd94\uac00 \uc815\ubcf4\uc5d0 \ub300\ud55c \ub9c1\ud06c \uc124\uc815",
 			"ChooseAvailability": "\uc0ac\uc6a9 \uac00\ub2a5\ud55c \uc11c\ube44\uc2a4 \uc120\ud0dd",
@@ -271,6 +352,8 @@
 		"UserAlreadyCheckedIn": "{{2}} \uba85\uc774 \uc774\ubbf8 {{1}} \uc744 \uccb4\ud06c\uc778\ud588\uc2b5\ub2c8\ub2e4!"
 	},
 	"notifications": {
+		"EventChanged": "\uc138\ubd80 \uc815\ubcf4 \ubcc0\uacbd: {{{stream.fields.title}}}",
+		"ItemRemoved": "\"{{{call 'message.getInstruction' 'item'}}}\" \ud56d\ubaa9\uc774 {{{call 'message.getInstruction' 'eventTitle'}}} \ubaa9\ub85d\uc5d0\uc11c \uc0ad\uc81c\ub418\uc5c8\uc2b5\ub2c8\ub2e4",
 		"EventActivityIn": "{{{stream.fields.title}}}\uc758 \uc774\ubca4\ud2b8 \ud65c\ub3d9",
 		"RecurringRulesChanged": "\uc774\ubca4\ud2b8 {{{call 'message.getInstruction' 'eventTitle'}}}\uc5d0 \ub300\ud55c \ubc18\ubcf5 \uaddc\uce59\uc774 \ubcc0\uacbd\ub428",
 		"ManageEmailSubscriptions": "\uc774\uba54\uc77c \uad6c\ub3c5 \uad00\ub9ac",

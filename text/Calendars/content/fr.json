@@ -46,6 +46,75 @@
 		"Sat": "samedi"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Modifier",
+			"Save": "Enregistrer",
+			"Cancel": "Annuler",
+			"Change": "Changer",
+			"ConfirmTitle": "Pr\u00e9venir les invit\u00e9s ?",
+			"Confirm": "Cela pr\u00e9viendra {{count}} personnes.",
+			"ConfirmOne": "Cela pr\u00e9viendra 1 personne.",
+			"Locked": "L'h\u00f4te a promis que ceci ne changera pas : {{section}}",
+			"BadCapacity": "Le maximum doit d\u00e9passer le minimum et couvrir au moins les {{going}} personnes d\u00e9j\u00e0 inscrites.",
+			"Start": "D\u00e9but",
+			"Hours": "Heures",
+			"Minutes": "Minutes",
+			"Min": "Minimum",
+			"Max": "Maximum",
+			"Link": "Lien",
+			"InfoLink": "Lien d'information sur l'\u00e9v\u00e9nement",
+			"TicketsLink": "Lien vers les billets",
+			"HostTools": "Modifier cet \u00e9v\u00e9nement",
+			"LockMore": "Promettre de ne pas changer",
+			"Reconfirm": "L'heure ou le lieu a chang\u00e9. Vous venez toujours ?",
+			"StillComing": "Oui, je viens toujours",
+			"CantCome": "Non, je ne peux pas",
+			"sections": {
+				"time": "Horaire",
+				"location": "Lieu",
+				"online": "Lien en ligne",
+				"links": "Liens d'information et de billets",
+				"capacity": "Taille du groupe",
+				"title": "Titre",
+				"description": "Description"
+			}
+		},
+		"extensions": {
+			"Add": "Ajouter",
+			"Settings": "R\u00e9glages",
+			"TurnOff": "D\u00e9sactiver",
+			"TurnOffConfirm": "D\u00e9sactiver ? Les choix des invit\u00e9s seront supprim\u00e9s et les contributions rembours\u00e9es.",
+			"BadItems": "Indiquez entre 1 et {{max}} articles.",
+			"BadGoal": "Saisissez un objectif en cr\u00e9dits.",
+			"BadAmount": "Saisissez le nombre de cr\u00e9dits \u00e0 donner.",
+			"HostCannotContribute": "L'h\u00f4te ne peut pas contribuer \u00e0 sa propre collecte.",
+			"ItemGone": "Cet article n'est plus sur la liste.",
+			"ItemTaken": "Quelqu'un d'autre a d\u00e9j\u00e0 pris : {{item}}",
+			"ChooseAtLeast": "Choisissez au moins ce nombre d'articles : {{count}}",
+			"RsvpFirst": "Indiquez d'abord que vous venez.",
+			"bring": {
+				"Title": "Choses \u00e0 apporter",
+				"MinPerPerson": "Chaque invit\u00e9 apporte au moins",
+				"AllowGuestItems": "Les invit\u00e9s peuvent ajouter des articles",
+				"Items": "Un article par ligne. Ajoutez x2 pour en demander deux.",
+				"Choose": "Choisissez ce que vous apporterez",
+				"Note": "Quelle sorte ? (facultatif)",
+				"AddOwn": "Autre chose que vous apporterez",
+				"Count": "{{claimed}} sur {{howMany}}",
+				"Full": "Pris"
+			},
+			"fundraise": {
+				"Title": "Collecte de fonds",
+				"Goal": "Objectif en cr\u00e9dits",
+				"Purpose": "C'est pour quoi ?",
+				"Raised": "{{raised}} cr\u00e9dits collect\u00e9s sur {{goal}}",
+				"Contribute": "Contribuer",
+				"Amount": "Cr\u00e9dits",
+				"Confirm": "Donner {{amount}} cr\u00e9dits \u00e0 l'h\u00f4te ?",
+				"Yours": "Vous avez donn\u00e9 {{amount}} cr\u00e9dits",
+				"Balance": "Vous avez {{balance}} cr\u00e9dits"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Planifier un nouvel \u00e9v\u00e9nement"
 		},
@@ -140,10 +209,22 @@
 			"updateTeleconference": "T\u00e9l\u00e9conf\u00e9rence de mise \u00e0 jour",
 			"CancelRequest": "Demande d&#39;annulation",
 			"Join": "Rejoindre",
+			"rsvpMessage": {
+				"Continue": "Continuez",
+				"Title": "Votre message",
+				"Prompt": "Qu'apportez-vous ? Ou laissez un mot aux autres.",
+				"Placeholder": "p. ex. J'apporte le dessert",
+				"Save": "Enregistrer",
+				"Add": "Ajouter un message",
+				"Edit": "Modifier"
+			},
 			"Close": "Fermer",
 			"NotGoing": "Je n&#39;y vais pas"
 		},
 		"composer": {
+			"Locks": "Emp\u00eacher la modification de champs",
+			"Addons": "Modules",
+			"AskRsvpMessage": "Demander un message aux participants quand ils r\u00e9pondent",
 			"SetLocation": "D\u00e9finir ma position",
 			"SetInfoLink": "D\u00e9finir le lien vers des informations suppl\u00e9mentaires",
 			"ChooseAvailability": "Choisissez le service disponible",
@@ -271,6 +352,8 @@
 		"UserAlreadyCheckedIn": "{{1}} avaient d\u00e9j\u00e0 \u00e9t\u00e9 enregistr\u00e9es avant {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "D\u00e9tails modifi\u00e9s : {{{stream.fields.title}}}",
+		"ItemRemoved": "\u00ab {{{call 'message.getInstruction' 'item'}}} \u00bb a \u00e9t\u00e9 retir\u00e9 de la liste pour {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Activit\u00e9 \u00e9v\u00e9nementielle dans {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Les r\u00e8gles r\u00e9currentes ont \u00e9t\u00e9 modifi\u00e9es pour l&#39;\u00e9v\u00e9nement {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "g\u00e9rer vos abonnements aux e-mails",

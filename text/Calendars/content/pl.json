@@ -46,6 +46,75 @@
 		"Sat": "sobota"
 	},
 	"event": {
+		"edit": {
+			"Edit": "Edytuj",
+			"Save": "Zapisz",
+			"Cancel": "Anuluj",
+			"Change": "Zmie\u0144",
+			"ConfirmTitle": "Powiadomi\u0107 go\u015bci?",
+			"Confirm": "Powiadomimy osoby: {{count}}.",
+			"ConfirmOne": "Powiadomimy 1 osob\u0119.",
+			"Locked": "Gospodarz obieca\u0142, \u017ce to si\u0119 nie zmieni: {{section}}",
+			"BadCapacity": "Maksimum musi by\u0107 wi\u0119ksze ni\u017c minimum i obejmowa\u0107 co najmniej {{going}} ju\u017c zapisanych os\u00f3b.",
+			"Start": "Pocz\u0105tek",
+			"Hours": "Godziny",
+			"Minutes": "Minuty",
+			"Min": "Minimum",
+			"Max": "Maksimum",
+			"Link": "Link",
+			"InfoLink": "Link z informacjami o wydarzeniu",
+			"TicketsLink": "Link do bilet\u00f3w",
+			"HostTools": "Zmie\u0144 to wydarzenie",
+			"LockMore": "Obiecaj, \u017ce si\u0119 nie zmieni",
+			"Reconfirm": "Zmieni\u0142 si\u0119 czas lub miejsce. Nadal przyjdziesz?",
+			"StillComing": "Tak, przyjd\u0119",
+			"CantCome": "Nie mog\u0119",
+			"sections": {
+				"time": "Czas",
+				"location": "Miejsce",
+				"online": "Link online",
+				"links": "Linki do informacji i bilet\u00f3w",
+				"capacity": "Wielko\u015b\u0107 grupy",
+				"title": "Tytu\u0142",
+				"description": "Opis"
+			}
+		},
+		"extensions": {
+			"Add": "Dodaj",
+			"Settings": "Ustawienia",
+			"TurnOff": "Wy\u0142\u0105cz",
+			"TurnOffConfirm": "Wy\u0142\u0105czy\u0107? Wybory go\u015bci zostan\u0105 usuni\u0119te, a wp\u0142aty zwr\u00f3cone.",
+			"BadItems": "Podaj od 1 do {{max}} rzeczy.",
+			"BadGoal": "Wpisz cel w kredytach.",
+			"BadAmount": "Wpisz, ile kredyt\u00f3w chcesz da\u0107.",
+			"HostCannotContribute": "Gospodarz nie mo\u017ce wp\u0142aca\u0107 na w\u0142asn\u0105 zbi\u00f3rk\u0119.",
+			"ItemGone": "Tej pozycji nie ma ju\u017c na li\u015bcie.",
+			"ItemTaken": "Kto\u015b inny ju\u017c to wzi\u0105\u0142: {{item}}",
+			"ChooseAtLeast": "Wybierz co najmniej tyle rzeczy: {{count}}",
+			"RsvpFirst": "Najpierw potwierd\u017a udzia\u0142.",
+			"bring": {
+				"Title": "Co przynie\u015b\u0107",
+				"MinPerPerson": "Ka\u017cdy go\u015b\u0107 przynosi co najmniej",
+				"AllowGuestItems": "Go\u015bcie mog\u0105 dodawa\u0107 pozycje",
+				"Items": "Jedna rzecz w wierszu. Dodaj x2, aby poprosi\u0107 o dwie.",
+				"Choose": "Wybierz, co przyniesiesz",
+				"Note": "Jaki rodzaj? (opcjonalnie)",
+				"AddOwn": "Co\u015b jeszcze, co przyniesiesz",
+				"Count": "{{claimed}} z {{howMany}}",
+				"Full": "Zaj\u0119te"
+			},
+			"fundraise": {
+				"Title": "Zbi\u00f3rka",
+				"Goal": "Cel w kredytach",
+				"Purpose": "Na co?",
+				"Raised": "Zebrano {{raised}} z {{goal}} kredyt\u00f3w",
+				"Contribute": "Wp\u0142a\u0107",
+				"Amount": "Kredyty",
+				"Confirm": "Przekaza\u0107 gospodarzowi {{amount}} kredyt\u00f3w?",
+				"Yours": "Twoja wp\u0142ata w kredytach: {{amount}}",
+				"Balance": "Masz kredyt\u00f3w: {{balance}}"
+			}
+		},
 		"preview": {
 			"EventComposerDialogTitle": "Zaplanuj nowe wydarzenie"
 		},
@@ -140,10 +209,22 @@
 			"updateTeleconference": "Aktualizacja telekonferencji",
 			"CancelRequest": "Anuluj \u017c\u0105danie",
 			"Join": "Do\u0142\u0105czy\u0107",
+			"rsvpMessage": {
+				"Continue": "Kontyntynuj",
+				"Title": "Twoja wiadomo\u015b\u0107",
+				"Prompt": "Co przyniesiesz? Albo zostaw notatk\u0119 dla innych.",
+				"Placeholder": "np. przynios\u0119 deser",
+				"Save": "Zapisz",
+				"Add": "Dodaj wiadomo\u015b\u0107",
+				"Edit": "Edytuj"
+			},
 			"Close": "Zamkn\u0105\u0107",
 			"NotGoing": "Nie id\u0119"
 		},
 		"composer": {
+			"Locks": "Zablokuj zmiany p\u00f3l",
+			"Addons": "Dodatki",
+			"AskRsvpMessage": "Pro\u015b o wiadomo\u015b\u0107 przy potwierdzaniu udzia\u0142u",
 			"SetLocation": "Ustaw moj\u0105 lokalizacj\u0119",
 			"SetInfoLink": "Ustaw \u0142\u0105cze do dodatkowych informacji",
 			"ChooseAvailability": "Wybierz dost\u0119pn\u0105 us\u0142ug\u0119",
@@ -271,6 +352,8 @@
 		"UserAlreadyCheckedIn": "{{1}} zosta\u0142o ju\u017c zameldowanych przez {{2}} !"
 	},
 	"notifications": {
+		"EventChanged": "Zmieniono szczeg\u00f3\u0142y: {{{stream.fields.title}}}",
+		"ItemRemoved": "\u201e{{{call 'message.getInstruction' 'item'}}}\u201d usuni\u0119to z listy dla {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"EventActivityIn": "Aktywno\u015b\u0107 wydarzenia w {{{stream.fields.title}}}",
 		"RecurringRulesChanged": "Zmieniono regu\u0142y cykliczne dla wydarzenia {{{call 'message.getInstruction' 'eventTitle'}}}",
 		"ManageEmailSubscriptions": "zarz\u0105dzaj swoimi subskrypcjami e-mail",
