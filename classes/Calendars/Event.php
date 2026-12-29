@@ -992,6 +992,7 @@ class Calendars_Event extends Base_Calendars_Event
         // check if $userId already have extra going===$going do nothing
         $getGoing = self::getGoing($stream, $userId, true);
         if ($getGoing['going'] === $going) {
+            self::repairRole($getGoing['participant'], $going);
             return $_return($getGoing['participant']);
         }
 
@@ -1068,6 +1069,8 @@ class Calendars_Event extends Base_Calendars_Event
 					if ($p->getExtra('going') === 'yes') {
 						if ($p->userId == $userId) {
 							// this user already participated
+							self::repairRole($p, $going);
+
 							// relate participants
 							self::relateParticipants($userId, $stream, $relatedParticipants);
 
@@ -1323,6 +1326,23 @@ class Calendars_Event extends Base_Calendars_Event
 
 	const RSVP_MESSAGE_MAX_LENGTH = 100;
 	const RSVP_MESSAGE_MAX_BYTES = 610;
+
+    /**
+     * Give back the role that goes with an answer, if the participant lost it.
+     * The role is what carries permissions on the event.
+     * @method repairRole
+     * @static
+     * @protected
+     * @param {Streams_Participant} $participant
+     * @param {string} $going
+     */
+    protected static function repairRole($participant, $going) {
+        $roles = array('yes' => 'registered', 'maybe' => 'requested');
+        if ($participant and isset($roles[$going])
+        and !$participant->testRoles($roles[$going])) {
+            self::grantRoles($participant, $roles[$going], true);
+        }
+    }
 
     /**
      * Grant roles to Calendars/event participants. Some roles can be grouped. Grouped roles excludes siblings.
