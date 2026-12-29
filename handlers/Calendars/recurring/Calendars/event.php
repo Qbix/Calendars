@@ -95,14 +95,24 @@ function Calendars_recurring_Calendars_event($params) {
 		$interestsTitles[] = Q::ifset($interest, 'title', null);
 	}
 
+	// The event keeps its labels as a list; Calendars_Event::create takes them tab-separated
+	$labels = $eventStream->getAttribute("labels");
+	if (is_array($labels)) {
+		$labels = implode("\t", $labels);
+	}
+
 	// create event
 	$fields = array(
 		"interestTitle" => $interestsTitles,
+		"eventTitle" => $eventStream->title,
+		"description" => $eventStream->content,
+		"teleconference" => $eventStream->getAttribute("teleconference"),
+		"eventUrl" => $eventStream->getAttribute("eventUrl"),
 		"placeId" => $placeId,
 		"areaSelected" => $areaSelected,
 		"startTime" => $newStartTime,
 		"timezoneName" => $timezoneName,
-		"labels" => $eventStream->getAttribute("labels"),
+		"labels" => $labels,
 		"asUserId" => $eventStream->publisherId,
 		"communityId" => $eventStream->getAttribute("communityId"),
 		"publisherId" => $eventStream->publisherId,
