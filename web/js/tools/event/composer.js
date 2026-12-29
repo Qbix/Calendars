@@ -237,9 +237,16 @@ Q.Tool.define("Calendars/event/composer", function(options) {
 		}
 
 		tool.$composer = tool.$('.Calendars_event_composer').plugin('Q/placeholders');
-		tool.$composer.children().not(':first-child').css({
-			'opacity': 0.2,
-			'pointer-events': 'none'
+		tool.$composer.children().not(':first-child').each(function () {
+			_setWaiting($(this), true);
+			$(this).css('opacity', 0.2);
+		});
+		// tapping something which isn't ready yet shows what to fill in first
+		$toolElement.off('click.Calendars_waiting')
+		.on('click.Calendars_waiting', '.Calendars_step_cover', function (event) {
+			event.preventDefault();
+			event.stopPropagation();
+			tool.pointToMissing();
 		});
 		tool.$publisher = tool.$('.Calendars_event_composer_publisher');
 		tool.$interest = tool.$('.Calendars_event_composer_interest');
@@ -711,17 +718,22 @@ Q.Tool.define("Calendars/event/composer", function(options) {
 			[tool.$share]
 		],
 		function (i, step) {
-			// skip invisible steps
-			Q.each(step, function (i, item) {
-				if (item === true || item instanceof jQuery && !item.is(":visible")) {
-					step.splice(i, 1);
-				}
+			// skip invisible steps, and the "and" or "or" left dangling by that
+			step = step.filter(function (item) {
+				return !(item instanceof jQuery) || item.is(":visible");
 			});
+			while (typeof step[0] === 'string') {
+				step.shift();
+			}
+			while (typeof step[step.length-1] === 'string') {
+				step.pop();
+			}
 
 			!Q.isEmpty(step) && steps.push(step);
 		});
 
 		var globalFilledOut = true;
+		tool.missing = null;
 		Q.each(steps, function (i, step) {
 			var sign = null;
 			var filledOut = true;
@@ -771,6 +783,7 @@ Q.Tool.define("Calendars/event/composer", function(options) {
 
 			if (!filledOut) {
 				globalFilledOut = false;
+				tool.missing = tool.missing || step;
 			}
 
 			var nextStep = steps[i+1];
@@ -790,16 +803,87 @@ Q.Tool.define("Calendars/event/composer", function(options) {
 					}
 				}
 
-				if (globalFilledOut) {
-					item.css({'pointer-events': 'auto'}).stop().animate({'opacity': 1});
-				} else {
-					item.css({'pointer-events': 'none'}).stop().animate({'opacity': 0.5});
+				_setWaiting(item, !globalFilledOut);
+				item.stop().animate({'opacity': globalFilledOut ? 1 : 0.5});
+				if (!globalFilledOut) {
 					return false;
 				}
 			});
 		});
+	},
+	/**
+	 * Scroll to the first thing still to be filled in, flash it,
+	 * and hint at what would fill it in
+	 * @method pointToMissing
+	 */
+	pointToMissing: function () {
+		var tool = this;
+		tool.prepareSteps();
+		var $steps = $(), key = null;
+		Q.each(tool.missing, function (i, item) {
+			if (!(item instanceof jQuery)) {
+				return;
+			}
+			var $step = item.closest('.Calendars_step');
+			if (!$step.length || !$step.is(':visible')) {
+				return;
+			}
+			$steps = $steps.add($step);
+			Q.each(_missingKeys, function (className, k) {
+				if (!key && $step.hasClass(className)) {
+					key = k;
+				}
+			});
+		});
+		if (!$steps.length) {
+			return;
+		}
+		$steps[0].scrollIntoView({behavior: 'smooth', block: 'center'});
+		$steps.removeClass('Calendars_step_attention');
+		void $steps[0].offsetWidth; // so the animation starts over
+		$steps.addClass('Calendars_step_attention');
+		clearTimeout(tool.pointTimeout);
+		tool.pointTimeout = setTimeout(function () {
+			var targets = $steps.find(
+				'button, input:not([type=hidden]), select, .Places_location_preview_tool, [data-location]'
+			).filter(':visible').get().filter(function (target) {
+				var rect = target.getBoundingClientRect();
+				return rect.top >= 0 && rect.bottom <= window.innerHeight;
+			}).slice(0, 1);
+			var text = Q.getObject(['event', 'composer', 'Missing', key], tool.text)
+				|| 'Please fill this in first';
+			Q.Pointer.hint(targets.length ? targets : [$steps[0]], {
+				tooltip: {text: text, className: '', index: 0},
+				show: {delay: 0}
+			});
+		}, 700);
 	}
 });
+
+var _missingKeys = {
+	Calendars_event_composer_publisher: 'Publisher',
+	Calendars_event_composer_interest: 'Activity',
+	Calendars_event_composer_type: 'Type',
+	Calendars_event_composer_location: 'Location',
+	Calendars_event_composer_teleconference: 'Location',
+	Calendars_event_composer_link: 'Link',
+	Calendars_event_composer_times: 'Time',
+	Calendars_event_composer_privacy: 'Privacy',
+	Calendars_event_composer_payment: 'Payment'
+};
+
+/**
+ * A step which isn't ready yet is covered, so that tapping anywhere on it
+ * explains what's needed instead of doing nothing
+ */
+function _setWaiting($step, waiting) {
+	$step.toggleClass('Calendars_step_waiting', waiting)
+		.css('pointer-events', '');
+	$step.children('.Calendars_step_cover').remove();
+	if (waiting) {
+		$('<div class="Calendars_step_cover">').appendTo($step);
+	}
+}
 
 function _showLocations () {
 	var tool = this;

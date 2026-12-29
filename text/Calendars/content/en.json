@@ -120,6 +120,7 @@
 		},
 		"tool": {
 			"HostedBy": "Hosted by {{name}}",
+			"NearbyParking": "Nearby Parking Lots",
 			"Name": "Name",
 			"AreYouIn": "Are you in?",
 			"Yes": "Yes",
@@ -248,6 +249,7 @@
 			"Weekly": "Weekly",
 			"Monthly": "Monthly",
 			"SelectLocation": "Please select a location first.",
+			"Missing": {"Publisher": "First choose who is publishing this", "Activity": "First choose an activity", "Type": "First choose the type of event", "Location": "First say where it happens: a place, or a link", "Link": "First add a valid link", "Time": "First pick the day and time", "Privacy": "First choose who can attend", "Payment": "First finish the payment details"},
 			"eventType": "Event Type",
 			"EditTitle": "Think of an interesting title...",
 			"SetTitle": "Please set event title",

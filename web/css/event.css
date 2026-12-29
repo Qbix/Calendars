@@ -777,3 +777,17 @@ body .Q_contextual.Calendars_event_avatar_contextual .Q_listing li * {
 	-webkit-user-select: none;
 	user-select: none;
 }
+
+.Calendars_aspect_parking {
+	color: inherit;
+	text-decoration: none;
+}
+#page .Calendars_event_tool .Calendars_info > a.Calendars_aspect_parking {
+	box-sizing: border-box;
+	margin-bottom: 10px;
+}
+
+.Calendars_rides_note {
+	padding: 8px 16px;
+	opacity: 0.8;
+}

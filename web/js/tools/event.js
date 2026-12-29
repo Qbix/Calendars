@@ -17,6 +17,70 @@ var Streams = Q.Streams;
 var Calendars = Q.Calendars;
 var Places = Q.Places;
 
+// Says how many rides are offered to and from the event
+function _ridesNote(tool, stream) {
+	Q.req('Travel/offers', 'data', function (err, response) {
+		var data = Q.getObject('slots.data', response);
+		if (!data || !data.count) {
+			return;
+		}
+		Q.Travel.offersText(function (content, offers) {
+			var $where = tool.$('.Q_aspect_where');
+			if (!$where.length || tool.$('.Calendars_rides_note').length) {
+				return;
+			}
+			var text = offers[data.details ? 'Count' : 'OnlyGoing'];
+			$("<div class='Calendars_rides_note'>")
+				.text('🚗 ' + text.interpolate({count: data.count}))
+				.insertBefore($where);
+		});
+	}, {
+		method: 'get',
+		fields: {
+			publisherId: stream.fields.publisherId,
+			streamName: stream.fields.name
+		}
+	});
+}
+
+// A search for parking around the event, for the hours it runs, in the
+// venue's own time. SpotHero covers North America.
+function _parkingUrl(stream, location, startTime, endTime) {
+	var lat = parseFloat(location && location.latitude);
+	var lng = parseFloat(location && location.longitude);
+	startTime = parseInt(startTime);
+	endTime = parseInt(endTime) || startTime + 3 * 3600;
+	if (!startTime || !(lat > 14 && lat < 72 && lng > -170 && lng < -50)
+	|| endTime * 1000 < Date.now()) {
+		return '';
+	}
+	function _local(seconds) {
+		var options = {
+			year: 'numeric', month: '2-digit', day: '2-digit',
+			hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+		};
+		var zone = stream.getAttribute('timezoneName');
+		if (zone) {
+			options.timeZone = zone;
+		}
+		var p = {};
+		new Intl.DateTimeFormat('en-US', options).formatToParts(new Date(seconds * 1000))
+		.forEach(function (part) {
+			p[part.type] = part.value;
+		});
+		return p.year + '-' + p.month + '-' + p.day + 'T' + p.hour + ':' + p.minute;
+	}
+	return 'https://spothero.com/search?' + new URLSearchParams({
+		kind: 'address',
+		latitude: lat,
+		longitude: lng,
+		search_string: location.address || location.venue || '',
+		starts: _local(startTime),
+		ends: _local(endTime),
+		view: 'dl'
+	}).toString();
+}
+
 Q.Tool.define("Calendars/event", function (options) {
 	var tool = this;
 	var state = tool.state;
@@ -262,6 +326,7 @@ Q.Tool.define("Calendars/event", function (options) {
 				labelTitles = labelTitles && labelTitles.join(', ');
 
 				var fields = Q.extend({}, state, {
+					parkingUrl: _parkingUrl(stream, location, startTime, endTime),
 					interestTitles: interestTitle,
 					location: location,
 					stream: stream,
@@ -287,6 +352,11 @@ Q.Tool.define("Calendars/event", function (options) {
 						return;
 					}
 					Q.replace(tool.element, html);
+
+					// those not offered the ride buttons still learn that there are rides
+					if (Q.plugins.Travel && state.show.location && !state.show.trips) {
+						_ridesNote(tool, stream);
+					}
 
 					tool._setupParticipants(fields, participantsOrdering);
 					tool._setupEndTime(startTime, endTime);
@@ -1359,7 +1429,7 @@ Q.Tool.define("Calendars/event", function (options) {
 		&& (stream.testWriteLevel(40) || stream.testPermission('Places/location')
 		|| stream.getAttribute('Travel/anyoneCanOffer')
 		|| (Calendars.Event.askAboutRide && stream.participant
-			&& stream.participant.getExtra('going') === 'yes'))) {
+			&& ['yes', 'maybe'].indexOf(stream.participant.getExtra('going')) >= 0))) {
 			state.show.location = true;
 			state.show.trips = true;
 		} else if (!Q.getObject("fields.location", stream)
@@ -2151,6 +2221,12 @@ Q.Template.set('Calendars/event/tool',
 	'    </div>' +
 	'  </div>' +
 	'{{/if}}' +
+	'{{#if show.location}}{{#if parkingUrl}}' +
+	'  <a class="Q_button Calendars_aspect_parking" href="{{parkingUrl}}" target="_blank" rel="noopener noreferrer">' +
+	'    <div class="Calendars_info_icon">🅿️</div>' +
+	'    <div class="Calendars_info_content">{{text.event.tool.NearbyParking}}</div>' +
+	'  </a>' +
+	'{{/if}}{{/if}}' +
 	'{{> Media/event/livestream}}' +
 	'{{#if show.interests}}' +
 	'  <div class="Q_button Streams_aspect_interests" data-invoke="interests">' +
