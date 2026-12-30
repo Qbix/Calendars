@@ -139,6 +139,16 @@ class Calendars_Attendance
 			$groups[$going] = array();
 		}
 
+		// the related participants each customer registered, under the words the organizer chose for them
+		$labels = Calendars_RelatedParticipants::labels($stream);
+		$names = array();
+		foreach (Calendars_Event::relatedParticipantRelations($stream) as $relation) {
+			$names[$relation->fromPublisherId][] = $relation->fromStreamName;
+		}
+
+		// an event held online says, for each person, whether they come in person or online
+		$online = Calendars_Online::modeOf($stream) !== Calendars_Online::IN_PERSON;
+
 		foreach ($participants as $p) {
 			$userId = $p->userId;
 			$avatar = Q::ifset($avatars, $userId, null);
@@ -161,6 +171,10 @@ class Calendars_Attendance
 				'lastName' => $lastName,
 				'displayName' => $displayName,
 				'going' => $going,
+				'attend' => $online ? Calendars_Online::normalizeAttend($p->getExtra(Calendars_Online::ATTEND)) : null,
+				'relatedParticipants' => isset($names[$userId])
+					? Calendars_RelatedParticipants::grouped($userId, $names[$userId], $labels)
+					: array(),
 				// the client builds a Streams.Participant from this,
 				// to compute badges the same way the event tool does
 				'participant' => $p->exportArray()
@@ -172,6 +186,35 @@ class Calendars_Attendance
 			$groups[$going] = $people;
 		}
 		return $groups;
+	}
+
+	/**
+	 * How many related participants of each kind the people who are going have registered, for the line above
+	 * the list. A kind comes up under the words of the first person who has one.
+	 * @method relatedTotals
+	 * @static
+	 * @param {array} $groups What people() returns
+	 * @return {array} A list of array('kind', 'singular', 'plural', 'icon', 'count'), in the order of the labels
+	 */
+	static function relatedTotals($groups)
+	{
+		$totals = array();
+		foreach (Q::ifset($groups, 'yes', array()) as $person) {
+			foreach ($person['relatedParticipants'] as $group) {
+				$kind = $group['kind'];
+				if (!isset($totals[$kind])) {
+					$totals[$kind] = array(
+						'kind' => $kind,
+						'singular' => $group['singular'],
+						'plural' => $group['plural'],
+						'icon' => $group['icon'],
+						'count' => 0
+					);
+				}
+				$totals[$kind]['count'] += count($group['people']);
+			}
+		}
+		return array_values($totals);
 	}
 
 	/**
@@ -247,6 +290,11 @@ class Calendars_Attendance
 		}
 
 		$participant->save();
+
+		// the same arrival for the Games plugin, if the app has it
+		if ($role) {
+			Calendars_Event::recordArrival($stream, $userId);
+		}
 
 		// so open attendance sheets and event tools update in place
 		$stream->post($asUserId, array(

@@ -327,6 +327,7 @@ class Calendars_Recurring
 		$endDate = Q::ifset($recurringInfo, "endDate", null);
 		$skipStream = Q::ifset($recurringInfo, "skipStream", false);
 		$relatedParticipants = Q::ifset($recurringInfo, "relatedParticipants", null);
+		$attend = Calendars_Online::normalizeAttend(Q::ifset($recurringInfo, "attend", null));
 		$daysUpdated = false;
 		$relatedParticipantsUpdated = false;
 		if ($period && $period != $currentPeriod) {
@@ -339,6 +340,9 @@ class Calendars_Recurring
 		if (is_array($relatedParticipants)) {
 			$participant->setExtra(@compact("relatedParticipants"));
 			$relatedParticipantsUpdated = true;
+		}
+		if ($attend) {
+			$participant->setExtra(@compact("attend"));
 		}
 		if ($startDate !== null) {
 			$participant->setExtra(@compact("startDate"));
@@ -402,12 +406,27 @@ class Calendars_Recurring
 				Calendars_Event::going($event, $participant->userId, $going, array(
 					"autoCharge" => true,
 					"relatedParticipants" => $relatedParticipants,
+					"attend" => self::attendFor($event, $extra),
 					"skipRecurringParticipant" => true
 				));
 			}
 		}
 
 		return $participant;
+	}
+
+	/**
+	 * How a person who books an event on repeat attends the next one: the way they chose, if the event still offers it
+	 * @method attendFor
+	 * @static
+	 * @param {Streams_Stream} $event
+	 * @param {object|array} $extra The extra of the recurring participant
+	 * @return {string|null}
+	 */
+	static function attendFor($event, $extra)
+	{
+		$attend = Calendars_Online::normalizeAttend(Q::ifset($extra, "attend", null));
+		return ($attend and in_array($attend, Calendars_Online::offered($event), true)) ? $attend : null;
 	}
 
 	/**

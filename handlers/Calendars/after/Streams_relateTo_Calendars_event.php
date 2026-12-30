@@ -35,6 +35,17 @@ function Calendars_after_Streams_relateTo_Calendars_event ($params) {
 		return true;
 	}
 
+	// the caller charges for this related participant together with others, in one payment
+	if (in_array($fromStreamName, Calendars_Event::$chargedTogether)) {
+		return true;
+	}
+
+	// the charge for the seat already covered this related participant
+	$covered = $participant->getExtra('paidRelatedParticipants');
+	if (is_array($covered) && in_array($fromStreamName, $covered)) {
+		return true;
+	}
+
 	if ($isPublisher || $isAdmin) {
 		Streams_Message::post($stream->publisherId, $stream->publisherId, "Calendars/user/reminders", array(
 			"type" => "Calendars/payment/skip",
@@ -45,6 +56,14 @@ function Calendars_after_Streams_relateTo_Calendars_event ($params) {
 			)
 		), true);
 
+		return true;
+	}
+
+	// a kind can cost half a seat or nothing, as the labels of the event say
+	$labels = Calendars_RelatedParticipants::labels($event);
+	$kind = $stream->getAttribute('kind', 'other');
+	$factor = isset($labels[$kind]) ? $labels[$kind]['priceFactor'] : 1.0;
+	if ($factor <= 0) {
 		return true;
 	}
 
@@ -63,7 +82,7 @@ function Calendars_after_Streams_relateTo_Calendars_event ($params) {
 		$result = Assets::pay(
 			$event->getAttribute("communityId") ?: null,
 			$stream->publisherId, // the registering user pays
-			$amount,              // event price, in the event's own currency
+			$amount * $factor,   // event price of one seat, times what this kind costs
 			Assets::JOINED_PAID_STREAM,
 			array(
 				"currency"        => $currency,

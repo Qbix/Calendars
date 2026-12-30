@@ -251,7 +251,8 @@ function processRecurringEvent ($newEvent, $recurringStream) {
 			try {
 				Calendars_Event::going($newEvent, $participant->userId, 'yes', array(
 					"autoCharge" => true,
-					"relatedParticipants" => Q::ifset($extra, "relatedParticipants", array())
+					"relatedParticipants" => Q::ifset($extra, "relatedParticipants", array()),
+					"attend" => Calendars_Recurring::attendFor($newEvent, $extra)
 				));
 			} catch (Exception $e) {
 				// e.g. full, or not enough credits: the others still get theirs

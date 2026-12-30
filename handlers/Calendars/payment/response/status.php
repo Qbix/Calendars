@@ -19,5 +19,5 @@ function Calendars_payment_response_status($params)
 	// 	throw new Users_Exception_NotAuthorized();
 	// }
 
-	return Assets_Credits::getPaymentsInfo($user->id, $stream)["conclusion"]["fullyPaid"];
+	return Calendars_Event::fullyPaid($stream, $user->id);
 }

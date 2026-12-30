@@ -13,6 +13,14 @@
 		{{availabilities.LiveStream}}
 		<input type="hidden" class="Calendars_composer_step" value="true">
 	</div>
+	<div class="Calendars_step Calendars_service_browser_attend" style="display: none">
+		<div class="Calendars_service_browser_attend_label">{{online.AttendLabel}}</div>
+		<div class="Calendars_service_browser_attend_buttons">
+			<button type="button" class="Q_button" data-attend="inPerson">{{online.AttendInPerson}}</button>
+			<button type="button" class="Q_button" data-attend="online">{{online.AttendOnline}}</button>
+		</div>
+		<input type="hidden" class="Calendars_composer_step" value="">
+	</div>
 	<div class="Calendars_step Calendars_service_browser_payment">
 		<div class="Calendars_service_browser_payment_info"></div>
 		<input type="hidden" class="Calendars_composer_step" value="true">
@@ -29,6 +37,10 @@
 		<div class="Calendars_recurring_dialog_controls"><div data-value="justonce">{{recurring.dialog.justOnce}}</div><div data-value="recurring" class="Q_selected">{{recurring.dialog.recurring}}</div></div>
 		{{{tool "Calendars/timeslots" mode="select" showNearest=true multipleSelect=multipleSelect}}}
 		<input type="hidden" class="Calendars_composer_step" value="">
+	</div>
+	<div class="Calendars_step Calendars_service_browser_relatedParticipants" style="display: none">
+		<div class="Calendars_service_browser_relatedParticipants_host"></div>
+		<input type="hidden" class="Calendars_composer_step" value="true">
 	</div>
 	<div class="Q_buttons Calendars_step">
 		<button class="Q_button Q_aspect_when Calendars_service_browser_share">{{event.composer.Continue}}</button>

@@ -109,6 +109,11 @@ function Calendars_checkin_post($params)
         $participant->save();
     }
 
+	// one scan, two records: the Games plugin, if the app has it, notes the arrival too
+	if ($participant->testRoles('attendee') or $participant->testRoles('arrived')) {
+		Calendars_Event::recordArrival($eventStream, $userId);
+	}
+
 	Q_Response::setSlot('participating', true);
 	Q_Response::setSlot('participant', $participant);
 }

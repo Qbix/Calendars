@@ -11,6 +11,52 @@
 var Places = Q.Places;
 var Calendars = Q.Calendars = Q.plugins.Calendars = {};
 
+/**
+ * Lower the first letter of a label so it reads in the middle of a sentence ("Kids" becomes "kids").
+ * A label that starts like an acronym ("VIPs") is left alone.
+ * @method lowerFirst
+ * @static
+ * @param {String} word
+ * @return {String}
+ */
+Calendars.lowerFirst = function (word) {
+	word = String(word || '');
+	return (word.length > 1 && word[1] === word[1].toUpperCase() && word[1] !== word[1].toLowerCase())
+		? word : word.charAt(0).toLowerCase() + word.slice(1);
+};
+
+/**
+ * Whether a teleconference attribute says there is an online part. A script may have saved it as the
+ * boolean true, the form saves the string "true", an event holds an external link or "online".
+ * @method isOnline
+ * @static
+ * @param {mixed} value
+ * @return {Boolean}
+ */
+Calendars.isOnline = function (value) {
+	return value === true || value === 'true' || value === 'online'
+		|| (typeof value === 'string' && /^https?:\/\//i.test(value));
+};
+
+/**
+ * How an availability or event stream is held: "inPerson", "online" or "hybrid".
+ * A stream made before there was a mode gets the one its place and online part give.
+ * @method availabilityMode
+ * @static
+ * @param {Streams.Stream} stream
+ * @return {String}
+ */
+Calendars.availabilityMode = function (stream) {
+	var mode = stream.getAttribute('mode');
+	if (mode === 'inPerson' || mode === 'online' || mode === 'hybrid') {
+		return mode;
+	}
+	var online = Calendars.isOnline(stream.getAttribute('teleconference'))
+		|| Calendars.isOnline(stream.getAttribute('livestream'));
+	var place = !!stream.getAttribute('location');
+	return !online ? 'inPerson' : (place ? 'hybrid' : 'online');
+};
+
 Calendars.Event = {
 	weekdays: [
 		'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'
@@ -1316,6 +1362,54 @@ Q.Tool.define({
 	"Calendars/attendance": {
 		js: "{{Calendars}}/js/tools/attendance.js",
 		css: "{{Calendars}}/css/attendance.css"
+	},
+	"Calendars/follow": {
+		js: "{{Calendars}}/js/tools/follow.js",
+		css: "{{Calendars}}/css/follow.css"
+	},
+	"Calendars/provider": {
+		js: "{{Calendars}}/js/tools/provider.js",
+		css: ["{{Calendars}}/css/directory.css", "{{Calendars}}/css/provider.css"]
+	},
+	"Calendars/provider/edit": {
+		js: "{{Calendars}}/js/tools/provider/edit.js",
+		css: "{{Calendars}}/css/provider.css"
+	},
+	"Calendars/directory": {
+		js: "{{Calendars}}/js/tools/directory.js",
+		css: "{{Calendars}}/css/directory.css"
+	},
+	"Calendars/alerts": {
+		js: "{{Calendars}}/js/tools/alerts.js",
+		css: "{{Calendars}}/css/alerts.css"
+	},
+	"Calendars/deal": {
+		js: "{{Calendars}}/js/tools/deal.js",
+		css: "{{Calendars}}/css/deal.css"
+	},
+	"Calendars/waitlist": {
+		js: "{{Calendars}}/js/tools/waitlist.js",
+		css: "{{Calendars}}/css/waitlist.css"
+	},
+	"Calendars/join": {
+		js: "{{Calendars}}/js/tools/join.js",
+		css: "{{Calendars}}/css/join.css"
+	},
+	"Calendars/program": {
+		js: "{{Calendars}}/js/tools/program.js",
+		css: "{{Calendars}}/css/program.css"
+	},
+	"Calendars/presence": {
+		js: "{{Calendars}}/js/tools/presence.js",
+		css: "{{Calendars}}/css/presence.css"
+	},
+	"Calendars/relatedParticipants": {
+		js: "{{Calendars}}/js/tools/relatedParticipants.js",
+		css: "{{Calendars}}/css/relatedParticipants.css"
+	},
+	"Calendars/relatedParticipantLabels": {
+		js: "{{Calendars}}/js/tools/relatedParticipantLabels.js",
+		css: "{{Calendars}}/css/relatedParticipants.css"
 	},
 	"Calendars/recurring": "{{Calendars}}/js/tools/recurring.js",
 	"Calendars/payment": "{{Calendars}}/js/tools/payment.js",

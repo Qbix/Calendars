@@ -299,3 +299,106 @@
 .Calendars_availability_composer_teleconference[data-location=false][data-teleconference=true] label[for=timezoneName] {
 	display: inline-block;
 }
+/* In a Q/columns column the slot reserves a scrollbar gutter (scrollbar-gutter: stable in Q/columns.css).
+   The wizard steps are sized to the slot's inner width, so the next step peeked out 15px at the edge. */
+.Calendars_availability_composer.Q_columns_column .Q_column_slot {
+	scrollbar-gutter: auto;
+}
+.Calendars_availability_composer.Q_columns_column .Calendars_availability_steps {
+	box-sizing: border-box;
+	padding: 0 14px;
+}
+
+/* An event that runs only if enough people book it */
+.Calendars_availability_composer .Calendars_availability_composer_deal {
+	margin-top: 14px;
+	padding-top: 10px;
+	border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+.Calendars_availability_composer .Calendars_availability_composer_deal_on {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 40px;
+	font-size: 16px;
+}
+.Calendars_availability_composer .Calendars_availability_composer_deal_on input {
+	width: 20px;
+	height: 20px;
+}
+.Calendars_availability_composer .Calendars_availability_composer_deal_fields label {
+	display: block;
+	min-height: 40px;
+	font-size: 16px;
+	margin-top: 8px;
+}
+.Calendars_availability_composer .Calendars_availability_composer_deal_fields label span {
+	display: inline-block;
+	width: 190px;
+	vertical-align: middle;
+}
+/* a select is wider than the number boxes and reads left to right, or its words are cut to a few dots */
+.Calendars_availability_composer .Calendars_availability_composer_deal_fields input,
+.Calendars_availability_composer .Calendars_availability_composer_deal_fields select {
+	height: 30px;
+	text-align: center;
+}
+.Calendars_availability_composer .Calendars_availability_composer_deal_fields select {
+	width: 280px;
+	max-width: 100%;
+	padding: 0 8px;
+	font-size: 16px;
+	text-align: left;
+	color: inherit;
+}
+.Calendars_availability_composer .Calendars_availability_composer_deal_fields input {
+	width: 60px;
+}
+.Calendars_availability_composer .Calendars_availability_composer_hint {
+	margin: 6px 0 0;
+	font-size: 14px;
+	line-height: 1.4;
+	opacity: 0.75;
+}
+@media (max-width: 640px) {
+	.Calendars_availability_composer .Calendars_availability_composer_deal_fields label span {
+		display: block;
+		width: auto;
+		margin-bottom: 4px;
+	}
+}
+
+/* How it is held: in person, online or both */
+.Calendars_availability_composer .Calendars_availability_composer_mode_buttons {
+	display: flex;
+	gap: 8px;
+	margin-bottom: 14px;
+}
+html body .Calendars_availability_composer .Calendars_availability_composer_mode_buttons button.Q_button,
+#page .Calendars_availability_composer .Calendars_availability_composer_mode_buttons button.Q_button {
+	flex: 1 1 0;
+	min-width: 0;
+	height: auto;
+	min-height: 44px;
+	padding: 8px 6px;
+	border: 2px solid transparent;
+	border-radius: 22px;
+	line-height: 1.2;
+	white-space: normal;
+	text-align: center;
+	opacity: 0.75;
+}
+html body .Calendars_availability_composer .Calendars_availability_composer_mode_buttons button.Q_button.Q_selected,
+#page .Calendars_availability_composer .Calendars_availability_composer_mode_buttons button.Q_button.Q_selected {
+	opacity: 1;
+	border-color: #029305;
+	font-weight: bold;
+}
+.Calendars_availability_composer .Calendars_availability_steps[data-step="2"][data-mode="online"] .Calendars_availability_composer_location,
+.Calendars_availability_composer .Calendars_availability_steps[data-step="2"][data-mode="online"] .Calendars_availability_composer_place_title,
+.Calendars_availability_composer .Calendars_availability_steps[data-step="2"][data-mode="inPerson"] .Calendars_availability_composer_teleconference {
+	display: none;
+}
+.Calendars_availability_composer .Calendars_availability_steps[data-step="2"][data-mode="online"] .Calendars_availability_composer_teleconference label[for=timezoneName] {
+	display: inline-block;
+}

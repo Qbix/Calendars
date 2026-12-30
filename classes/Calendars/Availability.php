@@ -75,6 +75,15 @@ class Calendars_Availability {
 	 * @param {array} [$options.labels]	Optional. Labels in format array('Users/guests' => "Guest")
 	 * @param {Int} [$options.peopleMin] People minimum. If omit, default used from Calendars/events/defaults config.
 	 * @param {Int} [$options.peopleMax] People max. If omit, default used from Calendars/events/defaults config.
+	 * @param {array|string} [$options.relatedParticipantLabels] The words, price factors and maximums for the kids,
+	 * pets or others a customer registers, as in Calendars_RelatedParticipants::normalizeLabels. If the key is
+	 * present and the set is empty, the availability's own set is removed and it follows its service again.
+	 * If the key is missing, nothing changes.
+	 * @param {boolean} [$options.dropOff] With a set of labels: whether the customer leaves them and takes no place
+	 * @param {integer|string} [$options.dealHours] Makes the events of this availability deals: each runs only if its
+	 * peopleMin is booked this many hours before it starts, and is cancelled and refunded if not. If the key is present
+	 * and empty, the availability's own setting is removed and it follows its service again. If it is missing, nothing changes.
+	 * @param {string} [$options.dealConfirmAt] "minimum" (confirm the moment the minimum is booked) or "deadline"
 	 * @throws Q_Exception
 	 * @throws Q_Exception_MissingRow
 	 *
@@ -97,6 +106,23 @@ class Calendars_Availability {
 			'peopleMin' => null,
 			'peopleMax' => null
 		));
+
+		// how it is held: in person, online or both. With a mode, the mode decides what is kept of the
+		// location and the online part, so that an availability that changes from one to the other leaves nothing behind
+		$mode = Calendars_Online::normalizeMode(Q::ifset($options, 'mode', null));
+		if ($mode) {
+			if ($mode === Calendars_Online::ONLINE) {
+				$data['location'] = null;
+			} elseif (empty($data['location'])) {
+				throw new Q_Exception_RequiredField(array('field' => 'location'));
+			}
+			if ($mode === Calendars_Online::IN_PERSON) {
+				$data['teleconference'] = false;
+				$data['teleconferenceUrl'] = null;
+			} else {
+				$data['teleconference'] = true;
+			}
+		}
 
 		if (empty($data['template'])) {
 			throw new Q_Exception_RequiredField(array('field' => 'Service template'));
@@ -152,6 +178,7 @@ class Calendars_Availability {
 			'recurringEndDate' => $data['recurringEndDate'],
 			'teleconference' => $data['teleconference'],
 			'teleconferenceUrl' => $data['teleconferenceUrl'],
+			'mode' => $mode,
 			'timezone' => $data['timezone'],
 			'peopleMin' => $peopleMin,
 			'peopleMax' => $peopleMax
@@ -161,10 +188,47 @@ class Calendars_Availability {
 			$attributes['labels'] = $labels;
 		}
 
+		// the words for related participants, and whether a customer drops them off
+		$hasRelatedSettings = array_key_exists('relatedParticipantLabels', $options);
+		$relatedSet = $hasRelatedSettings ? Calendars_RelatedParticipants::normalizeLabels($options['relatedParticipantLabels']) : array();
+		$dropOff = Q::ifset($options, 'dropOff', null);
+		if ($dropOff === '' or $dropOff === 'null') {
+			$dropOff = null;
+		}
+
+		// run only if enough people book
+		$hasDeal = array_key_exists('dealHours', $options);
+		$dealSet = $hasDeal ? Calendars_Deal::normalize(array(
+			'hours' => $options['dealHours'], 'confirmAt' => Q::ifset($options, 'dealConfirmAt', null)
+		)) : null;
+		if ($hasDeal and !$dealSet and $options['dealHours'] !== '' and $options['dealHours'] !== null and $options['dealHours'] !== false
+		and (string)$options['dealHours'] !== '0') {
+			// a number that is no use should not quietly leave the events as they were
+			throw new Q_Exception_WrongValue(array(
+				'field' => 'dealHours',
+				'range' => 'a whole number of hours from 1 to ' . (int)Q_Config::get('Calendars', 'deals', 'hoursMax', 720),
+				'value' => is_scalar($options['dealHours']) ? (string)$options['dealHours'] : 'that'
+			));
+		}
+		if ($dealSet and $peopleMin < 2) {
+			throw new Q_Exception("A deal needs a minimum of at least 2 people");
+		}
+
 		// if availability stream defined - edit mode
 		if ($availabilityStream) {
 			foreach ($attributes as $name => $attribute) {
 				$availabilityStream->setAttribute($name, $attribute);
+			}
+			if ($hasDeal) {
+				Calendars_Deal::applySettings(
+					$availabilityStream, $dealSet ? $dealSet['hours'] : null, $dealSet ? $dealSet['confirmAt'] : null
+				);
+			}
+			if ($hasRelatedSettings) {
+				Calendars_RelatedParticipants::applySettings($availabilityStream, $relatedSet, $dropOff);
+				if ($relatedSet) {
+					$availabilityStream->setAttribute('relatedParticipants', true);
+				}
 			}
 			$availabilityStream->changed();
 
@@ -174,8 +238,11 @@ class Calendars_Availability {
 				if ($area) {
 					self::relateToArea($availabilityStream, $area);
 				}
+			} elseif ($mode === Calendars_Online::ONLINE) {
+				self::clearLocation($availabilityStream);
 			}
 			self::updateRecurringCategory($availabilityStream);
+			self::listForFollowers($availabilityStream, $assetsService);
 		} else {
 			// create availabilityies main category if not exists
 			$categoryStreamName = "Calendars/availabilities/main";
@@ -183,6 +250,16 @@ class Calendars_Availability {
 				Streams::create($currentCommunity, $currentCommunity, 'Streams/category', array('name' => $categoryStreamName));
 			}
 
+			if ($relatedSet) {
+				$attributes[Calendars_RelatedParticipants::LABELS_ATTRIBUTE] = $relatedSet;
+				$attributes['relatedParticipants'] = true;
+				if ($dropOff !== null) {
+					$attributes[Calendars_RelatedParticipants::DROP_OFF_ATTRIBUTE] = filter_var($dropOff, FILTER_VALIDATE_BOOLEAN);
+				}
+			}
+			if ($dealSet) {
+				$attributes[Calendars_Deal::ATTRIBUTE] = $dealSet;
+			}
 			$availabilityStream = Streams::create(null, $publisherId, 'Calendars/availability', array(
 				'title' => $assetsService->title,
 				'content' => $assetsService->content,
@@ -209,9 +286,28 @@ class Calendars_Availability {
 					'inheritAccess' => true,
 					'weight' => time()
 			));
+			self::listForFollowers($availabilityStream, $assetsService);
 		}
 
 		return $availabilityStream;
+	}
+
+	/**
+	 * Put the availability where followers of its provider and people watching its area will hear of it.
+	 * A failure here is logged, and does not stop the availability from being saved.
+	 * @method listForFollowers
+	 * @static
+	 * @private
+	 * @param {Streams_Stream} $availability
+	 * @param {Streams_Stream} $assetsService
+	 */
+	private static function listForFollowers($availability, $assetsService)
+	{
+		try {
+			Calendars_Alerts::relateAvailability($availability, $assetsService);
+		} catch (Exception $e) {
+			Q::log("Calendars_Availability::listForFollowers failed: " . $e->getMessage(), 'Calendars');
+		}
 	}
 	/**
 	 * Relate availability to Assets service stream (template)
@@ -259,6 +355,8 @@ class Calendars_Availability {
 			"payment" => $assetsService->getAttribute('payment'),
 			"link" => $assetsService->getAttribute('link')
 		));
+		// the availability starts with the service's labels for related participants and can change them on its own
+		Calendars_RelatedParticipants::copyDown($assetsService, $availability);
 		$availability->changed();
 	}
 	/**
@@ -268,6 +366,32 @@ class Calendars_Availability {
 	 * @param {Streams_Stream} $availability
 	 * @param {Streams_Stream} $placeId
 	 */
+	/**
+	 * Take the place away from an availability that is now held online only
+	 * @method clearLocation
+	 * @static
+	 * @private
+	 * @param {Streams_Stream} $availability
+	 */
+	private static function clearLocation($availability) {
+		foreach (Streams_RelatedTo::select()->where(array(
+			'fromPublisherId' => $availability->publisherId,
+			'fromStreamName' => $availability->name,
+			'type' => 'Calendars/availability'
+		))->fetchDbRows() as $item) {
+			if (Q::startsWith($item->toStreamName, 'Places/location') or Q::startsWith($item->toStreamName, 'Places/area')) {
+				$availability->unrelateTo((object)array(
+					'publisherId' => $item->toPublisherId,
+					'name' => $item->toStreamName
+				), 'Calendars/availability', null, array('skipAccess' => true));
+			}
+		}
+		if ($availability->getAttribute('location')) {
+			$availability->clearAttribute('location');
+			$availability->changed();
+		}
+	}
+
 	private static function relateToLocation($availability, $placeId) {
 		$location = $availability->getAttribute('location') ?: array();
 
@@ -384,13 +508,23 @@ class Calendars_Availability {
 	static function createEvents ($availabilityStream, $params = array()) {
 		$params['publisherId'] = $availabilityStream->publisherId;
 		$params['interestTitle'] = $availabilityStream->title;
-		$location = $availabilityStream->getAttribute('location');
+		// How it is held is the availability's, whatever the person who books chooses for themselves: the place of
+		// an availability that is online only is not used, and the online part of one that is in person only is not
+		$mode = Calendars_Online::modeOf($availabilityStream);
+		$location = $mode === Calendars_Online::ONLINE ? null : $availabilityStream->getAttribute('location');
 		$locationStream = null;
-		if ($location) {
+		if (!empty($location['placeId'])) {
 			$locationStream = Places_Location::stream(null, Users::communityId(), $location['placeId']);
 		}
-		$params['placeId'] = $location['placeId'];
+		$params['placeId'] = Q::ifset($location, 'placeId', null);
 		$params['areaSelected'] = Q::ifset($location, 'area', null);
+		// An external link is kept as it is; with none, the event is held in a room of this platform
+		$params['teleconference'] = $mode !== Calendars_Online::IN_PERSON
+			? (Calendars_Online::url($availabilityStream) ?: 'online')
+			: null;
+		$params['teleconferenceData'] = null;
+		// how the person who books will attend: it prices a booking, and is checked here so that a quote refuses too
+		$attend = Calendars_Online::chooseAttend($availabilityStream, Q::ifset($params, Calendars_Online::ATTEND, null));
 		$paymentCheck = Q::ifset($params, "paymentCheck", false);
 		$userId = Q::ifset($params, "userId", null);
 		$isPublisher = $userId == $params['publisherId'];
@@ -448,15 +582,63 @@ class Calendars_Availability {
 			"days" => $params['timeSlots']
 		);
 
+		// With no location stream (teleconference services) slot times are read in the
+		// availability's own timezone, else the one the client reported.
+		$slotTimezone = $availabilityStream->getAttribute('timezone')
+			?: Q::ifset($params, 'timezoneName', null);
+		// an event with neither a place nor an online part still needs a zone to be read in
+		if (empty($params['timezoneName']) and $slotTimezone) {
+			$params['timezoneName'] = $slotTimezone;
+		}
+
 		$startDate = null;
 		$endDate = null;
 		$events = array();
+		// A booking buys a seat for the user and one for each related participant (a child, a pet)
+		// they register, so the payment check prices that many seats. A kind that costs half a seat counts
+		// as half, and a free one as nothing. On a drop-off the customer has no seat of their own.
+		$registering = array();
+		if ($paymentCheck && $userId) {
+			$registering = Calendars_Event::relatedParticipantsOf(
+				$userId, null, Q::ifset($params, 'relatedParticipants', null)
+			);
+		}
+		$seatsFor = function ($context) use ($userId, $registering) {
+			$own = Calendars_RelatedParticipants::dropOff($context) ? 0 : 1;
+			return $own + ($registering ? Calendars_RelatedParticipants::seatFactor($context, $userId, $registering) : 0);
+		};
 		$needCredits = 0; // will collect credits need to pay to join events
+		$listCredits = 0; // the same before any pricing rule, for showing the user what changed
+		$pricingNotes = array(); // what the pricing rules did to each event
+		$dealNotes = array(); // where the deal of each event stands, for the events that need a minimum of people
+		// An event that needs a minimum of people takes no booking after its time to decide, or once it has failed.
+		// A quote ($params['quote']) describes that and does not refuse. The provider and administrators book anyway.
+		$checkDeal = function ($event, $startTime) use (&$dealNotes, $userId, $isPublisher, $availabilityStream, $params) {
+			if (!$userId or $isPublisher or self::isAdmin($userId)) {
+				return;
+			}
+			if ($event) {
+				if (!Calendars_Deal::state($event)) {
+					return;
+				}
+				Calendars_Deal::evaluate($event);
+				$status = Calendars_Deal::status(Calendars_Deal::fresh($event) ?: $event);
+			} else {
+				$status = Calendars_Deal::virtualStatus($availabilityStream, $startTime);
+				if (!$status) {
+					return;
+				}
+			}
+			$dealNotes[] = $status;
+			if (!$status['open'] and !Q::ifset($params, 'quote', false)) {
+				throw new Calendars_Exception_DealClosed(array('message' => Calendars_Deal::closedMessage($status)));
+			}
+		};
 		$eventsAmount = 0;
 		foreach ($params['timeSlots'] as $weekDay => $timeSlots) {
 			foreach ($timeSlots as $timeSlot) {
 				$timeSlot = array($weekDay => array($timeSlot));
-				$nearestDate = Calendars_Event::getNearestDate($timeSlot, $locationStream);
+				$nearestDate = Calendars_Event::getNearestDate($timeSlot, $locationStream, $slotTimezone);
 				$eventsAmount++;
 
 				// check if event already exists
@@ -469,6 +651,7 @@ class Calendars_Availability {
 				if (count($eventExists)) {
 					$eventExists = reset($eventExists);
 					$event = Streams_Stream::fetch($eventExists->fromPublisherId, $eventExists->fromPublisherId, $eventExists->fromStreamName);
+					$checkDeal($event, $nearestDate[0]);
 
 					$participated = false;
 					if ($userId) {
@@ -490,17 +673,39 @@ class Calendars_Availability {
 					if ($paymentCheck && !$participated && !$isPublisher) {
 						$payment = $event->getAttribute("payment");
 						if (Q::ifset($payment, "type", null) == "required") {
-							$needCredits += Assets_Credits::convert($payment["amount"], $payment["currency"], "credits");
+							$eventCredits = $seatsFor($event) * Assets_Credits::convert($payment["amount"], $payment["currency"], "credits");
+							Calendars_Online::request($event, $userId, $attend);
+							$pricing = Assets_Credits::pricingAdjustment($event, $userId, $eventCredits);
+							$listCredits += $eventCredits;
+							$needCredits += max(0, $eventCredits - $pricing['credits']);
+							$pricingNotes[] = array('startTime' => $nearestDate[0], 'credits' => $pricing['credits'], 'description' => $pricing['description']);
 						}
 					}
 					continue;
 				} elseif ($paymentCheck) {
+					$checkDeal(null, $nearestDate[0]);
 					if (!$isPublisher && $assetsServicePayment["type"] == "required") {
-						$needCredits += Assets_Credits::convert($assetsServicePayment["amount"], $assetsServicePayment["currency"], "credits");
+						$eventCredits = $seatsFor($availabilityStream) * Assets_Credits::convert($assetsServicePayment["amount"], $assetsServicePayment["currency"], "credits");
+						// the event doesn't exist yet, so describe it for the pricing rules
+						$pricing = Assets_Credits::pricingAdjustment(null, $userId, $eventCredits, array(
+							'virtual' => array(
+								'service' => $assetsService,
+								'availability' => $availabilityStream,
+								'startTime' => $nearestDate[0],
+								'timezone' => $slotTimezone,
+								'seatsTaken' => 0,
+								'seatsMax' => Q::ifset($params, 'peopleMax', null),
+								'attend' => $attend
+							)
+						));
+						$listCredits += $eventCredits;
+						$needCredits += max(0, $eventCredits - $pricing['credits']);
+						$pricingNotes[] = array('startTime' => $nearestDate[0], 'credits' => $pricing['credits'], 'description' => $pricing['description']);
 					}
 					continue;
 				}
 
+				$checkDeal(null, $nearestDate[0]);
 				$params['startTime'] = $nearestDate[0];
 				$params['endTime'] = $nearestDate[1];
 
@@ -523,6 +728,14 @@ class Calendars_Availability {
 					),
 					'weight' => $event->getAttribute('startTime')
 				));
+
+				// the event starts with its availability's labels for related participants
+				$copied = Calendars_RelatedParticipants::copyDown($availabilityStream, $event);
+				// and the deal, if it is one: it starts proposed
+				$copied = Calendars_Deal::copyDown($availabilityStream, $event) || $copied;
+				if ($copied) {
+					$event->save();
+				}
 
 				// join staff users
 				$staffParticipants = Streams_Participant::select()->where(array(
@@ -552,7 +765,7 @@ class Calendars_Availability {
 
 		// if paymentCheck==true, return check results
 		if ($paymentCheck) {
-			return @compact("needCredits", "eventsAmount");
+			return @compact("needCredits", "eventsAmount", "listCredits", "pricingNotes", "dealNotes");
 		}
 
 		return $events;

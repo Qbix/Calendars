@@ -32,6 +32,9 @@
 			"Streams/create/Calendars/recurring": ["Calendars/after/Streams_create_Calendars_recurring"],
 			"Users/setLoggedInUser": ["Calendars/after/Users_setLoggedInUser"],
 			"Streams/Stream/save/Assets/service": ["Calendars/after/Streams_Stream_save_Assets_service"],
+			"Games/checkin/join": ["Calendars/after/Games_checkin_join"],
+			"Calendars/event/going": ["Calendars/after/Calendars_event_going"],
+			"Calendars/event/leave": ["Calendars/after/Calendars_event_leave"],
 			"Streams/invite/accept": ["Calendars/after/Streams_invite_accept"],
 			"Streams/invite": ["Calendars/after/Streams_invite"],
 			"Streams/invite/response/suggestion": ["Calendars/after/Streams_invite_response_suggestion"],
@@ -65,7 +68,9 @@
 			":publisherId/:eventId/:method.ics": {"module": "Calendars", "action": "ics"},
 			"Calendars/attendance/:publisherId/:eventId": {"module": "Calendars", "action": "attendance"},
 			"Calendars/attendees/:publisherId/:eventId": {"module": "Calendars", "action": "attendees"},
-			"Calendars/personal/:userId.ics": {"module": "Calendars", "action": "calendarIcs"}
+			"Calendars/personal/:userId.ics": {"module": "Calendars", "action": "calendarIcs"},
+			"Calendars/provider/:providerId": {"module": "Calendars", "action": "provider"},
+			"Calendars/find": {"module": "Calendars", "action": "find"}
 		},
 		"images": {
 			"Calendars/event": {
@@ -73,6 +78,20 @@
 				"defaultSize": "1000x",
 				"extension": "jpg",
 				"maxStretch": 2,
+				"defaultCacheBust": 1000
+			},
+			"Calendars/provider/logo": {
+				"sizes": ["80", "200x"],
+				"defaultSize": "200x",
+				"extension": "png",
+				"maxStretch": 1,
+				"defaultCacheBust": 1000
+			},
+			"Calendars/provider/cover": {
+				"sizes": ["800x", "1600x"],
+				"defaultSize": "1600x",
+				"extension": "jpg",
+				"maxStretch": 1,
 				"defaultCacheBust": 1000
 			}
 		},
@@ -152,7 +171,80 @@
 		"userStreams": {
 			"Calendars": "streams.json"
 		},
+		"rules": {
+			"deliver": {
+				"digest": [] /* deliver nowhere when a message comes: the Streams node server keeps it in the stream, and Calendars_Digest tells the person once a day or a week */
+			}
+		},
 		"types": {
+			"Streams/category": {
+				"messages": {
+					"Streams/relatedTo": {
+						"notifyReadLevel": "relations"
+					},
+					"Calendars/deal/near": {
+						"notifyReadLevel": "relations",
+						"subject": ["Calendars/content", ["notifications", "Calendars/deal/near"]]
+					}
+				}
+			},
+			"Calendars/relatedParticipant": {
+				"emoji": "🧒",
+				"create": false,
+				"edit": false,
+				"defaults": {
+					"icon": "{{Calendars}}/img/icons/Calendars/relatedParticipant",
+					"title": "Related participant",
+					"readLevel": 0,
+					"writeLevel": 0,
+					"adminLevel": 0
+				}
+			},
+			"Calendars/program": {
+				"emoji": "🧭",
+				"create": false,
+				"edit": false,
+				"close": false,
+				"defaults": {
+					"icon": "{{Calendars}}/img/icons/Calendars/calendar",
+					"title": "Program",
+					"readLevel": 35,
+					"writeLevel": 0,
+					"adminLevel": 0
+				},
+				"messages": {
+					"Calendars/program/started": {"post": false},
+					"Calendars/program/retimed": {"post": false},
+					"Calendars/program/planned": {"post": false},
+					"Calendars/program/ended": {"post": false}
+				}
+			},
+			"Calendars/presence": {
+				"emoji": "🪪",
+				"create": false,
+				"edit": false,
+				"close": false,
+				"defaults": {
+					"icon": "{{Calendars}}/img/icons/Calendars/calendar",
+					"title": "Presence",
+					"readLevel": 0,
+					"writeLevel": 0,
+					"adminLevel": 0
+				}
+			},
+			"Calendars/schedule": {
+				"emoji": "🗓️",
+				"create": false,
+				"edit": false,
+				"close": false,
+				"defaults": {
+					"icon": "{{Calendars}}/img/icons/Calendars/calendar",
+					"title": "Schedule",
+					"readLevel": 0,
+					"writeLevel": 0,
+					"adminLevel": 0
+				}
+			},
 			"Calendars/calendar": {
 				"emoji": "📅",
 				"defaults": {
@@ -218,6 +310,9 @@
 						"post": false,
 						"skipAuthor": true,
 						"subject": "{{{call \"message.subject\" language avatar}}}"
+					},
+					"Calendars/deal": {
+						"post": false
 					},
 					"Calendars/event/webrtc/started": {
 						"post": false
@@ -294,6 +389,54 @@
 					}
 				}
 			},
+			"Calendars/provider": {
+				"emoji": "🏪",
+				"create": false,
+				"edit": false,
+				"defaults": {
+					"title": "Provider",
+					"icon": "",
+					"readLevel": 23,
+					"writeLevel": 0,
+					"adminLevel": 0
+				}
+			},
+			"Calendars/alert": {
+				"emoji": "🔔",
+				"create": false,
+				"edit": false,
+				"defaults": {
+					"title": "Alert for services nearby",
+					"icon": "",
+					"readLevel": 0,
+					"writeLevel": 0,
+					"adminLevel": 0
+				}
+			},
+			"Calendars/digest": {
+				"emoji": "📰",
+				"create": false,
+				"edit": false,
+				"defaults": {
+					"title": "Digest",
+					"icon": "",
+					"readLevel": 0,
+					"writeLevel": 0,
+					"adminLevel": 0
+				}
+			},
+			"Calendars/waitlist": {
+				"emoji": "⏳",
+				"create": false,
+				"edit": false,
+				"defaults": {
+					"title": "Waitlist",
+					"icon": "",
+					"readLevel": 0,
+					"writeLevel": 0,
+					"adminLevel": 0
+				}
+			},
 			"Calendars/reminders": {
 				"emoji": "⏰",
 				"create": false,
@@ -307,13 +450,28 @@
 				},
 				"subscriptions": {
 					"filter": {
-						"types": ["Calendars/reminder"],
+						"types": ["Calendars/reminder", "Calendars/waitlist/offer", "Calendars/waitlist/expired", "Calendars/deal/confirmed", "Calendars/deal/failed", "Calendars/deal/near"],
 						"notifications": 0
 					}
 				},
 				"messages": {
 					"Calendars/reminder": {
 						"subject": ["Calendars/content", ["notifications", "Calendars/reminder"]]
+					},
+					"Calendars/waitlist/offer": {
+						"subject": ["Calendars/content", ["notifications", "Calendars/waitlist/offer"]]
+					},
+					"Calendars/waitlist/expired": {
+						"subject": ["Calendars/content", ["notifications", "Calendars/waitlist/expired"]]
+					},
+					"Calendars/deal/confirmed": {
+						"subject": ["Calendars/content", ["notifications", "Calendars/deal/confirmed"]]
+					},
+					"Calendars/deal/failed": {
+						"subject": ["Calendars/content", ["notifications", "Calendars/deal/failed"]]
+					},
+					"Calendars/deal/near": {
+						"subject": ["Calendars/content", ["notifications", "Calendars/deal/near"]]
 					},
 					"Calendars/bring/removed": {
 						"post": false,
@@ -324,13 +482,26 @@
 		},
 		"onInsert": { /* streams to insert when a row is inserted */
 			"person": [
-				"Calendars/user/calendar"
+				"Calendars/user/calendar",
+				"Calendars/user/reminders"
 			]
 		},
 		"notifications": {
 			"notices": { /* track message type to show notification as Q.Notice */
 				"Calendars/reminder": {
 					"timeout": 10
+				},
+				"Calendars/waitlist/offer": {
+					"timeout": 20
+				},
+				"Calendars/deal/confirmed": {
+					"timeout": 15
+				},
+				"Calendars/deal/failed": {
+					"timeout": 20
+				},
+				"Calendars/deal/near": {
+					"timeout": 15
 				},
 				"Media/livestream/started": {
 					"timeout": 10
@@ -358,7 +529,90 @@
 				"duration": 31536000 /* 1 year in seconds */
 			},
 			"allowAutoCharge": false,
-			"admins": ["Calendars/admins", "Users/owners", "Users/admins"]
+			"admins": ["Calendars/admins", "Users/owners", "Users/admins"],
+			"staffAccess": { /* what each label that works an event gets on it: label => admin level. 30 is "manage". 0 leaves a label out */
+				"Calendars/staff": 30,
+				"Calendars/organizers": 30,
+				"Calendars/matchmakers": 30
+			}
+		},
+		"alerts": {
+			"max": 20 /* the most alerts one person can have. Each one subscribes them to four streams around a place */
+		},
+		"digest": {
+			"max": 8 /* the most services a summary lists, in Telegram (each has a button) and by email. The rest are counted */
+		},
+		"telegram": {
+			"meters": 10000, /* how far from a place a person shares in the bot that /near looks. One of Places/nearby/meters */
+			"limit": 5 /* how many services the bot lists for /book and /near */
+		},
+		"deals": { /* events that run only if enough people book: see Calendars_Deal */
+			"hoursMax": 720, /* the longest time before the start that an availability can ask for a decision */
+			"confirmAt": "minimum", /* "minimum" confirms an event the moment it has enough people, "deadline" waits for the decision time */
+			"nudgeWhenMissing": 2 /* tell the people who booked, and the provider's followers, when this many or fewer places are missing */
+		},
+		"online": { /* events with an online part: see Calendars_Online */
+			"joinOpensMinutes": 10, /* people who booked can join this many minutes before the start. They can join until the end */
+			"hostOpensMinutes": 30, /* the staff and the provider can join, and open the room, this many minutes before the start */
+			"keepOpenMinutes": 0 /* the join button stays this many minutes after the end, for sessions that run over */
+		},
+		"presence": { /* the signed record of when a person was at an online event, and how much of it. See Calendars_Presence */
+			"hostSees": "both", /* what the people who run an event see of the others: "both" lists each person and the totals, "each" the list only, "aggregate" the totals only. An event's presence.hostSees overrides it */
+			"beatSeconds": 15, /* a page in the room reports this often */
+			"maxGapSeconds": 45, /* a silence longer than this ends the interval, and the next beat starts another */
+			"maxIntervals": 40,
+			"maxBuckets": 90, /* the series by the minute is merged in pairs past this many */
+			"matchThreshold": 0.6 /* the distance between two face templates under which they are the same person */
+		},
+		"program": { /* rounds of small rooms inside an online event: breakouts, speed dating, roaming. See Calendars_Program */
+			"maxRounds": 30,
+			"maxPeople": 400,
+			"tableTitle": "Table {n}",
+			"presets": { /* the plan that each preset starts from. A request overrides any key. Rounds 0 with pairs means that everybody meets everybody */
+				"breakout": {"mode": "forced", "grouping": "size", "size": 4, "rounds": 1, "seconds": 600, "countdown": 30, "gap": 0},
+				"interest": {"mode": "forced", "grouping": "interest", "size": 5, "rounds": 1, "seconds": 600, "countdown": 30, "gap": 0},
+				"speedDating": {"mode": "forced", "grouping": "pairs", "size": 2, "rounds": 0, "seconds": 240, "countdown": 15, "gap": 15},
+				"roaming": {"mode": "roaming", "grouping": "size", "size": 6, "rounds": 1, "seconds": 0, "countdown": 0, "gap": 0}
+			}
+		},
+		"providers": {
+			"taglineMax": 140,
+			"aboutMax": 4000,
+			"imageMaxBytes": 4000000, /* the most a logo or a cover can be, before it is cut to the sizes in Q/images/Calendars/provider */
+			"servicesLimit": 24, /* how many services a provider's page lists */
+			"reviewRelation": null, /* the relation type of the review streams that are related to a provider's page. They need the attributes rating and reviewerId. An app that collects reviews sets it */
+			"reviewsLimit": 5,
+			"fonts": { /* the choices of font for a provider's page. A provider picks a key, never a font name or any CSS */
+				"sans": "system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+				"serif": "Georgia, \"Times New Roman\", serif",
+				"rounded": "\"Trebuchet MS\", \"Segoe UI\", system-ui, sans-serif",
+				"mono": "ui-monospace, Menlo, Consolas, monospace"
+			}
+		},
+		"directory": {
+			"limit": 12, /* results in a page. A request can ask for up to limitMax */
+			"limitMax": 50,
+			"candidatesMax": 2000, /* how many availabilities, newest first, a search looks through */
+			"inDemandMin": 3, /* bookings in the last demandDays days for a service or a provider to be "in demand" */
+			"demandDays": 30
+		},
+		"ratings": { /* the Users_Vote types that hold the ratings the directory shows. An app that collects ratings names them */
+			"service": null,
+			"provider": null
+		},
+		"waitlist": {
+			"holdSeconds": 3600, /* how long a place is held for the person offered it. An event can set waitlistHoldSeconds */
+			"skipOver": false /* true offers a place to the next person it fits when the first in line needs more than is free. False keeps strict order */
+		},
+		"checkin": {
+			"skipGames": false /* true keeps a check-in from also recording an arrival with the Games plugin */
+		},
+		"relatedParticipants": {
+			"labels": { /* what customers see for the people and animals they bring: kind => words. An organizer can set others on a service, an availability or an event */
+				"child": {"singular": "Kid", "plural": "Kids", "priceFactor": 1},
+				"pet": {"singular": "Pet", "plural": "Pets", "priceFactor": 1},
+				"other": {"singular": "Guest", "plural": "Guests", "priceFactor": 1}
+			}
 		},
 		"newEvent": {
 			"location": true,

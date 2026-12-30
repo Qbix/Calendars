@@ -28,7 +28,8 @@ Q.Tool.define("Calendars/service/browser", function(options) {
 
 {
 	communityId: Users.currentCommunityId,
-	onCreate: new Q.Event()
+	onCreate: new Q.Event(),
+	onRelatedParticipants: new Q.Event() // fires with the related participants ticked for the booking
 },
 
 {
@@ -57,14 +58,17 @@ Q.Tool.define("Calendars/service/browser", function(options) {
 		tool.$payment = tool.$('.Calendars_service_browser_payment');
 		tool.$location = tool.$('.Calendars_service_browser_location');
 		tool.$teleconference = tool.$('.Calendars_service_browser_teleconference');
+		tool.$attend = tool.$('.Calendars_service_browser_attend');
+		tool.$attendStep = $('input.Calendars_composer_step', tool.$attend);
 		tool.$locationStep = $('input.Calendars_composer_step', tool.$location);
 		tool.$time = tool.$('.Calendars_service_browser_time');
+		tool.$relatedParticipants = tool.$('.Calendars_service_browser_relatedParticipants');
 		tool.$eventUrl = true;
 		tool.$privacy = tool.$('.Calendars_service_browser_privacy');
 		tool.$continue = tool.$('.Calendars_service_browser_share');
 		tool.$timeslotStep = $("input.Calendars_composer_step", tool.$time);
 
-		tool.$availabilityStep.add(tool.$locationStep).add(tool.$timeslotStep).on('change', function () {
+		tool.$availabilityStep.add(tool.$locationStep).add(tool.$timeslotStep).add(tool.$attendStep).on('change', function () {
 			tool.prepareSteps();
 		});
 
@@ -116,6 +120,12 @@ Q.Tool.define("Calendars/service/browser", function(options) {
 			});
 		});
 
+		// how the customer attends an availability that is held both in person and online
+		tool.$attend.on(Q.Pointer.fastclick, 'button[data-attend]', function () {
+			tool.setAttend($(this).attr('data-attend'));
+			return false;
+		});
+
 		$(".Calendars_recurring_dialog_controls > [data-value]", tool.$time).on(Q.Pointer.fastclick, function () {
 			$(this).addClass("Q_selected").siblings().removeClass("Q_selected");
 		});
@@ -147,11 +157,20 @@ Q.Tool.define("Calendars/service/browser", function(options) {
 			tool.$location.show();
 		}
 
-		var teleconference = availabilityTool.stream.getAttribute('teleconference') || availabilityTool.stream.getAttribute('livestream'); //livestream is for backward compatibility
-		if (teleconference === "true") {
+		// held in person, online or both. Only a hybrid availability lets the customer choose
+		var mode = Calendars.availabilityMode(availabilityTool.stream);
+		if (mode !== 'inPerson') {
 			tool.$teleconference.show();
 		} else {
 			tool.$teleconference.hide();
+		}
+		if (mode === 'hybrid') {
+			tool.$attend.show();
+			tool.setAttend('inPerson', true);
+		} else {
+			tool.$attend.hide();
+			tool.attend = null;
+			tool.$attendStep.val('');
 		}
 
 		var assetsTemplate = availabilityTool.stream.getAttribute('serviceTemplate');
@@ -177,6 +196,8 @@ Q.Tool.define("Calendars/service/browser", function(options) {
 		}
 		$(".Calendars_service_browser_labels .value", tool.$privacy).html(labelSelected);
 
+		tool.setupRelatedParticipants(availabilityTool.stream);
+
 		// request additional data
 		tool.$availabilityStep.val('').trigger('change');
 		Q.req("Calendars/availability/response", "data", function (err, response) {
@@ -194,7 +215,10 @@ Q.Tool.define("Calendars/service/browser", function(options) {
 					return;
 				}
 
-				var timeZone = JSON.parse(this.fields.location).timeZone;
+				// an event with no venue (a teleconference) has no location to read the timezone from
+				var location = this.fields.location ? JSON.parse(this.fields.location) : null;
+				var timeZone = (location && location.timeZone) || this.getAttribute("timezoneName")
+					|| availabilityTool.stream.getAttribute("timezone");
 				var startTime = this.getAttribute("startTime") * 1000;
 				var hour = (new Date(startTime)).toLocaleString('en-US', {hour: '2-digit', hour12: false, minute: '2-digit', timeZone: timeZone}).replace(/^0+/, '');
 				var weekDay = (new Date(startTime)).toLocaleString('en-US', {weekday: 'short', timeZone: timeZone});
@@ -210,6 +234,67 @@ Q.Tool.define("Calendars/service/browser", function(options) {
 			}
 		});
 	},
+	/**
+	 * Choose how the customer attends an availability held both in person and online. The choice is in tool.attend,
+	 * is sent when the customer continues, and changes the quote when the site prices the two differently.
+	 * @method setAttend
+	 * @param {String} attend "inPerson" or "online"
+	 * @param {Boolean} [quietly] Pass true to set it without telling the steps that it changed
+	 */
+	setAttend: function (attend, quietly) {
+		var tool = this;
+		tool.attend = attend;
+		$('button[data-attend]', tool.$attend).each(function () {
+			$(this).toggleClass('Q_selected', $(this).attr('data-attend') === attend);
+		});
+		tool.$attendStep.val(attend);
+		if (!quietly) {
+			tool.$attendStep.trigger('change');
+		}
+	},
+	/**
+	 * Offer the customer a way to bring related participants (children, pets) when the availability allows it.
+	 * That takes the availability's "relatedParticipants" attribute or labels of its own ("relatedParticipantLabels"),
+	 * and the config entry
+	 * Assets/service/relatedParticipants/Calendars/relatedParticipant, and a logged-in user. The related participants ticked
+	 * are in tool.relatedParticipants, and are sent when the customer continues.
+	 * @method setupRelatedParticipants
+	 * @param {Streams.Stream} availability The availability stream
+	 */
+	setupRelatedParticipants: function (availability) {
+		var tool = this;
+		var state = tool.state;
+		var type = "Calendars/relatedParticipant";
+		var allowed = !!((availability.getAttribute('relatedParticipants')
+				|| !Q.isEmpty(availability.getAttribute('relatedParticipantLabels')))
+			&& Users.loggedInUserId()
+			&& Q.getObject(['Assets', 'service', 'relatedParticipants', type], Q));
+		var $host = tool.$relatedParticipants.find('.Calendars_service_browser_relatedParticipants_host');
+		tool.relatedParticipants = [];
+		if (!allowed) {
+			tool.$relatedParticipants.hide();
+			tool.prepareSteps();
+			return;
+		}
+		tool.$relatedParticipants.show();
+		$host.empty().tool('Calendars/relatedParticipants', {
+			publisherId: availability.fields.publisherId,
+			streamName: availability.fields.name,
+			streamType: type,
+			showHeading: true,
+			onChange: function (selected) {
+				tool.relatedParticipants = selected.map(function (c) {
+					return {publisherId: c.publisherId, streamName: c.streamName};
+				});
+				// on a drop-off the customer takes no place of their own, so there is nothing to book without one
+				$('input.Calendars_composer_step', tool.$relatedParticipants)
+					.val(this.dropOff && !selected.length ? '' : 'true');
+				tool.prepareSteps();
+				Q.handle(state.onRelatedParticipants, tool, [tool.relatedParticipants]);
+			}
+		}).activate();
+		tool.prepareSteps();
+	},
 	prepareSteps: function () {
 		var tool = this;
 		var loc = tool.child('Places_location');
@@ -222,8 +307,10 @@ Q.Tool.define("Calendars/service/browser", function(options) {
 			[tool.$payment],
 			[tool.$location],
 			[tool.$teleconference],
+			[tool.$attend],
 			[tool.$privacy],
-			[tool.$time]
+			[tool.$time],
+			[tool.$relatedParticipants]
 		],
 		function (i, step) {
 			var valid = true;
@@ -313,10 +400,21 @@ Q.Tool.define("Calendars/service/browser", function(options) {
 		var fields = {
 			publisherId: state.communityId,
 			availability: state.availability,
-			teleconference: teleconference === "true" ? teleconferenceUrl ? teleconferenceUrl : "online" : "",
+			teleconference: Calendars.isOnline(teleconference) ? teleconferenceUrl ? teleconferenceUrl : "online" : "",
 			timeSlots: timeSlots,
 			recurring: $("[data-value=recurring]", tool.$time).hasClass("Q_selected")
 		};
+
+		// how the customer attends, when the availability is held both in person and online
+		if (tool.attend) {
+			fields.attend = tool.attend;
+		}
+
+		// related participants (kids, pets, ...) the customer brings, set by whatever tool offers them
+		// as tool.relatedParticipants = [{publisherId: ..., streamName: ...}, ...]
+		if (Q.isArrayLike(tool.relatedParticipants) && tool.relatedParticipants.length) {
+			fields.relatedParticipants = tool.relatedParticipants;
+		}
 
 		// set local time zone
 		var intl = Q.Intl.calendar();

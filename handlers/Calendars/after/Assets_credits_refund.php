@@ -13,6 +13,12 @@ function Calendars_after_Assets_credits_refund($params)
         return;
     }
 
+    // Only leaving the event is a cancellation. Credits given back while the customer
+    // stays (a group discount, a refund after a review) must not remove them from it.
+    if (Q::ifset($params, 'reason', null) !== Assets::LEFT_PAID_STREAM) {
+        return;
+    }
+
     $stream = Streams_Stream::fetch($fromPublisherId, $fromPublisherId, $fromStreamName);
     $participant = new Streams_Participant();
     $participant->publisherId = $stream->publisherId;

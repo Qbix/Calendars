@@ -85,6 +85,7 @@
 
 .Calendars_attendance_person {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
 	padding: 0.45em 0.5em;
 	border-bottom: 1px solid #f0f0f0;
@@ -118,6 +119,49 @@
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
+}
+
+/* the kids, pets and others a person registered, one line for each kind */
+
+.Calendars_attendance_related {
+	flex: 0 0 100%;
+	box-sizing: border-box;
+	/* in line with the name: the avatar is 40px and has 0.7em after it */
+	padding: 0.15em 0 0.1em calc(40px + 0.7em);
+	font-size: 0.9em;
+	line-height: 1.35;
+	color: #444;
+}
+
+.Calendars_attendance_related_kind {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 0.4em;
+}
+
+.Calendars_attendance_related_icon {
+	flex: 0 0 auto;
+}
+
+.Calendars_attendance_related_label {
+	flex: 0 0 auto;
+	font-weight: 600;
+}
+
+.Calendars_attendance_related_label::after {
+	content: ":";
+}
+
+.Calendars_attendance_related_names {
+	flex: 1 1 8em;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.Calendars_attendance_related_totals {
+	padding: 0.3em 0.2em 0;
+	font-size: 0.9em;
+	color: #444;
 }
 
 /* in a dialog */
@@ -169,4 +213,16 @@
 	text-align: center;
 	font-size: 1.3em;
 	line-height: 1;
+}
+
+/* a person who attends from afar */
+.Calendars_attendance_online {
+	flex: 0 0 auto;
+	margin-left: 8px;
+	padding: 2px 8px;
+	font-size: 0.8em;
+	font-weight: 600;
+	color: #1d4e89;
+	background: #e3eefb;
+	border-radius: 999px;
 }

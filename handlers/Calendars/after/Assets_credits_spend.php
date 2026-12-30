@@ -14,11 +14,7 @@ function Calendars_after_Assets_credits_spend($params)
     }
 
     $stream = Streams_Stream::fetch($toPublisherId, $toPublisherId, $toStreamName, true);
-    $paymentsInfo = Assets_Credits::getPaymentsInfo($fromUserId, array(
-        'publisherId' => $toPublisherId,
-        'streamName'  => $toStreamName
-    ), null, $referrerUserId);
-    if ($paymentsInfo["conclusion"]["fullyPaid"]) {
+    if (Calendars_Event::fullyPaid($stream, $fromUserId, $referrerUserId)) {
         // TODO: check whether event requires approval,
         // and whether the user has been approved.
         // For now, just let them attend the event and see its location.

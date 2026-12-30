@@ -18,8 +18,8 @@ function Calendars_after_Streams_unrelateTo_Calendars_event($params)
 		$rel->toStreamName
 	);
 
-	// No refund after event start
-	// TODO: later make the formula depend on seconds before or after start of event
+	// No refund after event start. Before it, the amount depends on the time left
+	// when a cancellation schedule is configured (Calendars_Event::refundAmount).
 	if ((int)$event->getAttribute('startTime') <= time()) {
 		return true;
 	}
@@ -34,11 +34,15 @@ function Calendars_after_Streams_unrelateTo_Calendars_event($params)
 	if (!$payments["conclusion"]["amount"]) {
 		return true;
 	}
+	$net = $payments["conclusion"]["amount"] - Q::ifset($payments, "conclusion", "refunded", 0);
+	if ($net <= 0) {
+		return true;
+	}
 
-	// Refund FROM event publisher TO the user
+	// Refund FROM event publisher TO the user, less any fee the cancellation schedule keeps
 	Assets_Credits::refund(
 		null,                      // community
-        $payments["conclusion"]["amount"],             // amount
+        Calendars_Event::refundAmount($event, $net),   // amount
 		Assets::LEFT_PAID_STREAM,  // reason
         $payments["conclusion"]["toUserId"],           // fromUserId (publisher or host)
         $payments["conclusion"]["fromUserId"],         // toUserId (registered)

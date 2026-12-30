@@ -48,14 +48,18 @@ function Calendars_after_Streams_leave($params)
 			)
 		);
 
-		if (!$payments['conclusion']['amount']) {
+		// what was paid and not refunded since, less the fee the cancellation schedule keeps (none by default)
+		$net = $payments['conclusion']['amount'] - Q::ifset($payments, 'conclusion', 'refunded', 0);
+		if (!$payments['conclusion']['amount'] || $net <= 0) {
 			continue; // no payment OR already refunded
 		}
+		$refund = Calendars_Event::refundAmount($event, $net);
 
-		// Refund FROM event host to TO the registered
+		// Refund FROM event host to TO the registered. A refund of 0 is still recorded, because
+		// a cancellation row is what makes a later booking of the same event pay again.
 		Assets_Credits::refund(
 			null,                      // community
-			$payments['conclusion']['amount'],          // exact amount paid
+			$refund,                   // what the schedule gives back of the amount paid
 			Assets::LEFT_PAID_STREAM,  // refund reason
             $payments['conclusion']['toUserId'],        // event publisher (receiver of original payment)
             $payments['conclusion']['fromUserId'],      // registered

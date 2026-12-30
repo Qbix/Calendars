@@ -55,9 +55,22 @@ Q.Tool.define("Calendars/availability/preview", ["Streams/preview"], function(op
 				stream.join();
 			}
 
-			// on any field changes we refresh tool
+			// on any field changes we refresh tool, except the counts and times that move when people join.
+			// The tool does not show them, and refreshing on them made the page hang when the Streams node
+			// server was running: a stream that comes back inside a related response can carry older counts
+			// than the cached one, so the two responses kept changing each other's fields, and each change
+			// refreshed the tool, which fetched both responses again, without end.
+			var ignoredFields = [
+				'participatingCount', 'invitedCount', 'leftCount', 'arrivedCount',
+				'arrivedRatio', 'messageCount', 'updatedTime'
+			];
 			stream.onFieldChanged("").set(function (fields, changed) {
-				tool.refresh();
+				var onlyCounts = !Q.isEmpty(changed) && Object.keys(changed).every(function (name) {
+					return ignoredFields.indexOf(name) >= 0;
+				});
+				if (!onlyCounts) {
+					tool.refresh();
+				}
 				tool.element.classList.remove('Q_working');
 			}, tool);
 
@@ -123,19 +136,20 @@ Q.Tool.define("Calendars/availability/preview", ["Streams/preview"], function(op
 
 				}, {
 					method: 'post',
-					fields: {
+					fields: Q.extend({
 						template: state.serviceTemplate,
-						location: state.location,
+						mode: state.mode,
+						location: state.mode === "online" ? null : state.location,
 						timeSlots: state.timeSlots,
-						teleconference: $('.Calendars_availability_composer_teleconference', dialog).attr("data-teleconference") === "true",
-						teleconferenceUrl: $("input[name=teleconference]", dialog).val(),
+						teleconference: state.mode !== "inPerson" && $('.Calendars_availability_composer_teleconference', dialog).attr("data-teleconference") === "true",
+						teleconferenceUrl: state.mode === "inPerson" ? "" : $("input[name=teleconference]", dialog).val(),
 						timezone: $("select[name=timezoneName]", dialog).val(),
 						recurringStartDate: $('input[name=recurringStartDate]', dialog).val(),
 						recurringEndDate: $('input[name=recurringEndDate]', dialog).val(),
 						labels: labels,
 						peopleMin: $('input[name=peopleMin]', dialog).val(),
 						peopleMax: $('input[name=peopleMax]', dialog).val()
-					}
+					}, Q.extend(tool.relatedParticipantFields(), tool.dealFields(dialog)))
 				});
 			}, {
 				peopleMin: Q.getObject('Calendars.Event.defaults.peopleMin', Q) || 2,
@@ -308,14 +322,15 @@ Q.Tool.define("Calendars/availability/preview", ["Streams/preview"], function(op
 									tool.element.classList.remove('Q_working');
 								}, {
 									method: "put",
-									fields: {
+									fields: Q.extend({
 										availability: {
 											publisherId: tool.stream.fields.publisherId,
 											streamName: tool.stream.fields.name
 										},
-										location: state.location,
-										teleconference: $('.Calendars_availability_composer_teleconference', dialog).attr("data-teleconference") === "true",
-										teleconferenceUrl: $("input[name=teleconference]", dialog).val(),
+										mode: state.mode,
+										location: state.mode === "online" ? null : state.location,
+										teleconference: state.mode !== "inPerson" && $('.Calendars_availability_composer_teleconference', dialog).attr("data-teleconference") === "true",
+										teleconferenceUrl: state.mode === "inPerson" ? "" : $("input[name=teleconference]", dialog).val(),
 										timezone: $("select[name=timezoneName]", dialog).val(),
 										template: state.serviceTemplate,
 										timeSlots: state.timeSlots,
@@ -324,7 +339,7 @@ Q.Tool.define("Calendars/availability/preview", ["Streams/preview"], function(op
 										labels: labels,
 										peopleMin: $("input[name=peopleMin]", dialog).val(),
 										peopleMax: $("input[name=peopleMax]", dialog).val()
-									}
+									}, Q.extend(tool.relatedParticipantFields(), tool.dealFields(dialog)))
 								});
 							}, {
 								recurringStartDate: tool.stream.getAttribute('recurringStartDate'),
@@ -340,10 +355,13 @@ Q.Tool.define("Calendars/availability/preview", ["Streams/preview"], function(op
 					}
 	
 					if (!Q.isEmpty(actions)) {
+						// The Streams/preview tool rebuilds its Q/actions from its own "actions" option each time
+						// the stream changes, and that drops anything added from outside, which left the card
+						// without its edit button. Put these actions in that option so they are rebuilt with it.
+						var previewActions = Q.extend({}, tool.preview.state.actions);
+						tool.preview.state.actions = Q.extend(previewActions, 10, {actions: actions});
 						setTimeout(function () {
-							$toolElement.plugin('Q/actions', {
-								actions: actions
-							});
+							tool.preview.actions();
 						}, 100);
 					}
 				});
@@ -444,9 +462,62 @@ Q.Tool.define("Calendars/availability/preview", ["Streams/preview"], function(op
 			})
 		});
 	},
+	/**
+	 * The request fields of the related participant settings in the open form, or none when the site does not
+	 * offer them
+	 * @method relatedParticipantFields
+	 * @return {Object}
+	 */
+	relatedParticipantFields: function () {
+		return this.relatedLabelsTool ? this.relatedLabelsTool.fields() : {};
+	},
+	/**
+	 * Show the controls for an event that runs only if enough people book it when its box is ticked, and put the
+	 * site's usual minimum in the field when the person has not typed one
+	 * @method activateDeal
+	 * @param {jQuery} $parent
+	 */
+	activateDeal: function ($parent) {
+		var $on = $("input[name=dealOn]", $parent);
+		var $fields = $(".Calendars_availability_composer_deal_fields", $parent);
+		var $min = $("input[name=peopleMin]", $parent);
+		var usual = Q.getObject('Calendars.Event.defaults.peopleMin', Q) || 2;
+		var filled = false;
+		var _toggle = function () {
+			var on = $on.is(':checked');
+			$fields.toggle(on);
+			if (on && !$min.val()) {
+				$min.val(Math.max(2, usual));
+				filled = true;
+			} else if (!on && filled) {
+				$min.val('');
+				filled = false;
+			}
+		};
+		$on.off('change.Calendars_deal').on('change.Calendars_deal', _toggle);
+		_toggle();
+	},
+	/**
+	 * The request fields of the deal settings in the open form. With the box unticked they ask the server to
+	 * remove the availability's own setting.
+	 * @method dealFields
+	 * @param {Element|jQuery} dialog
+	 * @return {Object}
+	 */
+	dealFields: function (dialog) {
+		var $dialog = $(dialog);
+		if (!$("input[name=dealOn]", $dialog).is(':checked')) {
+			return {dealHours: ''};
+		}
+		return {
+			dealHours: $("input[name=dealHours]", $dialog).val(),
+			dealConfirmAt: $("select[name=dealConfirmAt]", $dialog).val()
+		};
+	},
 	openDialog: function (saveCallback, fields) {
 		var tool = this;
 		var state = this.state;
+		tool.relatedLabelsTool = null;
 
 		var _selectTemplate = function () {
 			var assetsServicePreview = this;
@@ -465,6 +536,9 @@ Q.Tool.define("Calendars/availability/preview", ["Streams/preview"], function(op
 					payment: this.getAttribute('payment'),
 					link: this.getAttribute('link')
 				};
+				if (tool.relatedLabelsTool) {
+					tool.relatedLabelsTool.inheritFrom(this, 'service');
+				}
 			});
 		};
 
@@ -523,7 +597,7 @@ Q.Tool.define("Calendars/availability/preview", ["Streams/preview"], function(op
 		var $controls = null;
 		Q.Template.render(
 			"Calendars/availability/composer",
-			Q.extend({},{text: tool.text.availabilities.NewAvailability}, fields),
+			Q.extend({},{text: tool.text.availabilities.NewAvailability, online: tool.text.online}, fields),
 			function (err, html) {
 				if (err) {
 					return;
@@ -547,6 +621,9 @@ Q.Tool.define("Calendars/availability/preview", ["Streams/preview"], function(op
 				var $parent = null;
 				if (this instanceof $) {
 					$parent = this;
+				} else if (arguments[0] && arguments[0].nodeType === 1) {
+					// Q.Columns calls onActivate(div, options, index, data)
+					$parent = $(arguments[0]);
 				} else {
 					$parent = $(arguments[2]);
 				}
@@ -575,6 +652,17 @@ Q.Tool.define("Calendars/availability/preview", ["Streams/preview"], function(op
 						venue: locationAttr.venue,
 						area: Q.getObject("area.text", locationAttr)
 					};
+					// editing keeps the place it has unless another one is chosen
+					if (!state.location) {
+						state.location = {
+							publisherId: Q.Users.communityId,
+							placeId: locationAttr.placeId,
+							venue: locationAttr.venue,
+							latitude: locationAttr.latitude,
+							longitude: locationAttr.longitude,
+							address: locationAttr.address || locationAttr.venue
+						};
+					}
 				}
 				$locationToolElement = $(".Calendars_availability_composer_location", $parent).tool("Places/location", {
 					publisherId: Q.Users.communityId,
@@ -604,11 +692,25 @@ Q.Tool.define("Calendars/availability/preview", ["Streams/preview"], function(op
 					offset = Math.abs(offset);
 					return "GMT" + sign + Math.round(offset/60);
 				}());
+				// how it is held: in person, online or both. An availability made before there was a mode has the mode its fields give
+				var $step2 = $(".Calendars_availability_steps[data-step=2]", $parent);
+				var _setMode = function (mode) {
+					state.mode = mode;
+					$step2.attr("data-mode", mode);
+					$(".Calendars_availability_composer_mode_buttons button", $parent).each(function () {
+						$(this).toggleClass("Q_selected", $(this).attr("data-mode") === mode);
+					});
+				};
+				_setMode(tool.stream ? Q.Calendars.availabilityMode(tool.stream) : "inPerson");
+				$(".Calendars_availability_composer_mode_buttons button", $parent).on(Q.Pointer.fastclick, function () {
+					_setMode($(this).attr("data-mode"));
+					return false;
+				});
 				var $teleconferenceUrl = $("input[name=teleconference]", $teleconference);
 				var $teleconferenceUrlPlaceHolder = $teleconferenceUrl.closest(".Q_placeholders_container");
 				var $scheduleOnlineConference = $("button[name=scheduleOnlineConference]", $teleconference);
 				if (tool.stream) {
-					var isTeleConference = tool.stream.getAttribute("teleconference") === "true" || tool.stream.getAttribute("livestream") === "true"; //"livestream" is for backward compatibility
+					var isTeleConference = Q.Calendars.isOnline(tool.stream.getAttribute("teleconference")) || Q.Calendars.isOnline(tool.stream.getAttribute("livestream")); //"livestream" is for backward compatibility
 					var teleconferenceUrl = tool.stream.getAttribute("teleconferenceUrl") || tool.stream.getAttribute("livestreamUrl");
 					var timezoneName = tool.stream.getAttribute("timezone");
 					$teleconference.attr("data-teleconference", isTeleConference);
@@ -673,6 +775,34 @@ Q.Tool.define("Calendars/availability/preview", ["Streams/preview"], function(op
 
 					$("input[name=peopleMin]", $parent).val(tool.stream.getAttribute('peopleMin'));
 					$("input[name=peopleMax]", $parent).val(tool.stream.getAttribute('peopleMax'));
+
+					var deal = tool.stream.getAttribute('deal');
+					if (deal && deal.hours) {
+						$("input[name=dealOn]", $parent).prop('checked', true);
+						$("input[name=dealHours]", $parent).val(deal.hours);
+						$("select[name=dealConfirmAt]", $parent).val(deal.confirmAt || 'minimum');
+					}
+				}
+
+				// an event that runs only if enough people book it
+				tool.activateDeal($parent);
+
+				// the kids, pets or others a customer can register, when the site offers that
+				if (Q.getObject('Assets.service.relatedParticipants', Q)) {
+					$(".Calendars_availability_composer_relatedParticipants", $parent).tool("Calendars/relatedParticipantLabels", {
+						labels: tool.stream ? tool.stream.getAttribute('relatedParticipantLabels') : null,
+						dropOff: tool.stream ? tool.stream.getAttribute('dropOff') : null
+					}).activate(function () {
+						var editor = tool.relatedLabelsTool = this;
+						var template = state.serviceTemplate || (tool.stream && tool.stream.getAttribute('serviceTemplate'));
+						if (template) {
+							Q.Streams.get(template.publisherId, template.streamName, function () {
+								editor.inheritFrom(this, 'service');
+							});
+						} else {
+							editor.inheritFrom(null, 'service');
+						}
+					});
 				}
 
 				// recurring startDate, endDate
@@ -741,9 +871,18 @@ Q.Tool.define("Calendars/availability/preview", ["Streams/preview"], function(op
 							return false;
 						}
 
-						if (currentStep === 2 && !($teleconference.attr("data-teleconference") === "true" || $teleconference.attr("data-location") === "true")) {
-							Q.alert(tool.text.availabilities.NewAvailability.SelectLocation);
-							return false;
+						if (currentStep === 2) {
+							// what each way of holding it needs: a place, an online part, or both
+							var needsPlace = state.mode !== "online";
+							var needsOnline = state.mode !== "inPerson";
+							if (needsPlace && !state.location) {
+								Q.alert(tool.text.online.NeedLocation);
+								return false;
+							}
+							if (needsOnline && $teleconference.attr("data-teleconference") !== "true") {
+								Q.alert(tool.text.online.NeedOnline);
+								return false;
+							}
 						}
 
 						if (currentStep === 3 && Q.isEmpty(state.timeSlots)) {
@@ -808,8 +947,16 @@ Q.Template.set("Calendars/availability/composer",
 		<h2>{{text.SelectTemplate}}</h2>
 		<div class="Calendars_availability_composer_templates"></div>
 	</div>
-	<div class="Calendars_availability_steps" data-step="2">
-		<h2>{{text.SelectLocation}}</h2>
+	<div class="Calendars_availability_steps" data-step="2" data-mode="inPerson">
+		<div class="Calendars_availability_composer_mode">
+			<h2>{{online.ModeLabel}}</h2>
+			<div class="Calendars_availability_composer_mode_buttons">
+				<button type="button" class="Q_button" data-mode="inPerson">{{online.InPerson}}</button>
+				<button type="button" class="Q_button" data-mode="online">{{online.Online}}</button>
+				<button type="button" class="Q_button" data-mode="hybrid">{{online.Both}}</button>
+			</div>
+		</div>
+		<h2 class="Calendars_availability_composer_place_title">{{text.SelectLocation}}</h2>
 		<div class="Calendars_availability_composer_location"></div>
 		<div class="Calendars_availability_composer_teleconference">
 			<button class="Q_button" name="scheduleOnlineConference">{{text.ScheduleOnlineConference}}</button>
@@ -861,6 +1008,21 @@ Q.Template.set("Calendars/availability/composer",
 			<label for="peopleMax"><span>{{text.PeopleMax}}</span> <input name="peopleMax" type="text" maxlength="4" value="{{peopleMax}}" class="Calendars_minmax"></label>
 			<label for="labels"><span>{{text.PeopleLabels}}</span> <select name="labels" class="Calendars_availability_composer_labels"></select></label>
 		</div>
+		<div class="Calendars_availability_composer_deal">
+			<label class="Calendars_availability_composer_deal_on"><input type="checkbox" name="dealOn"> <b>{{text.DealLabel}}</b></label>
+			<div class="Calendars_availability_composer_deal_fields" style="display:none">
+				<label for="peopleMin"><span>{{text.DealMinimum}}</span> <input name="peopleMin" type="text" maxlength="4" value="" class="Calendars_minmax"></label>
+				<label for="dealHours"><span>{{text.DealHours}}</span> <input name="dealHours" type="text" maxlength="3" value="24" class="Calendars_minmax"></label>
+				<label for="dealConfirmAt"><span>{{text.DealConfirmAt}}</span>
+					<select name="dealConfirmAt">
+						<option value="minimum">{{text.DealAtMinimum}}</option>
+						<option value="deadline">{{text.DealAtDeadline}}</option>
+					</select>
+				</label>
+				<p class="Calendars_availability_composer_hint">{{text.DealHint}}</p>
+			</div>
+		</div>
+		<div class="Calendars_availability_composer_relatedParticipants"></div>
 	</div>
 	<div class="Calendars_availability_buttons" data-step="1">
 		<button name="back" class="Q_button">&lt; {{text.Back}}</button>

@@ -17,6 +17,8 @@ function Calendars_after_Streams_Stream_save_Assets_service($params)
 			'publisherId' => $assetsService->publisherId,
 			'streamName' => $assetsService->name,
 			'price' => $assetsService->getAttribute('price'),
+			'currency' => $assetsService->getAttribute('currency'),
+			'requiredParticipants' => $assetsService->getAttribute('requiredParticipants'),
 			'payment' => $assetsService->getAttribute('payment'),
 			'link' => $assetsService->getAttribute('link')
 		));

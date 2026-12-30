@@ -24,6 +24,10 @@
  * @param {string} [$_REQUEST.publisherId=Users::loggedInUser()->id] Optional. The user who would publish the event. Defaults to the logged-in user.
  * @param {string} [$_REQUEST.communityId=Users::communityId()] Optional. The user id of the community, which will publish the streams to which this event would be related. Defaults to the main community's id.
  * @param {string|array} [$_REQUEST.experienceId="main"] Can set one or more ids of community experiences the event will be related to.
+ * @param {string} [$_REQUEST.attend] "inPerson" or "online", for an availability held both ways. Without it, in person.
+ * @optional
+ * @param {array} [$_REQUEST.relatedParticipants] Related participants (kids, pets, ...) the user brings when booking an availability,
+ *  as array(array("publisherId" => ..., "streamName" => ...), ...). Each takes a place and is charged like a seat.
  * @optional
  */
 function Calendars_event_post($params) {
@@ -37,6 +41,12 @@ function Calendars_event_post($params) {
 
 		$params["recurring"] = filter_var($params["recurring"], FILTER_VALIDATE_BOOLEAN);
 		$userId = Users::loggedInUser(true)->id;
+		$relatedParticipants = Q::ifset($params, 'relatedParticipants', null);
+		if (!is_array($relatedParticipants)) {
+			$relatedParticipants = null;
+		}
+		// how they will attend, if the availability is held both in person and online. Refused if it is not offered
+		$params['attend'] = Calendars_Online::chooseAttend($availabilityStream, Q::ifset($params, 'attend', null));
 		$creditsAmount = Assets_Credits::amount(null, $userId);
 
 		// if user not admin check payments
@@ -59,8 +69,17 @@ function Calendars_event_post($params) {
 
 		// try to join user to all events created
 		foreach ($events as $event) {
+			$goingOptions = array("autoCharge" => true, "attend" => $params['attend']);
+			if ($relatedParticipants) {
+				$goingOptions['relatedParticipants'] = $relatedParticipants;
+			}
 			try {
-				Calendars_Event::going($event, $userId, 'yes', array("autoCharge" => true));
+				Calendars_Event::going($event, $userId, 'yes', $goingOptions);
+			} catch (Streams_Exception_Full $e) {
+				// a booking with related participants that doesn't fit has to say so
+				if ($relatedParticipants) {
+					throw $e;
+				}
 			} catch (Exception $e) {
 				// if payment required and user short of credits and exception throws during charge
 			}

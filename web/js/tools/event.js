@@ -106,7 +106,19 @@ Q.Tool.define("Calendars/event", function (options) {
 	tool.rsvpMessages = {};
 	tool.closeEventConfirm = tool.text.event.tool.CloseEvent.confirm;
 
-	var pipe = new Q.Pipe(['appTexts'], tool.refresh.bind(tool));
+	var pipe = new Q.Pipe(['appTexts', 'labels'], tool.refresh.bind(tool));
+
+	// what to call the people and animals a customer registers, set by the organizer (see Calendars_RelatedParticipants)
+	tool.relatedParticipantKinds = {};
+	if (Q.getObject("Assets.service.relatedParticipants", Q)) {
+		Q.req('Calendars/relatedParticipants', ['relatedParticipantLabels', 'relatedParticipantDropOff'], function (err, response) {
+			tool.relatedParticipantKinds = (!err && Q.getObject('slots.relatedParticipantLabels', response)) || {};
+			tool.relatedParticipantDropOff = !err && !!Q.getObject('slots.relatedParticipantDropOff', response);
+			pipe.fill('labels')();
+		}, {fields: {publisherId: state.publisherId, streamName: state.streamName}});
+	} else {
+		pipe.fill('labels')();
+	}
 
 	Q.Text.get(Users.communityId + '/content', function (err, content) {
 		var msg = Q.firstErrorMessage(err, content);
@@ -140,6 +152,10 @@ Q.Tool.define("Calendars/event", function (options) {
 		state.publisherId, state.streamName, 'Calendars/going'
 	).set(function (message) {
 		if (message.byUserId !== userId) {
+			return;
+		}
+		if (!tool.stream) {
+			// the first refresh has not fetched the event yet, and it fetches this person's participant with it
 			return;
 		}
 		var instructions = JSON.parse(message.instructions);
@@ -194,6 +210,7 @@ Q.Tool.define("Calendars/event", function (options) {
 	show: {
 		hosts: true,
 		going: true,
+		deal: false,
 		participants: false,
 		promote: false,
 		moreInfo: false,
@@ -214,7 +231,8 @@ Q.Tool.define("Calendars/event", function (options) {
 		openTo: true,
 		teleconference: false,
 		webrtc: false,
-		livestream: false
+		livestream: false,
+		games: false
 	},
 	mode: Q.getObject("Communities.event.mode", Q) || "classic",
 	autoStartWebrtc: true,
@@ -383,6 +401,14 @@ Q.Tool.define("Calendars/event", function (options) {
 		var tool = this;
 		var state = tool.state;
 		var userId = Users.loggedInUserId();
+
+		// a place held for the viewer by the waitlist is booked the way any place is
+		var waitlistTool = tool.child('Calendars_waitlist');
+		if (waitlistTool) {
+			waitlistTool.state.onBook.set(function () {
+				tool.going('yes');
+			}, tool);
+		}
 
 		tool.participantsTool = tool.child('Streams_participants');
 		if (tool.participantsTool) {
@@ -925,8 +951,13 @@ Q.Tool.define("Calendars/event", function (options) {
 		var isPublisher = (userId === state.publisherId);
 
 		if (going === "no") {
-			return tool._saveGoing("no")
-				.then(finalizeUI)
+			return tool._confirmCancellation()
+				.then(function (ok) {
+					if (!ok) {
+						return revertUI();
+					}
+					return tool._saveGoing("no").then(finalizeUI);
+				})
 				.catch(revertUI);
 		}
 
@@ -1064,6 +1095,40 @@ Q.Tool.define("Calendars/event", function (options) {
 	},
 
 	/**
+	 * If a cancellation schedule keeps part of what the user paid, say how much before they cancel.
+	 * With no schedule (the default) there is no fee and this resolves true without asking anything.
+	 * @method _confirmCancellation
+	 * @return {Q.Promise} resolves true to go ahead, false to keep the booking
+	 */
+	_confirmCancellation: function () {
+		var tool = this;
+		var state = tool.state;
+		return new Q.Promise(function (resolve) {
+			if (Q.getObject("payment.type", state) !== "required") {
+				return resolve(true);
+			}
+			var eventId = state.streamName.split('/').pop();
+			Q.req("Calendars/cancellation", ["preview"], function (err, response) {
+				var preview = !err && response && response.slots && response.slots.preview;
+				if (!preview || !(preview.fee > 0)) {
+					return resolve(true);
+				}
+				var text = tool.text.event.tool;
+				Q.confirm(text.CancellationFee.interpolate(preview), function (reply) {
+					resolve(!!reply);
+				}, {
+					title: text.CancelReservation,
+					ok: text.CancelAnyway,
+					cancel: text.KeepBooking,
+					noClose: true
+				});
+			}, {
+				fields: { publisherId: state.publisherId, eventId: eventId }
+			});
+		});
+	},
+
+	/**
 	 * After someone says they're coming, let them offer a ride or ask for one.
 	 * Turned on by the "Calendars"/"event"/"askAboutRide" config.
 	 * Use afterRideQuestion() to open other dialogs once this one is closed.
@@ -1180,16 +1245,39 @@ Q.Tool.define("Calendars/event", function (options) {
 				},
 				{
 					method: "post",
-					fields: Q.extend({
-						publisherId: state.publisherId,
-						eventId: state.streamName.split("/").pop(),
-						going: targetGoing,
-						clientId: Q.clientId()
-					}, message === undefined ? {} : {message: message},
+					fields: Q.extend(tool._goingFields(targetGoing),
+						message === undefined ? {} : {message: message},
 						extensions ? {extensions: JSON.stringify(extensions)} : {})
 				}
 			);
 		});
+	},
+
+	/**
+	 * The fields posted to Calendars/going. If the customer picked related participants in the dialog,
+	 * they go along with a "yes", and are sent once.
+	 * @method _goingFields
+	 * @param {String} targetGoing "yes", "maybe" or "no"
+	 * @return {Object}
+	 */
+	_goingFields: function (targetGoing) {
+		var state = this.state;
+		var fields = {
+			publisherId: state.publisherId,
+			eventId: state.streamName.split("/").pop(),
+			going: targetGoing,
+			clientId: Q.clientId()
+		};
+		if (targetGoing === "yes" && Q.isArrayLike(state.relatedParticipantsSelected)
+		&& state.relatedParticipantsSelected.length) {
+			fields.relatedParticipants = state.relatedParticipantsSelected.map(function (r) {
+				return {publisherId: r.publisherId, streamName: r.streamName};
+			});
+		}
+		if (targetGoing !== "maybe") {
+			state.relatedParticipantsSelected = null;
+		}
+		return fields;
 	},
 
 	_handleStripeIntent: function (details, targetGoing, resolve, reject) {
@@ -1390,6 +1478,11 @@ Q.Tool.define("Calendars/event", function (options) {
 
 		state.show.eventType = !!stream.getAttribute("eventType");
 		state.show.going = parseInt(stream.getAttribute('startTime')) * 1000 > Date.now();
+		// a full event has a waitlist, which draws nothing while there is room. Everyone logged in can follow its provider
+		state.show.waitlist = !!(state.show.going && Users.loggedInUserId() && !state.isAdmin);
+		state.show.follow = !!Users.loggedInUserId();
+		// an event that runs only if enough people book it says how many have, and when it is decided
+		state.show.deal = !!stream.getAttribute('dealState');
 
 		if (state.isAdmin || state.isScreener) {
 			state.show.checkin = true;
@@ -1444,14 +1537,25 @@ Q.Tool.define("Calendars/event", function (options) {
 		&& (stream.testWriteLevel(40) || stream.testPermission('Media/livestream'))) {
 			state.show.teleconference = {
 				state: tool.teleconferenceState(),
-				remote: !!state.teleconference.matchTypes('url').length
+				// an online event with a room of its own has true here, and one held elsewhere has the link
+				remote: typeof state.teleconference === 'string' && !!state.teleconference.matchTypes('url').length
 			};
 		} else {
 			state.show.teleconference = false;
 		}
 
-		// webrtc join button — visible to all when event has a teleconference
-		state.show.webrtc = !!stream.getAttribute('teleconference');
+		// An event made with a mode (in person, online or both) has the Calendars/join button, which lets in only the
+		// people who booked online and paid. An event made before that keeps the open webrtc button.
+		var eventMode = stream.getAttribute('mode');
+		state.show.join = !!(eventMode && eventMode !== 'inPerson');
+		// The rounds (breakout rooms, speed dating) of an online event draw nothing for a person who has none to see
+		state.show.program = state.show.join;
+		state.show.presence = state.show.join;
+		state.show.webrtc = !!stream.getAttribute('teleconference') && !eventMode;
+
+		// The Games plugin, when this site has it, puts its card on the event: the round that is running, and for
+		// the organizer the games to open. The card draws nothing when there is nothing for this person to see.
+		state.show.games = !!Q.Tool.defined('Games/host');
 
 		// livestream toggle — visible to all when event has a livestream
 		state.show.livestream = !!stream.getAttribute('livestream');
@@ -1797,6 +1901,35 @@ Q.Tool.define("Calendars/event", function (options) {
 		});
 	},
 
+	/**
+	 * The words for the people and animals a customer registers: "Kid", "Kids" and "Add Kids" when the
+	 * labels have one kind, and the general words ("guests") when they have several. The words come from the
+	 * labels for this event. Other stream types, and an event whose labels did not load, use the app's text.
+	 * @method relatedParticipantWords
+	 * @param {String} streamType
+	 * @return {Object} {single, multiple, add}
+	 */
+	relatedParticipantWords: function (streamType) {
+		var tool = this;
+		var text = Q.getObject("relatedParticipants", tool.text) || {};
+		var fromApp = Q.getObject([streamType], tool.appTextRelatedParticipants) || {};
+		var kinds = streamType === "Calendars/relatedParticipant" ? tool.relatedParticipantKinds : null;
+		var keys = kinds ? Object.keys(kinds) : [];
+		if (keys.length === 1) {
+			var label = kinds[keys[0]];
+			return {
+				single: Q.Calendars.lowerFirst(label.singular),
+				multiple: Q.Calendars.lowerFirst(label.plural),
+				add: text.AddOne ? text.AddOne.interpolate({singular: label.singular}) : null
+			};
+		}
+		return {
+			single: fromApp.single || Q.getObject("Generic.Single", text),
+			multiple: fromApp.multiple || Q.getObject("Generic.Multiple", text) || text.Plural,
+			add: fromApp.add || Q.getObject("Generic.Add", text)
+		};
+	},
+
 	_setupRelatedParticipants: function (stream) {
 		var tool = this;
 		var state = tool.state;
@@ -1824,9 +1957,7 @@ Q.Tool.define("Calendars/event", function (options) {
 					}
 				},
 				onRefresh: function () {
-					var TypeDisplayPlural = Q.getObject(
-						["appTextRelatedParticipants", streamType, "multiple"], tool
-					);
+					var TypeDisplayPlural = tool.relatedParticipantWords(streamType).multiple;
 					var className = "Calendars_event_relatedParticipants_empty";
 					if ($(".Streams_preview_tool", this.element).length) {
 						$("." + className, this.element).remove();
@@ -1849,11 +1980,15 @@ Q.Tool.define("Calendars/event", function (options) {
 
 		checkStreamType = checkStreamType
 			|| tool.stream.getAttribute("requiredParticipants");
-		if (!checkStreamType) {
+		if (!checkStreamType && !tool.relatedParticipantDropOff) {
 			return result;
 		}
 		if (typeof checkStreamType === "string") {
 			checkStreamType = [checkStreamType];
+		}
+		if (tool.relatedParticipantDropOff) {
+			// nobody can be dropped off without being registered
+			checkStreamType = (checkStreamType || []).concat(["Calendars/relatedParticipant"]);
 		}
 
 		Q.each(tool.state.relatedParticipants.participants, function (streamType, data) {
@@ -1865,7 +2000,11 @@ Q.Tool.define("Calendars/event", function (options) {
 				console.warn(streamType + " relation required, but related tool empty");
 				return;
 			}
-			if (Q.isEmpty(tool.getMyRelations(relatedTool))) {
+			// related participants picked in the reservation dialog are related when the reservation is saved
+			var picked = (tool.state.relatedParticipantsSelected || []).filter(function (r) {
+				return r.streamType === streamType;
+			});
+			if (!picked.length && Q.isEmpty(tool.getMyRelations(relatedTool))) {
 				result = false;
 			}
 		});
@@ -1898,10 +2037,18 @@ Q.Tool.define("Calendars/event", function (options) {
 	addRelatedParticipants: function (options) {
 		var tool = this;
 		var state = tool.state;
+		// a click handler passes the event, which has no options
+		options = Q.isPlainObject(options) ? options : {};
 		var going = $(tool.element).attr('data-going');
 		var toolText = tool.text.event.tool;
 		var creditsAmount = Q.getObject("payment.credits", state) || 0;
 		var requiredParticipantsList = tool.stream.getAttribute("requiredParticipants");
+		if (Q.isArrayLike(requiredParticipantsList)) {
+			// name the types by the words of the labels, not by their stream types
+			requiredParticipantsList = requiredParticipantsList.map(function (type) {
+				return tool.relatedParticipantWords(type).multiple || type;
+			});
+		}
 
 		Q.each(state.relatedParticipants.participants, function (streamType, data) {
 			var relatedTool = Q.getObject("relatedTool", data);
@@ -1912,14 +2059,11 @@ Q.Tool.define("Calendars/event", function (options) {
 			var categoryPublisherId = data.publisherId || Users.loggedInUserId();
 			var categoryStreamName = data.streamName;
 			var categoryRelationType = data.relationType;
-			var TypeDisplayPlural = Q.getObject(
-				[streamType, "multiple"], tool.appTextRelatedParticipants
-			);
+			var words = tool.relatedParticipantWords(streamType);
+			var TypeDisplayPlural = words.multiple;
 			var SelectIncludesToAdd = toolText.SelectIncludesToAdd
 				.interpolate({ TypeDisplayPlural: TypeDisplayPlural });
-			var AddParticipants = Q.getObject(
-				[streamType, "add"], tool.appTextRelatedParticipants
-			) || toolText.AddParticipants;
+			var AddParticipants = words.add || toolText.AddParticipants;
 			var warning = null;
 			if (requiredParticipantsList) {
 				warning = toolText.RequiredRelatedParticipants
@@ -1938,6 +2082,7 @@ Q.Tool.define("Calendars/event", function (options) {
 						SelectIncludesToAdd: SelectIncludesToAdd,
 						Proceed: going === 'yes' ? toolText.MakeChanges : toolText.Proceed,
 						showMath: state.relatedParticipants.showMath,
+						currency: state.relatedParticipants.currency,
 						warning: warning
 					}
 				},
@@ -1950,20 +2095,116 @@ Q.Tool.define("Calendars/event", function (options) {
 					);
 				},
 				onClose: function () {
-					Q.handle(options.callback, null, [false]);
+					// Proceed has already called back, with true
+					if (!options.proceeded) {
+						Q.handle(options.callback, null, [false]);
+					}
 				}
 			});
 		});
 	},
 
+	/**
+	 * Fill the reservation dialog: the customer's related participants to tick, what the places will cost, and what
+	 * the buttons do. Related participants already on a booking that is paid for stay ticked. Proceed saves
+	 * the choice: when the customer is already going it adds the new related participants to the booking and charges
+	 * for them, and otherwise it makes the reservation with them.
+	 * @method _activateRelatedParticipantsDialog
+	 * @private
+	 */
 	_activateRelatedParticipantsDialog: function (
 		dialog, going, streamType, relatedTool,
 		categoryPublisherId, categoryStreamName,
 		categoryRelationType, creditsAmount,
 		requiredParticipantsList, options
 	) {
-		// Dialog body logic — port from original addRelatedParticipants
-		// onActivate callback for full implementation.
+		var tool = this;
+		var state = tool.state;
+		var text = tool.text;
+		var $content = $('.Q_dialog_content', dialog);
+		var $host = $('.Streams_related_participant', $content);
+		var $rows = $('.Streams_related_participant_summary tbody', $content);
+		var $total = $('.Streams_related_participant_summary .summary', $content);
+		var $proceed = $('button[name=proceed]', $content);
+		var $cancel = $('button[name=cancel]', $content);
+		var currency = state.relatedParticipants.currency || 'credits';
+
+		var initial = [];
+		Q.each(tool.getMyRelations(relatedTool), function (i, s) {
+			initial.push(s.streamName);
+		});
+		var locked = going === 'yes' ? initial : [];
+
+		function summarize(selected) {
+			var total = 0;
+			var addRow = function (name, amount) {
+				var $tr = $('<tr></tr>').appendTo($rows);
+				$('<td></td>').text(name).appendTo($tr);
+				$('<td class="currency"></td>').text(amount).appendTo($tr);
+				total += amount;
+			};
+			$rows.empty();
+			// on a drop-off the customer leaves them, so there is no place of their own to pay for
+			if (going !== 'yes' && creditsAmount && !tool.relatedParticipantDropOff) {
+				addRow(Q.getObject("relatedParticipants.YourPlace", text), creditsAmount);
+			}
+			Q.each(selected, function (i, c) {
+				if (locked.indexOf(c.streamName) < 0 && creditsAmount) {
+					// a kind can cost half a place, or nothing
+					var factor = Q.getObject([c.kind, 'priceFactor'], tool.relatedParticipantKinds);
+					factor = (factor === undefined || factor === null) ? 1 : factor;
+					addRow(c.title, Math.round(creditsAmount * factor * 100) / 100);
+				}
+			});
+			$total.text(total + ' ' + currency);
+			// nothing to book on a drop-off until one is chosen
+			if (going !== 'yes') {
+				$proceed.prop('disabled', !!tool.relatedParticipantDropOff && !selected.length);
+			}
+			var names = selected.map(function (c) { return c.streamName; });
+			var modified = names.length !== initial.length || names.some(function (n) {
+				return initial.indexOf(n) < 0;
+			});
+			$content.attr('data-relatedParticipantsModified', modified ? 'true' : 'false');
+			return names;
+		}
+		summarize([]);
+
+		var picker = null;
+		$host.tool('Calendars/relatedParticipants', {
+			publisherId: state.publisherId,
+			streamName: state.streamName,
+			streamType: streamType,
+			selected: initial,
+			locked: locked,
+			onChange: function (selected) {
+				summarize(selected);
+			}
+		}).activate(function () {
+			picker = this;
+			summarize(picker.getSelected());
+		});
+
+		$proceed.on(Q.Pointer.fastclick, function () {
+			var selected = picker ? picker.getSelected() : [];
+			state.relatedParticipantsSelected = selected;
+			options.proceeded = true;
+			Q.Dialogs.pop();
+			if (options.callback) {
+				return Q.handle(options.callback, null, [true]);
+			}
+			if (going === 'yes') {
+				tool._saveGoing('yes').catch(function () {});
+			} else {
+				tool.going('yes');
+			}
+		});
+		$cancel.on(Q.Pointer.fastclick, function () {
+			Q.Dialogs.pop();
+			if (going === 'yes') {
+				tool.going('no');
+			}
+		});
 	},
 
 	_checkTrips: function () {
@@ -2131,8 +2372,29 @@ Q.Template.set('Calendars/event/tool',
 	'    {{{tool "Users/avatar" icon=1000 userId=stream.fields.publisherId className="Calendars_event_publisher" templates-contents-name="Calendars/event/hosts/avatar/contents"}}}' +
 	'  </div>' +
 	'{{/if}}' +
+	'{{#if show.follow}}' +
+	'  <div class="Calendars_event_follow">{{{tool "Calendars/follow" publisherId=stream.fields.publisherId streamName=stream.fields.name}}}</div>' +
+	'{{/if}}' +
 	'{{#if show.participants}}' +
 	'  <div class="Calendars_event_participants"></div>' +
+	'{{/if}}' +
+	'{{#if show.deal}}' +
+	'  <div class="Calendars_event_deal">{{{tool "Calendars/deal" publisherId=stream.fields.publisherId streamName=stream.fields.name}}}</div>' +
+	'{{/if}}' +
+	'{{#if show.join}}' +
+	'  <div class="Calendars_event_join">{{{tool "Calendars/join" publisherId=stream.fields.publisherId streamName=stream.fields.name}}}</div>' +
+	'{{/if}}' +
+	'{{#if show.program}}' +
+	'  <div class="Calendars_event_program">{{{tool "Calendars/program" publisherId=stream.fields.publisherId streamName=stream.fields.name}}}</div>' +
+	'{{/if}}' +
+	'{{#if show.presence}}' +
+	'  <div class="Calendars_event_presence">{{{tool "Calendars/presence" publisherId=stream.fields.publisherId streamName=stream.fields.name}}}</div>' +
+	'{{/if}}' +
+	'{{#if show.games}}' +
+	'  <div class="Calendars_event_games">{{{tool "Games/host" publisherId=stream.fields.publisherId hostStreamName=stream.fields.name}}}</div>' +
+	'{{/if}}' +
+	'{{#if show.waitlist}}' +
+	'  <div class="Calendars_event_waitlist">{{{tool "Calendars/waitlist" publisherId=stream.fields.publisherId streamName=stream.fields.name}}}</div>' +
 	'{{/if}}' +
 	'{{#if show.going}}' +
 	'  <div class="Q_big_prompt Calendars_going_prompt">' +

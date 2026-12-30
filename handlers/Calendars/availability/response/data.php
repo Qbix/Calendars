@@ -11,6 +11,7 @@ function Calendars_availability_response_data($params) {
 	$availableSlots = $availabilityStream->getAttribute('timeSlots');
 
 	// minus time slots of events where max people reached
+	$eventsByStart = array();
 	$related = Streams_RelatedTo::select()->where(array(
 		'toPublisherId' => $availabilityStream->publisherId,
 		'toStreamName' => $availabilityStream->name,
@@ -25,10 +26,12 @@ function Calendars_availability_response_data($params) {
 		}
 
 		$eventStream = Streams_Stream::fetch(null, $item->fromPublisherId, $item->fromStreamName);
-		$participated = Streams_Participant::select("count(*) as res")->where(array(
-			"streamName" => $item->fromStreamName,
-			"extra like " => '%"going":"yes"%'
-		))->execute()->fetchAll(PDO::FETCH_ASSOC)[0]["res"];
+		$eventsByStart[(int)$item->weight] = $eventStream;
+		// the places taken, which include the related participants customers registered, and on a drop-off not the customers
+		$participated = Calendars_Event::seatsTaken($eventStream);
+
+		// and the places held for people the waitlist offered one to
+		$participated += Calendars_Waitlist::seatsHeld($eventStream);
 
 		if ($participated >= $eventStream->getAttribute("peopleMax")) {
 			// remove used slot from available slots
@@ -40,6 +43,34 @@ function Calendars_availability_response_data($params) {
 				}
 
 			}
+		}
+	}
+
+	// an event that needs a minimum of people takes no booking once it has failed or its time to decide has passed,
+	// and neither does a time that has no event yet and is already past it
+	$dealEvents = array_filter($eventsByStart, function ($event) {
+		return $event and Calendars_Deal::state($event);
+	});
+	if ($dealEvents or Calendars_Deal::settingsOf($availabilityStream)) {
+		$location = $availabilityStream->getAttribute('location');
+		$locationStream = $location ? Places_Location::stream(null, Users::communityId(), $location['placeId']) : null;
+		$timezone = $availabilityStream->getAttribute('timezone');
+		foreach ($availableSlots as $day => $timeSlots) {
+			$kept = array();
+			foreach ($timeSlots as $timeSlot) {
+				$nearest = Calendars_Event::getNearestDate(array($day => array($timeSlot)), $locationStream, $timezone);
+				$event = $nearest ? Q::ifset($eventsByStart, $nearest[0], null) : null;
+				if ($event and Calendars_Deal::state($event)) {
+					$status = Calendars_Deal::status($event);
+					$open = $status['open'];
+				} else {
+					$open = !$nearest || Calendars_Deal::slotOpen($availabilityStream, $nearest[0]);
+				}
+				if ($open) {
+					$kept[] = $timeSlot;
+				}
+			}
+			$availableSlots[$day] = $kept;
 		}
 	}
 

@@ -9,6 +9,9 @@
  * @param {string} [$params.going] Required. Can be one of "no", "maybe" or "yes"
  * @param {string} [$params.message] Optional. Saved only if the event has the "askRsvpMessage" attribute.
  * @param {array} [$params.extensions] Optional. What the guest chose for each extension, by name.
+ * @param {array} [$params.relatedParticipants] With "yes", the related participants to bring, as a list of
+ *  array("publisherId" => ..., "streamName" => ...). Only the user's own streams count. Those not yet paid
+ *  for are charged. Saying "yes" again with more of them adds them to a booking already made.
  */
 function Calendars_going_post($params)
 {
@@ -95,6 +98,9 @@ function Calendars_going_post($params)
 			$participant = Calendars_Event::going($stream, $user->id, $going);
 			break;
 		case 'yes':
+			if (isset($r['relatedParticipants']) and is_array($r['relatedParticipants'])) {
+				$options['relatedParticipants'] = $r['relatedParticipants'];
+			}
 			$participant = Calendars_Event::going($stream, $user->id, $going, array("autoCharge" => true) + $options);
 			break;
 	}

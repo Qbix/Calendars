@@ -174,6 +174,19 @@ Q.Tool.define("Calendars/attendance", function (options) {
 
 		$te.attr('data-canCheckIn', tool.canCheckIn ? 'true' : 'false');
 
+		// how many kids, pets and others the people who are going have registered
+		var totals = attendance.relatedTotals || [];
+		if (totals.length) {
+			var list = totals.map(function (t) {
+				return t.count + ' ' + (t.count === 1 ? t.singular : t.plural);
+			}).join(', ');
+			$('<div class="Calendars_attendance_related_totals" />')
+			.attr('data-dropOff', attendance.dropOff ? 'true' : 'false')
+			.text(((attendance.dropOff ? text.LeftHere : text.Registered) || '{{list}}')
+				.interpolate({list: list}))
+			.appendTo($te);
+		}
+
 		var $groups = $('<div class="Calendars_attendance_groups" />');
 
 		Q.each(state.order, function (i, going) {
@@ -228,10 +241,13 @@ Q.Tool.define("Calendars/attendance", function (options) {
 		var tool = this;
 		var state = tool.state;
 
-		// what we match the search box against
+		// what we match the search box against: the person's name, and the names of the ones they registered
+		var related = person.relatedParticipants || [];
 		var haystack = [
 			person.firstName, person.lastName, person.displayName
-		].join(' ').toLowerCase().replace(/\s+/g, ' ').trim();
+		].concat(related.map(function (group) {
+			return group.people.map(function (p) { return p.name; }).join(' ');
+		})).join(' ').toLowerCase().replace(/\s+/g, ' ').trim();
 
 		var $row = $('<div class="Calendars_attendance_person" />').attr({
 			'data-userId': person.userId,
@@ -251,6 +267,34 @@ Q.Tool.define("Calendars/attendance", function (options) {
 		// early when a participant has no roles left, so it can add a badge
 		// but never take one away — which makes un-checking invisible.
 		$row.append($('<div class="Calendars_attendance_mark" />'));
+
+		// someone who attends an event held online from afar is marked, so that nobody looks for them at the door
+		if (person.attend === 'online') {
+			$('<span class="Calendars_attendance_online" />')
+			.text(Q.getObject(['online', 'AttendOnlineBadge'], tool.text) || 'Online')
+			.appendTo($row);
+		}
+
+		// under the person, a line for each kind: "Kids: Mia, Zoe"
+		if (related.length) {
+			var $related = $('<div class="Calendars_attendance_related" />');
+			Q.each(related, function (i, group) {
+				var $kind = $('<div class="Calendars_attendance_related_kind" />')
+				.attr('data-kind', group.kind);
+				if (group.icon) {
+					$('<span class="Calendars_attendance_related_icon" />')
+					.text(group.icon).appendTo($kind);
+				}
+				$('<span class="Calendars_attendance_related_label" />')
+				.text(group.people.length === 1 ? group.singular : group.plural)
+				.appendTo($kind);
+				$('<span class="Calendars_attendance_related_names" />')
+				.text(group.people.map(function (p) { return p.name; }).join(', '))
+				.appendTo($kind);
+				$related.append($kind);
+			});
+			$row.append($related);
+		}
 
 		return $row;
 	},

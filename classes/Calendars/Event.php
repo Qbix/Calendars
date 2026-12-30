@@ -315,6 +315,9 @@ class Calendars_Event extends Base_Calendars_Event
 	 * @param {string} [$options.communityId=Users::communityId()] Optional. The user id of the community, which will publish the streams to which this event would be related. Defaults to the main community's id.
 	 * @param {string|array} [$options.experienceId="main"] Can set one or more ids of community experiences the event will be related to.
 	 * @param {array} [$options.recurring] Info about recurring
+	 * @param {array|string} [$options.relatedParticipantLabels] The event's own words, price factors and maximums for the kids,
+	 * pets or others a customer registers, as in Calendars_RelatedParticipants::normalizeLabels
+	 * @param {boolean} [$options.dropOff] With those labels: the customer leaves them and takes no place
 	 * @param {bool} [$skipAccess=false] skipp access during stream create
 	 * @throws Q_Exception
 	 * @throws Q_Exception_MissingRow
@@ -353,6 +356,8 @@ class Calendars_Event extends Base_Calendars_Event
 			'payment' => null,
 			'icon' => null,
 			'contact' => null,
+			'relatedParticipantLabels' => null,
+			'dropOff' => null,
 			'description' => "",
 			'askRsvpMessage' => null,
 			'lockedFields' => null,
@@ -566,6 +571,9 @@ class Calendars_Event extends Base_Calendars_Event
 				'eventUrl' => $r['eventUrl'],
 				'ticketsUrl' => $r['ticketsUrl'],
 				'teleconference' => $r['teleconference'],
+				'mode' => Calendars_Online::isOn($r['teleconference'])
+					? ($r['placeId'] ? Calendars_Online::HYBRID : Calendars_Online::ONLINE)
+					: Calendars_Online::IN_PERSON,
 				'startTime' => $startTime,
 				'localStartDateTime' => $localStartDateTime,
 				'endTime' => $endTime,
@@ -592,6 +600,14 @@ class Calendars_Event extends Base_Calendars_Event
 		foreach ($extensions as $name => $settings) {
 			Calendars_Extension::get($name)->sanitize($settings);
 		}
+		// the organizer's own words, price factors and maximums for the kids, pets or others who can be registered
+		$relatedSet = Calendars_RelatedParticipants::normalizeLabels($r['relatedParticipantLabels']);
+		if ($relatedSet) {
+			$fields['attributes'][Calendars_RelatedParticipants::LABELS_ATTRIBUTE] = $relatedSet;
+			if ($r['dropOff'] !== null and $r['dropOff'] !== '') {
+				$fields['attributes'][Calendars_RelatedParticipants::DROP_OFF_ATTRIBUTE] = filter_var($r['dropOff'], FILTER_VALIDATE_BOOLEAN);
+			}
+		}
 		if ($r['labels']) {
 			$fields['readLevel'] = 0;
 			$fields['writeLevel'] = 0;
@@ -603,7 +619,7 @@ class Calendars_Event extends Base_Calendars_Event
         }
 
 		// save the event in the database
-		$event = Streams::create(null, $publisherId, 'Calendars/event', $fields);
+		$event = Streams::create(null, $publisherId, 'Calendars/event', $fields, array('skipAccess' => $skipAccess));
 
 		// relate event to Calendars/calendar/main of community category
 		self::relateToCommunity($event, $communityId);
@@ -663,14 +679,21 @@ class Calendars_Event extends Base_Calendars_Event
 		$location = self::getLocation($event);
 		$event->location = $location ? Q::json_encode($location) : null;
 
-		//create WebRTC stream if teleconference checkbox is checked
-		if($r['teleconference'] && class_exists('Media_WebRTC') && method_exists('Media_WebRTC', 'scheduleOrUpdateRoomStream')) {
-			$webrtcAndLivestream = Media_WebRTC::scheduleOrUpdateRoomStream(null, null, $r['teleconferenceData']);
-			if(isset($webrtcAndLivestream['livestreamStream'])) {
-				$webrtcAndLivestream['livestreamStream']->relateTo($event, 'Media/livestream', null, $o);
-			}
-			if(isset($webrtcAndLivestream['webrtcStream'])) {
-				$webrtcAndLivestream['webrtcStream']->relateTo($event, 'Calendars/event/webrtc', null, $o);
+		// A room is made here only when the caller sends what it takes (the composer's scheduler does).
+		// An event made from an availability has none until the first of the people who run it joins,
+		// so that a host owns it: see Calendars_Online::ensureRoom. Making one must not fail the event.
+		if (Calendars_Online::isOn($r['teleconference']) and is_array($r['teleconferenceData'])
+		and Calendars_Online::roomsAvailable()) {
+			try {
+				$webrtcAndLivestream = Media_WebRTC::scheduleOrUpdateRoomStream(null, null, $r['teleconferenceData']);
+				if (isset($webrtcAndLivestream['livestreamStream'])) {
+					$webrtcAndLivestream['livestreamStream']->relateTo($event, 'Media/livestream', null, $o);
+				}
+				if (isset($webrtcAndLivestream['webrtcStream'])) {
+					$webrtcAndLivestream['webrtcStream']->relateTo($event, Calendars_Online::ROOM_RELATION, null, $o);
+				}
+			} catch (Exception $e) {
+				Q::log("Calendars_Event::create: no room for " . $event->name . ": " . $e->getMessage());
 			}
 		}
 
@@ -800,20 +823,26 @@ class Calendars_Event extends Base_Calendars_Event
 	 * @method calculateStartTime
 	 * @static
 	 * @param {String} $dateString String in format 'yyyy-mm-dd hh:mm:ss'
-	 * @param Streams_Stream $locationStream Location stream
+	 * @param Streams_Stream|null $locationStream Location stream. Null for events with no
+	 *  physical place, such as teleconference services, which then need $timezone.
+	 * @param {string} [$timezone] Timezone name to use when there is no location stream
 	 * @return integer
 	 */
-	static function calculateStartTime ($dateString, $locationStream) {
-		$lat = $locationStream->getAttribute('latitude');
-		$lng = $locationStream->getAttribute('longitude');
-		$timezone = $locationStream->getAttribute('timeZone');
+	static function calculateStartTime ($dateString, $locationStream, $timezone = null) {
+		if (!$locationStream) {
+			$timezone = self::normalizeTimezone($timezone);
+		} else {
+			$lat = $locationStream->getAttribute('latitude');
+			$lng = $locationStream->getAttribute('longitude');
+			$timezone = $locationStream->getAttribute('timeZone');
 
-		// shift times from timestamp formed by local time
-		if (!$timezone) {
-			$timezone = Places::timezone($lat, $lng);
-			$timezone = $timezone['timeZoneId'];
-			$locationStream->setAttribute('timeZone', $timezone);
-			$locationStream->save();
+			// shift times from timestamp formed by local time
+			if (!$timezone) {
+				$timezone = Places::timezone($lat, $lng);
+				$timezone = $timezone['timeZoneId'];
+				$locationStream->setAttribute('timeZone', $timezone);
+				$locationStream->save();
+			}
 		}
 
 		$startTime = new DateTime($dateString, new DateTimeZone($timezone));
@@ -989,10 +1018,21 @@ class Calendars_Event extends Base_Calendars_Event
             return $value;
         };
 
+        // a way of attending that the event does not offer is refused, whether or not they are going already
+        if ($going === 'yes' and Q::ifset($options, Calendars_Online::ATTEND, null) !== null) {
+            Calendars_Online::chooseAttend($stream, $options[Calendars_Online::ATTEND]);
+        }
+
         // check if $userId already have extra going===$going do nothing
         $getGoing = self::getGoing($stream, $userId, true);
         if ($getGoing['going'] === $going) {
             self::repairRole($getGoing['participant'], $going);
+			// Someone already going can still register more related participants
+			if ($going === 'yes' && $getGoing['participant']
+			&& is_array(Q::ifset($options, 'relatedParticipants', null))
+			&& !Q::ifset($options, 'skipPayment', false)) {
+				self::addRelatedParticipants($stream, $userId, $options['relatedParticipants'], $options);
+			}
             return $_return($getGoing['participant']);
         }
 
@@ -1003,6 +1043,26 @@ class Calendars_Event extends Base_Calendars_Event
 		$relatedParticipants = Q::ifset($options, "relatedParticipants", null);
 		$paymentIntent = false;
 		$paid = Q::ifset($options, 'paid', false);
+
+		// how they come, when the event can be attended in person and online: what they asked for, else what
+		// they had before, else the default of the event. The pricing reads it before the participant is saved
+		$attend = null;
+		if ($going === 'yes') {
+			if (Q::ifset($options, Calendars_Online::ATTEND, null) !== null) {
+				$attend = Calendars_Online::chooseAttend($stream, Q::ifset($options, Calendars_Online::ATTEND, null));
+			} elseif ($getGoing['participant']) {
+				$attend = Calendars_Online::normalizeAttend($getGoing['participant']->getExtra(Calendars_Online::ATTEND));
+			}
+			if (!$attend or !in_array($attend, Calendars_Online::offered($stream), true)) {
+				$attend = Calendars_Online::chooseAttend($stream);
+			}
+			Calendars_Online::request($stream, $userId, $attend);
+		}
+
+		// an event that needs a minimum of people takes no booking once it has failed, or once its time to decide has passed
+		if ($going !== 'no' and !$skipPayment and !$isPublisher and !$isAdmin) {
+			Calendars_Deal::assertOpen($stream);
+		}
 
 		$recurringCategory = Calendars_Recurring::fromStream($stream);
 
@@ -1047,7 +1107,8 @@ class Calendars_Event extends Base_Calendars_Event
 
 			// unsubscribe from recurring category
 			if ($recurringCategory instanceof Streams_Stream) {
-				$recurringCategory->unsubscribe();
+				// the one who is leaving, which is not the logged-in user when a host cancels or a script runs
+				$recurringCategory->unsubscribe(array('userId' => $userId, 'skipAccess' => true));
 			}
 
 			Q::event('Calendars/event/leave', array(
@@ -1065,6 +1126,7 @@ class Calendars_Event extends Base_Calendars_Event
 						'state' => 'participating'
 					))->fetchDbRows();
 				$yesCount = 0;
+				$yesUserIds = array();
 				foreach ($participants as $p) {
 					if ($p->getExtra('going') === 'yes') {
 						if ($p->userId == $userId) {
@@ -1079,15 +1141,47 @@ class Calendars_Event extends Base_Calendars_Event
 						}
 
 						++$yesCount;
+						$yesUserIds[$p->userId] = true;
 					}
 				}
-				if ($yesCount >= $peopleMax) {
+				// Related participants (related participants) take a place each, so count the ones
+				// other people registered with the people, and the ones this user is registering.
+				// On a drop-off the customer leaves them, so only the related participants take places.
+				$dropOff = Calendars_RelatedParticipants::dropOff($stream);
+				$taken = $dropOff ? 0 : $yesCount;
+				foreach (self::relatedParticipantRelations($stream) as $relatedParticipantRelation) {
+					if ($relatedParticipantRelation->fromPublisherId !== $userId
+					&& isset($yesUserIds[$relatedParticipantRelation->fromPublisherId])) {
+						++$taken;
+					}
+				}
+				$registering = self::relatedParticipantsOf($userId, $stream, $relatedParticipants);
+				$relatedBefore = array();
+				foreach (self::relatedParticipantRelations($stream, $userId) as $relation) {
+					$relatedBefore[] = $relation->fromStreamName;
+				}
+				if ($dropOff && !$isPublisher && !$isAdmin && !$registering) {
+					// a drop-off with nobody to drop off is not a booking
+					throw new Q_Exception_RequiredField(array('field' => 'related participants'));
+				}
+				Calendars_RelatedParticipants::checkLimits($stream, $userId, $registering, array_diff($registering, $relatedBefore));
+				// places held for people the waitlist offered one to are not for anybody else
+				$held = Calendars_Waitlist::seatsHeld($stream, $userId);
+				if ($taken + $held + ($dropOff ? 0 : 1) + count($registering) > $peopleMax) {
 					throw new Streams_Exception_Full(array('type' => 'event'));
+				}
+				// Relate them now, so the payment below covers this user's seat and every
+				// related participant in one charge. A relation made while the user is not yet a
+				// participant charges nothing (see the Streams/relateTo handler).
+				if (is_array($relatedParticipants)) {
+					self::relateParticipants($userId, $stream, $relatedParticipants);
 				}
 
 				// check payment
 				$paymentRequired = false;
 				$resAmount = 0;
+				$alreadyCovered = array();
+				$chargedRelatedParticipants = array();
 				if ($paymentType == "required" && ($isPublisher || $isAdmin)) {
 					Streams_Message::post($userId, $userId, "Calendars/user/reminders", array(
 						"type" => "Calendars/payment/skip",
@@ -1098,52 +1192,69 @@ class Calendars_Event extends Base_Calendars_Event
 						)
 					), true);
 				} elseif (!$skipPayment && $paymentType == 'required') {
-					if (!Assets_Credits::getPaymentsInfo($userId, $stream)["conclusion"]["fullyPaid"]) {
+					if (!$dropOff && !Assets_Credits::getPaymentsInfo($userId, $stream)["conclusion"]["fullyPaid"]) {
 						$resAmount += $amount;
 						$paymentRequired = true;
 					}
 
 					// also check payment for all related streams
-					$possibleRelatedParticipants = Q_Config::get('Assets', 'service', 'relatedParticipants', array());
-					foreach ($possibleRelatedParticipants as $streamType => $relatedParticipant) {
-						$relatedRows = Streams_RelatedTo::select()->where(array(
-							'toPublisherId' => $stream->publisherId,
-							'toStreamName' => $stream->name,
-							'fromPublisherId' => $userId,
-							'type' => $relatedParticipant["relationType"]
-						))->fetchDbRows();
-						foreach ($relatedRows as $relatedRow) {
-							if (!Assets_Credits::getPaymentsInfo($userId, $stream, array(
-									'publisherId' => $relatedRow->fromPublisherId,
-									'streamName' => $relatedRow->fromStreamName)
-							)["conclusion"]["fullyPaid"]) {
-								$resAmount += $amount;
-								$paymentRequired = true;
-							}
+					$alreadyCovered = self::paidRelatedParticipants($stream, $userId);
+					$relatedRows = self::relatedParticipantRelations($stream, $userId);
+					$kinds = Calendars_RelatedParticipants::kindsOf($userId, array_map(function ($r) {
+						return $r->fromStreamName;
+					}, $relatedRows));
+					$labels = Calendars_RelatedParticipants::labels($stream);
+					foreach ($relatedRows as $relatedRow) {
+						if (in_array($relatedRow->fromStreamName, $alreadyCovered)) {
+							continue; // paid for in the same charge as the seat
+						}
+						$kind = $kinds[$relatedRow->fromStreamName];
+						$factor = isset($labels[$kind]) ? $labels[$kind]['priceFactor'] : 1.0;
+						$price = round($amount * $factor, 2);
+						if ($price <= 0) {
+							continue; // free, so there is nothing to charge or to refund
+						}
+						$info = Assets_Credits::getPaymentsInfo($userId, $stream, array(
+							'publisherId' => $relatedRow->fromPublisherId,
+							'streamName' => $relatedRow->fromStreamName
+						));
+						if (!$info["conclusion"]["fullyPaid"] and $info["conclusion"]["amount"] < $price) {
+							$resAmount += $price;
+							$paymentRequired = true;
+							$chargedRelatedParticipants[] = $relatedRow->fromStreamName;
 						}
 					}
 
 					if ($paymentRequired) {
 						$token = Q::ifset($_SESSION, 'Streams', 'invite', 'token', null);
-						$result = Assets::pay(
-							Users::communityId(), 
-							$userId, 
-							$resAmount,
-                            Calendars::EVENT_PARTICIPATION,
-							array_merge($options, array(
-								'toPublisherId' => $stream->publisherId,
-								'toStreamName' => $stream->name,
-								// charge in the currency the event was priced in,
-								// matching what Assets_Credits::getPaymentsInfo() reads
-								'currency' => Q::ifset($payment, 'currency', 'credits'),
-								'autoCharge' => $options['autoCharge']
-									&& Q_Config::get('Calendars', 'events', 'allowAutoCharge', false)
-							))
-						);
+						try {
+							$result = Assets::pay(
+								Users::communityId(), 
+								$userId, 
+								$resAmount,
+								Calendars::EVENT_PARTICIPATION,
+								array_merge($options, array(
+									'toPublisherId' => $stream->publisherId,
+									'toStreamName' => $stream->name,
+									// charge in the currency the event was priced in,
+									// matching what Assets_Credits::getPaymentsInfo() reads
+									'currency' => Q::ifset($payment, 'currency', 'credits'),
+									'autoCharge' => $options['autoCharge']
+										&& Q_Config::get('Calendars', 'events', 'allowAutoCharge', false)
+								))
+							);
+						} catch (Exception $e) {
+							// nothing was charged, so the related participants brought in this request do not stay on the event
+							self::unrelateRelatedParticipants($stream, $userId, array_diff($registering, $relatedBefore));
+							throw $e;
+						}
 						if (!empty($result['success'])) {
 							// after a successful payment, set going and skip payment
 							$options['paid'] = 'autoCharge';
 							$options['skipPayment'] = true;
+							$options['paidRelatedParticipants'] = array_values(array_unique(
+								array_merge($alreadyCovered, $chargedRelatedParticipants)
+							));
 							// the below call to self::going() is optional, because
 							// the webhook will call self::going() again after
 							// the charge is processed.
@@ -1192,7 +1303,9 @@ class Calendars_Event extends Base_Calendars_Event
 
 			// if defined related participants, relate them to event
 			if ($recurringCategory && !Q::ifset($options, "skipRecurringParticipant", false)) {
-				Calendars_Recurring::setRecurringParticipant($stream);
+				// a hybrid event's way of attending carries over to the next ones
+				Calendars_Recurring::setRecurringParticipant($stream,
+					count(Calendars_Online::offered($stream)) > 1 ? array('attend' => $attend) : array());
 			}
 
 			self::relateParticipants($userId, $stream, $relatedParticipants);
@@ -1234,6 +1347,16 @@ class Calendars_Event extends Base_Calendars_Event
 		}
 		$startTime = $stream->getAttribute('startTime');
 		$participant->setExtra(@compact('going', 'startTime'));
+		// how they attend belongs to a booking, so it goes when the booking does
+		$participant->setExtra(Calendars_Online::ATTEND, $going === 'yes' ? $attend : null);
+		if ($going === 'no') {
+			// leaving refunds the whole charge, related participants included
+			$participant->setExtra('paidRelatedParticipants', array());
+		} elseif (!empty($options['paidRelatedParticipants'])) {
+			// remember which related participants the seat's charge covered, so no later
+			// relation of the same stream charges for it again
+			$participant->setExtra('paidRelatedParticipants', $options['paidRelatedParticipants']);
+		}
 		if ($going === 'no') {
 			$participant->revokeRoles(["registered", "requested"]);
         } else if($going === 'maybe') {
@@ -1413,6 +1536,500 @@ class Calendars_Event extends Base_Calendars_Event
 	}
 
 	/**
+	 * Set to true while the host cancels an event, so that everyone is refunded in full
+	 * whatever the cancellation schedule says.
+	 * @property $fullRefund
+	 * @type boolean
+	 * @static
+	 */
+	public static $fullRefund = false;
+
+	/**
+	 * The cancellation schedule of an event: a list of tiers, each array("hoursBefore" => N, "percent" => P).
+	 * Cancelling at least N hours before the start refunds P percent of what was paid, and the tier with
+	 * the largest N the cancellation still qualifies for applies. Cancelling later than every tier refunds nothing.
+	 * It is read from the event's "cancellationSchedule" attribute, then its service's, then from the
+	 * Calendars/cancellation/schedule config. There is none by default, and then the refund is everything
+	 * paid, right up to the start.
+	 * @method cancellationSchedule
+	 * @static
+	 * @param {Streams_Stream} $event
+	 * @return {array|null} The tiers sorted by hoursBefore, largest first, or null if no schedule applies
+	 */
+	static function cancellationSchedule($event)
+	{
+		$schedule = $event->getAttribute('cancellationSchedule');
+		if (!is_array($schedule) or !$schedule) {
+			$service = self::getService($event);
+			$schedule = $service ? $service->getAttribute('cancellationSchedule') : null;
+		}
+		if (!is_array($schedule) or !$schedule) {
+			$schedule = Q_Config::get('Calendars', 'cancellation', 'schedule', null);
+		}
+		if (!is_array($schedule) or !$schedule) {
+			return null;
+		}
+		$tiers = array();
+		foreach ($schedule as $tier) {
+			if (!is_array($tier) or !isset($tier['hoursBefore']) or !isset($tier['percent'])) {
+				continue;
+			}
+			$tiers[] = array(
+				'hoursBefore' => (float)$tier['hoursBefore'],
+				'percent' => max(0, min(100, (float)$tier['percent']))
+			);
+		}
+		usort($tiers, function ($a, $b) {
+			return $b['hoursBefore'] <=> $a['hoursBefore'];
+		});
+		return $tiers ?: null;
+	}
+
+	/**
+	 * The percent of what a customer paid that comes back if they cancel at a given moment.
+	 * @method refundPercent
+	 * @static
+	 * @param {Streams_Stream} $event
+	 * @param {integer} [$now=time()]
+	 * @return {number} 0 to 100. Always 100 when no schedule applies, the host is cancelling, or the event is a deal that has not yet got its minimum.
+	 */
+	static function refundPercent($event, $now = null)
+	{
+		if (self::$fullRefund) {
+			return 100;
+		}
+		// an event that has not yet got its minimum of people may never run, so nothing is kept
+		if (Calendars_Deal::state($event) === Calendars_Deal::PROPOSED) {
+			return 100;
+		}
+		$tiers = self::cancellationSchedule($event);
+		if (!$tiers) {
+			return 100;
+		}
+		$now = $now ?: time();
+		$hours = ((int)$event->getAttribute('startTime') - $now) / 3600;
+		foreach ($tiers as $tier) {
+			if ($hours >= $tier['hoursBefore']) {
+				return $tier['percent'];
+			}
+		}
+		return 0;
+	}
+
+	/**
+	 * What a customer is refunded for cancelling now, given what they have paid and not yet been refunded.
+	 * @method refundAmount
+	 * @static
+	 * @param {Streams_Stream} $event
+	 * @param {number} $net Credits paid and not refunded
+	 * @param {integer} [$now=time()]
+	 * @return {number}
+	 */
+	static function refundAmount($event, $net, $now = null)
+	{
+		$percent = self::refundPercent($event, $now);
+		return $percent >= 100 ? (float)$net : round($net * $percent / 100, 2);
+	}
+
+	/**
+	 * What cancelling would do for a user, for showing before they confirm.
+	 * @method cancellationPreview
+	 * @static
+	 * @param {Streams_Stream} $event
+	 * @param {string} $userId
+	 * @param {integer} [$now=time()]
+	 * @return {array} "paid" (credits paid and not refunded), "refund", "fee", "percent" and "scheduled" (whether a schedule applies)
+	 */
+	static function cancellationPreview($event, $userId, $now = null)
+	{
+		$conclusion = Assets_Credits::getPaymentsInfo($userId, $event)['conclusion'];
+		$net = max(0, (float)$conclusion['amount'] - (float)Q::ifset($conclusion, 'refunded', 0));
+		$percent = self::refundPercent($event, $now);
+		$refund = self::refundAmount($event, $net, $now);
+		return array(
+			'paid' => $net,
+			'refund' => $refund,
+			'fee' => round($net - $refund, 2),
+			'percent' => $percent,
+			'scheduled' => self::cancellationSchedule($event) !== null
+		);
+	}
+
+	/**
+	 * Give the people who work an event the access that running it takes. For each label in the config
+	 * Calendars/events/staffAccess (label => admin level) the event gets a Streams_Access row for that label
+	 * with the level, unless it already has one that is as high. By default staff, organizers and matchmakers get
+	 * "manage" (30), which is what the Games plugin asks for before it starts a game or a tournament on an event
+	 * and is also what the attendees panel counts as an administrator. A label set to 0 is left out.
+	 * Called when an event is created and safe to call again, for events that already exist.
+	 * @method grantStaffAccess
+	 * @static
+	 * @param {Streams_Stream} $event A Calendars/event stream
+	 * @return {integer} How many access rows were added or raised
+	 */
+	static function grantStaffAccess($event)
+	{
+		$changed = 0;
+		foreach ((array)Q_Config::get('Calendars', 'events', 'staffAccess', array()) as $label => $level) {
+			$level = (int)$level;
+			if ($level <= 0) {
+				continue;
+			}
+			$access = new Streams_Access();
+			$access->publisherId = $event->publisherId;
+			$access->streamName = $event->name;
+			$access->ofContactLabel = $label;
+			if ($access->retrieve()) {
+				if ((int)$access->adminLevel >= $level) {
+					continue;
+				}
+				// raised by a query on the columns that name the row, which leaves its other levels as they are.
+				// save() would key on the role column too, and SQLite stores a missing role as NULL, which no key matches
+				Streams_Access::update()->set(array('adminLevel' => $level))->where(array(
+					'publisherId' => $event->publisherId,
+					'streamName' => $event->name,
+					'ofContactLabel' => $label
+				))->execute();
+				++$changed;
+				continue;
+			}
+			$access->adminLevel = $level;
+			$access->save();
+			++$changed;
+		}
+		return $changed;
+	}
+
+	/**
+	 * Tell the Games plugin that a person has arrived at an event, if the app has it, so that one check-in
+	 * leaves both the Calendars attendance record and the Games arrival. Games_Event::checkin() also joins the person to
+	 * the event, unless the event Games/checkin/join says not to, which the hook Calendars/after/Games_checkin_join
+	 * does for anyone who has not booked. Never throws, because a door scan must not fail for a game.
+	 * @method recordArrival
+	 * @static
+	 * @param {Streams_Stream} $event A Calendars/event stream
+	 * @param {string} $userId Who arrived
+	 * @return {boolean|null} Whether this was the person's first arrival, or null when Games is not there
+	 *  or Calendars/checkin/skipGames is true
+	 */
+	static function recordArrival($event, $userId)
+	{
+		if (Q_Config::get('Calendars', 'checkin', 'skipGames', false)
+		or !class_exists('Games_Event', true)) {
+			return null;
+		}
+		try {
+			return Games_Event::checkin($event, $userId);
+		} catch (Exception $e) {
+			Q::log("Calendars_Event::recordArrival: " . $e->getMessage() . " (" . $event->name . ", " . $userId . ")");
+			return null;
+		}
+	}
+
+	/**
+	 * The relation types under which streams can be related to an event as related participants,
+	 * as configured in Assets/service/relatedParticipants.
+	 * @method relatedParticipantRelationTypes
+	 * @static
+	 * @return {array}
+	 */
+	static function relatedParticipantRelationTypes()
+	{
+		$types = array();
+		foreach (Q_Config::get('Assets', 'service', 'relatedParticipants', array()) as $info) {
+			if (!empty($info['relationType'])) {
+				$types[] = $info['relationType'];
+			}
+		}
+		return array_values(array_unique($types));
+	}
+
+	/**
+	 * The relations that attach related participants (kids, pets, ...) to an event.
+	 * @method relatedParticipantRelations
+	 * @static
+	 * @param {Streams_Stream} $event
+	 * @param {string} [$userId] Only the related participants this user brought. By default everybody's.
+	 * @return {array} Streams_RelatedTo rows
+	 */
+	static function relatedParticipantRelations($event, $userId = null)
+	{
+		$types = self::relatedParticipantRelationTypes();
+		if (!$types) {
+			return array();
+		}
+		$criteria = array(
+			'toPublisherId' => $event->publisherId,
+			'toStreamName' => $event->name,
+			'type' => $types
+		);
+		if ($userId) {
+			$criteria['fromPublisherId'] = $userId;
+		}
+		return Streams_RelatedTo::select()->where($criteria)->ignoreCache()->fetchDbRows();
+	}
+
+	/**
+	 * The names of the related participant streams of a user that the charge for their seat already covered.
+	 * @method paidRelatedParticipants
+	 * @static
+	 * @param {Streams_Stream} $event
+	 * @param {string} $userId
+	 * @return {array}
+	 */
+	static function paidRelatedParticipants($event, $userId)
+	{
+		$participant = new Streams_Participant();
+		$participant->publisherId = $event->publisherId;
+		$participant->streamName = $event->name;
+		$participant->userId = $userId;
+		if (!$participant->retrieve(null, false, array('ignoreCache' => true))) {
+			return array();
+		}
+		$paid = $participant->getExtra('paidRelatedParticipants');
+		return is_array($paid) ? $paid : array();
+	}
+
+	/**
+	 * The related participant streams a user is registering for an event: the ones passed in,
+	 * or, if none are passed, the ones already related. Only streams the user
+	 * publishes count, and each counts once.
+	 * @method relatedParticipantsOf
+	 * @static
+	 * @param {string} $userId
+	 * @param {Streams_Stream|null} $event Needed only when no list is passed
+	 * @param {array|null} $relatedParticipants array(array("publisherId" => ..., "streamName" => ...), ...)
+	 * @return {array} stream names
+	 */
+	static function relatedParticipantsOf($userId, $event, $relatedParticipants = null)
+	{
+		$names = array();
+		if (is_array($relatedParticipants)) {
+			foreach ($relatedParticipants as $related) {
+				$publisherId = Q::ifset($related, 'publisherId', null);
+				$streamName = Q::ifset($related, 'streamName', null);
+				if ($publisherId === $userId && $streamName) {
+					$names[$streamName] = true;
+				}
+			}
+		} elseif ($event) {
+			foreach (self::relatedParticipantRelations($event, $userId) as $relation) {
+				$names[$relation->fromStreamName] = true;
+			}
+		}
+		return array_keys($names);
+	}
+
+	/**
+	 * Whether a customer has paid what their booking costs. For an ordinary booking this is what
+	 * Assets_Credits::getPaymentsInfo says. On a drop-off the customer has no seat of their own, so the price is
+	 * that of their related participants, at the price factor of each kind, and a booking of only free
+	 * ones is paid for.
+	 * @method fullyPaid
+	 * @static
+	 * @param {Streams_Stream} $event
+	 * @param {string} $userId
+	 * @param {string} [$referrerUserId]
+	 * @return {boolean}
+	 */
+	static function fullyPaid($event, $userId, $referrerUserId = null)
+	{
+		$info = Assets_Credits::getPaymentsInfo($userId, $event, null, $referrerUserId);
+		if (!Calendars_RelatedParticipants::dropOff($event)) {
+			return (bool)$info['conclusion']['fullyPaid'];
+		}
+		$payment = $event->getAttribute('payment');
+		$names = self::relatedParticipantsOf($userId, $event);
+		$list = Assets_Credits::convert(Q::ifset($payment, 'amount', 0), Q::ifset($payment, 'currency', 'credits'), 'credits');
+		$due = round($list * Calendars_RelatedParticipants::seatFactor($event, $userId, $names), 2);
+		if ($due <= 0) {
+			return true;
+		}
+		$paid = $info['conclusion']['amount'];
+		$discount = Assets_Credits::discountInfo($event, $userId, null, $referrerUserId);
+		$pricing = Assets_Credits::pricingAdjustment($event, $userId, $due, array('paid' => $paid));
+		return $paid > 0 and $paid >= $due - $discount['credits'] - $pricing['credits'];
+	}
+
+	/**
+	 * How many places an event has taken: every participant who is going, and every
+	 * related participant that one of them brought.
+	 * @method seatsTaken
+	 * @static
+	 * @param {Streams_Stream} $event
+	 * @return {integer}
+	 */
+	static function seatsTaken($event)
+	{
+		$yes = array();
+		$participants = Streams_Participant::select()->where(array(
+			'publisherId' => $event->publisherId,
+			'streamName' => $event->name,
+			'state' => 'participating'
+		))->ignoreCache()->fetchDbRows();
+		foreach ($participants as $p) {
+			if ($p->getExtra('going') === 'yes') {
+				$yes[$p->userId] = true;
+			}
+		}
+		$taken = Calendars_RelatedParticipants::dropOff($event) ? 0 : count($yes);
+		foreach (self::relatedParticipantRelations($event) as $relation) {
+			if (isset($yes[$relation->fromPublisherId])) {
+				++$taken;
+			}
+		}
+		return $taken;
+	}
+
+	/**
+	 * Names of related participant streams that the caller is about to charge for in a single payment, so that
+	 * the Streams/relateTo hook leaves them alone while they are being related.
+	 * @property chargedTogether
+	 * @static
+	 * @type array
+	 */
+	public static $chargedTogether = array();
+
+	/**
+	 * Take related participants off an event again. Used when adding them failed before they were paid for. The
+	 * hook on unrelating refunds only what a payment for that related participant stream recorded, and none was.
+	 * @method unrelateRelatedParticipants
+	 * @static
+	 * @param {Streams_Stream} $event
+	 * @param {String} $userId The customer, who publishes the related participants
+	 * @param {array} $names Stream names of the related participants
+	 */
+	static function unrelateRelatedParticipants($event, $userId, $names)
+	{
+		foreach (self::relatedParticipantRelations($event, $userId) as $relation) {
+			if (!in_array($relation->fromStreamName, $names)) {
+				continue;
+			}
+			try {
+				Streams::unrelate($userId, $event->publisherId, $event->name, $relation->type,
+					$userId, $relation->fromStreamName, array('skipAccess' => true));
+			} catch (Exception $e) {
+			}
+		}
+	}
+
+	/**
+	 * Add related participants to a booking that has already been made, and charge for the new ones.
+	 * Related participants already on the event, and those already paid for, are left alone. Taking a
+	 * related participant off a paid booking is not supported, because the charge for that place would
+	 * stay with the host: cancel the booking and book again instead.
+	 * @method addRelatedParticipants
+	 * @static
+	 * @param {Streams_Stream} $event
+	 * @param {string} $userId Someone who is going to the event
+	 * @param {array} $relatedParticipants array(array("publisherId" => ..., "streamName" => ...), ...)
+	 * @param {array} [$options] Passed on to Assets::pay
+	 * @throws Streams_Exception_Full If the new related participants do not fit under peopleMax
+	 * @throws Assets_Exception_NotEnoughCredits If the user cannot pay for them. They are not added then.
+	 * @return {array} The stream names of the related participants added
+	 */
+	static function addRelatedParticipants($event, $userId, $relatedParticipants, $options = array())
+	{
+		$before = array();
+		foreach (self::relatedParticipantRelations($event, $userId) as $relation) {
+			$before[$relation->fromStreamName] = true;
+		}
+		$new = array();
+		foreach (self::relatedParticipantsOf($userId, $event, $relatedParticipants) as $name) {
+			if (!isset($before[$name])) {
+				$new[] = $name;
+			}
+		}
+		if (!$new) {
+			return array();
+		}
+		Calendars_RelatedParticipants::checkLimits($event, $userId, array_merge(array_keys($before), $new), $new);
+		$peopleMax = (int)$event->getAttribute('peopleMax', 0);
+		if (self::seatsTaken($event) + Calendars_Waitlist::seatsHeld($event, $userId) + count($new) > $peopleMax) {
+			throw new Streams_Exception_Full(array('type' => 'event'));
+		}
+		$added = array();
+		$relationTypes = array();
+		// the customer is already going, so relating a related participant would charge for it on its own
+		// (see the Streams/relateTo hook); this method charges for all of them in one payment instead
+		$previous = self::$chargedTogether;
+		self::$chargedTogether = array_merge($previous, $new);
+		try {
+			// relateParticipants makes the event's related participants of this customer exactly the list it is given,
+			// so the ones already there are in it too
+			$list = array();
+			foreach (array_merge(array_keys($before), $new) as $name) {
+				$list[] = array('publisherId' => $userId, 'streamName' => $name);
+			}
+			self::relateParticipants($userId, $event, $list);
+		} catch (Exception $e) {
+			self::$chargedTogether = $previous;
+			self::unrelateRelatedParticipants($event, $userId, $new);
+			throw $e;
+		}
+		self::$chargedTogether = $previous;
+		foreach (self::relatedParticipantRelations($event, $userId) as $relation) {
+			if (in_array($relation->fromStreamName, $new)) {
+				$added[] = $relation->fromStreamName;
+				$relationTypes[$relation->fromStreamName] = $relation->type;
+			}
+		}
+
+		$payment = $event->getAttribute('payment');
+		$isPublisher = $userId == $event->publisherId;
+		$isAdmin = (bool)Users::roles($event->publisherId, Q_Config::expect('Calendars', 'events', 'admins'));
+		if (Q::ifset($payment, 'type', null) === 'required' && !$isPublisher && !$isAdmin) {
+			$covered = self::paidRelatedParticipants($event, $userId);
+			$owed = array();
+			foreach ($added as $name) {
+				if (!in_array($name, $covered)) {
+					$owed[] = $name;
+				}
+			}
+			$due = round(Q::ifset($payment, 'amount', 0) * Calendars_RelatedParticipants::seatFactor($event, $userId, $owed), 2);
+			if ($owed and $due <= 0) {
+				// every one of them is free
+				$owed = array();
+			}
+			if ($owed) {
+				try {
+					$result = Assets::pay(
+						Users::communityId(),
+						$userId,
+						$due,
+						Calendars::EVENT_PARTICIPATION,
+						array_merge($options, array(
+							'toPublisherId' => $event->publisherId,
+							'toStreamName' => $event->name,
+							'currency' => Q::ifset($payment, 'currency', 'credits'),
+							'autoCharge' => Q::ifset($options, 'autoCharge', false)
+								&& Q_Config::get('Calendars', 'events', 'allowAutoCharge', false)
+						))
+					);
+				} catch (Exception $e) {
+					// an automatic charge that fails throws, and the related participants were not paid for
+					self::unrelateRelatedParticipants($event, $userId, $added);
+					throw $e;
+				}
+				if (empty($result['success'])) {
+					self::unrelateRelatedParticipants($event, $userId, $added);
+					throw new Assets_Exception_NotEnoughCredits(array('missing' => $due));
+				}
+				$participant = new Streams_Participant();
+				$participant->publisherId = $event->publisherId;
+				$participant->streamName = $event->name;
+				$participant->userId = $userId;
+				if ($participant->retrieve(null, false, array('ignoreCache' => true))) {
+					$participant->setExtra('paidRelatedParticipants', array_values(array_unique(array_merge($covered, $owed))));
+					$participant->save();
+				}
+			}
+		}
+		Q::event('Calendars/event/relatedParticipants', compact('event', 'userId', 'added'), 'after');
+		return $added;
+	}
+
+	/**
 	 * Relate additional streams (pets, ...) to event
 	 * @method relateParticipants
 	 * @static
@@ -1444,6 +2061,10 @@ class Calendars_Event extends Base_Calendars_Event
 			$streamName = Q::ifset($relatedParticipant, "streamName", null);
 
 			if (!$publisherId || !$streamName) {
+				continue;
+			}
+			// a user can only register streams of their own
+			if ($publisherId !== $userId) {
 				continue;
 			}
 
@@ -1923,10 +2544,12 @@ class Calendars_Event extends Base_Calendars_Event
 	 * Get nearest date from time slots
 	 * @method getNearestDate
 	 * @param {array} $timeSlots
+	 * @param {Streams_Stream|null} $locationStream
+	 * @param {string} [$timezone] Used when there is no location stream
 	 * @return {array} array of start, end dates as timestamps
 	 */
-	static function getNearestDate ($timeSlots, $locationStream) {
-		$currentTimestamp = self::calculateStartTime("now", $locationStream);
+	static function getNearestDate ($timeSlots, $locationStream, $timezone = null) {
+		$currentTimestamp = self::calculateStartTime("now", $locationStream, $timezone);
 
 		$timestamp = $currentTimestamp;
 		for ($i = 0; $i < 8; $i++) {
@@ -1935,12 +2558,12 @@ class Calendars_Event extends Base_Calendars_Event
 
 			if ($timeSlots[$weekDay]) {
 				foreach ($timeSlots[$weekDay] as $timeSlot) {
-					$startTime = self::calculateStartTime($dateString.' '.$timeSlot[0], $locationStream);
+					$startTime = self::calculateStartTime($dateString.' '.$timeSlot[0], $locationStream, $timezone);
 					if ($startTime <= $currentTimestamp) {
 						continue;
 					}
 
-					$endTime = $timeSlot[1] ? self::calculateStartTime($dateString.' '.$timeSlot[1], $locationStream) : null;
+					$endTime = $timeSlot[1] ? self::calculateStartTime($dateString.' '.$timeSlot[1], $locationStream, $timezone) : null;
 
 					return array($startTime, $endTime);
 				}

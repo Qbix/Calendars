@@ -21,7 +21,13 @@ function Calendars_before_Streams_close_Calendars_event($params) {
 		"streamName" => $stream->name,
 		"state" => "participating"
 	))->fetchDbRows();
-	foreach ($participants as $participant) {
-		Calendars_Event::going($stream, $participant->userId, "no", array("skipAccess" => true));
+	// the host is cancelling, so a cancellation schedule does not apply
+	Calendars_Event::$fullRefund = true;
+	try {
+		foreach ($participants as $participant) {
+			Calendars_Event::going($stream, $participant->userId, "no", array("skipAccess" => true));
+		}
+	} finally {
+		Calendars_Event::$fullRefund = false;
 	}
 }

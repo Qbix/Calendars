@@ -57,6 +57,34 @@
 	content: "\e90b";
 	top: 0;
 }
+.Calendars_service_browser_tool .Calendars_step.Calendars_service_browser_attend::before {
+	content: "\e90b"; color: #029305; top: 0;
+}
+.Calendars_service_browser_tool .Calendars_service_browser_attend_buttons {
+	display: flex;
+	gap: 8px;
+	margin-top: 6px;
+}
+html body .Calendars_service_browser_tool .Calendars_service_browser_attend_buttons button.Q_button,
+#page .Calendars_service_browser_tool .Calendars_service_browser_attend_buttons button.Q_button {
+	flex: 1 1 0;
+	min-width: 0;
+	height: auto;
+	min-height: 44px;
+	padding: 8px 6px;
+	border: 2px solid transparent;
+	border-radius: 22px;
+	line-height: 1.2;
+	white-space: normal;
+	text-align: center;
+	opacity: 0.75;
+}
+html body .Calendars_service_browser_tool .Calendars_service_browser_attend_buttons button.Q_button.Q_selected,
+#page .Calendars_service_browser_tool .Calendars_service_browser_attend_buttons button.Q_button.Q_selected {
+	opacity: 1;
+	border-color: #029305;
+	font-weight: bold;
+}
 .Calendars_service_browser_tool .Calendars_step.Calendars_service_browser_time::before {
 	content: "\e908";
 }

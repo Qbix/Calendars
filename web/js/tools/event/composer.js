@@ -262,6 +262,15 @@ Q.Tool.define("Calendars/event/composer", function(options) {
 		tool.$date = tool.$('.Calendars_event_composer_date');
 		tool.$privacy = tool.$('.Calendars_event_composer_privacy');
 		tool.$labels = tool.$('.Calendars_event_composer_labels');
+
+		// the kids, pets or others a customer can register for this event, when the site offers that
+		if (Q.getObject('Assets.service.relatedParticipants', Q)) {
+			tool.$('.Calendars_event_composer_relatedParticipants')
+			.tool("Calendars/relatedParticipantLabels", {}).activate(function () {
+				tool.relatedLabelsTool = this;
+				this.inheritFrom(null, 'site');
+			});
+		}
 		tool.$title = tool.$('.Calendars_event_composer_title');
 		tool.$payment = tool.$('.Calendars_event_composer_payment');
 		tool.$paymentStep = $('input.Calendars_composer_step', tool.$payment);
@@ -491,6 +500,9 @@ Q.Tool.define("Calendars/event/composer", function(options) {
 				peopleMin: tool.$('input[name=peopleMin]').val(),
 				peopleMax: tool.$('input[name=peopleMax]').val()
 			};
+			if (tool.relatedLabelsTool) {
+				Q.extend(fields, tool.relatedLabelsTool.fields());
+			}
 
 			if (tool.$('input[name=askRsvpMessage]').prop('checked')) {
 				fields.askRsvpMessage = true;

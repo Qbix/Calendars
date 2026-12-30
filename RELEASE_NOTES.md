@@ -2,7 +2,7 @@
 
 ## Changes made for the Calendars app (December 2026)
 
-These changes sit on top of upstream commit `86b8b7c`. Each one is described in README.md and LLM.md.
+These changes sit on top of upstream commit `613ad5e`. Each one is described in README.md and LLM.md.
 
 ### Added
 
@@ -81,6 +81,7 @@ These changes sit on top of upstream commit `86b8b7c`. Each one is described in 
 
 ### Fixed
 
+- The `Calendars/event` tool's handler for the `Calendars/going` message set `tool.stream.participant` before the first refresh had loaded the stream. A message that reached a person's own page while it was still opening, as happens right after booking, raised "Cannot set properties of undefined". The handler now returns until the stream is there, and the refresh fetches the person's participant with it.
 - The "New Availability" wizard (`Calendars/availability/preview`) read the column element from `arguments[2]` in `onActivate`. Q/columns calls it as `onActivate(div, options, index, data)`, so in a column that was the index, and opening the wizard threw `forEachTool is not a function`. It now takes the first argument when that is an element. The dialog path is unchanged.
 - In a column the wizard's next step showed 15px at the edge, because `Q/columns.css` gives the slot `scrollbar-gutter: stable` and the steps are sized to the slot's inner width. `availabilityPreview.css` turns the gutter off for that column and pads the steps.
 
