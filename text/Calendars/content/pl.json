@@ -312,7 +312,8 @@
 		"RemoveStaff": "Usu\u0144 personel",
 		"PleaseSelectTimeSlots": "Prosz\u0119 wybra\u0107 przedzia\u0142y czasowe",
 		"ExceptionOccurred": "Wyst\u0105pi\u0142 wyj\u0105tek",
-		"NotEnoughCreditsToParticipateEvents": "Za ma\u0142o kredyt\u00f3w, aby wzi\u0105\u0107 udzia\u0142 w {{eventsAmount}} wydarzeniach. Potrzebujesz {{needCredits}} kredyt\u00f3w. Chcesz kupi\u0107?",
+		"NotEnoughCreditsToParticipateEvents": "Aby to zarezerwowa\u0107, brakuje Ci jeszcze {{needCredits}}. Chcesz je kupi\u0107 teraz?",
+		"NotEnoughCreditsTitle": "Za ma\u0142o kredyt\u00f3w",
 		"LiveStream": "Transmisja na \u017cywo",
 		"InviteStaff": "Zapro\u015b personel"
 	},

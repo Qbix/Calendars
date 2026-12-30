@@ -294,7 +294,8 @@
         "RemoveStaff": "Forigi personaron",
         "PleaseSelectTimeSlots": "Bonvolu elekti tempoperiodojn",
         "ExceptionOccurred": "Okazis escepto",
-        "NotEnoughCreditsToParticipateEvents": "Ne sufiĉaj kreditoj por partopreni {{eventsAmount}} eventojn. Vi bezonas {{needCredits}} kreditojn. Ĉu vi volas aĉeti?",
+        "NotEnoughCreditsToParticipateEvents": "Vi bezonas {{needCredits}} pliajn por mendi \u0109i tion. \u0108u a\u0109eti ilin nun?",
+        "NotEnoughCreditsTitle": "Ne sufi\u0109e da kreditoj",
         "InviteStaff": "Invitu personaron",
         "LiveStream": "Viva rivereto"
     },

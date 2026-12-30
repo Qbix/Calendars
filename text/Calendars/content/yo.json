@@ -294,7 +294,8 @@
         "RemoveStaff": "Yọ awọn oṣiṣẹ kuro",
         "PleaseSelectTimeSlots": "Jọwọ yan awọn aaye akoko",
         "ExceptionOccurred": "Iyatọ lodo",
-        "NotEnoughCreditsToParticipateEvents": "Ko si awọn kirẹditi to lati kopa ninu awọn iṣẹlẹ {{eventsAmount}}. O nilo awọn kirẹditi {{needCredits}}. Ṣe o fẹ ra?",
+        "NotEnoughCreditsToParticipateEvents": "O n\u00edl\u00f2 {{needCredits}} s\u00ed i l\u00e1ti \u1e63e \u00ecw\u00e9 \u00ecpam\u1ecd\u0301 y\u00ec\u00ed. \u1e62\u00e9 o f\u1eb9\u0301 ra n\u00ed b\u00e1y\u00ec\u00ed?",
+        "NotEnoughCreditsTitle": "Kir\u1eb9\u0301d\u00edt\u00ec k\u00f2 t\u00f3",
         "InviteStaff": "Pe oṣiṣẹ",
         "LiveStream": "ṣiṣan ifiwe"
     },

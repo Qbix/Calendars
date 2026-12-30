@@ -312,7 +312,8 @@
 		"RemoveStaff": "Remover equipe",
 		"PleaseSelectTimeSlots": "Por favor, selecione os hor\u00e1rios",
 		"ExceptionOccurred": "Ocorreu uma exce\u00e7\u00e3o",
-		"NotEnoughCreditsToParticipateEvents": "Cr\u00e9ditos insuficientes para participar de {{eventsAmount}} eventos. Voc\u00ea precisa de {{needCredits}} cr\u00e9ditos. Quero comprar?",
+		"NotEnoughCreditsToParticipateEvents": "Faltam {{needCredits}} para reservar isto. Quer comprar agora?",
+		"NotEnoughCreditsTitle": "Cr\u00e9ditos insuficientes",
 		"LiveStream": "Transmiss\u00e3o ao vivo",
 		"InviteStaff": "Convidar funcion\u00e1rios"
 	},

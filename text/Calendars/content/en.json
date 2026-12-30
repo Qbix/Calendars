@@ -691,7 +691,8 @@
 		"PleaseSelectTimeSlots": "Please select time slots",
 		"ExceptionOccurred": "Exception occurred",
 		"LiveStream": "Live stream",
-		"NotEnoughCreditsToParticipateEvents": "Not enough credits to participate {{eventsAmount}} events. You need {{needCredits}} credits. Want to buy?"
+		"NotEnoughCreditsToParticipateEvents": "You need {{needCredits}} more to book this. Want to buy them now?",
+		"NotEnoughCreditsTitle": "Not enough credits"
 	},
 	"recurring": {
 		"dialog": {

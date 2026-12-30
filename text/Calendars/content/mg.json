@@ -296,7 +296,8 @@
 		"RemoveStaff": "Esory ny mpiasa",
 		"PleaseSelectTimeSlots": "Mifidiana toerana misy fotoana azafady",
 		"ExceptionOccurred": "Nisy ny fanavahana",
-		"NotEnoughCreditsToParticipateEvents": "Tsy ampy ny cr\u00e9dit handray anjara amin&#39;ny hetsika {{eventsAmount}}. Mila cr\u00e9dit {{needCredits}} ianao. Te hividy?",
+		"NotEnoughCreditsToParticipateEvents": "Mila {{needCredits}} hafa ianao hanokana izao. Te hividy izao ve ianao?",
+		"NotEnoughCreditsTitle": "Tsy ampy ny cr\u00e9dit",
 		"InviteStaff": "Manas\u00e0 mpiasa",
 		"LiveStream": "Live streaming"
 	},

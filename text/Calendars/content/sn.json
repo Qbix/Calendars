@@ -296,7 +296,8 @@
 		"RemoveStaff": "Bvisa tsvimbo",
 		"PleaseSelectTimeSlots": "Ndapota sarudza nzvimbo dzenguva",
 		"ExceptionOccurred": "Kunze kwakaitika",
-		"NotEnoughCreditsToParticipateEvents": "Hapana makiredhiti akakwana kutora chikamu {{eventsAmount}} zviitiko. Unoda {{needCredits}} makiredhiti. Unoda kutenga?",
+		"NotEnoughCreditsToParticipateEvents": "Unoda {{needCredits}} yakawedzera kuti ubhuke izvi. Unoda kutenga zvino here?",
+		"NotEnoughCreditsTitle": "Hapana macredit akakwana",
 		"InviteStaff": "Koka vashandi",
 		"LiveStream": "Live stream"
 	},

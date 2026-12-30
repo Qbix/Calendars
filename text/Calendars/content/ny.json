@@ -294,7 +294,8 @@
         "RemoveStaff": "Chotsani antchito",
         "PleaseSelectTimeSlots": "Chonde sankhani nthawi",
         "ExceptionOccurred": "Kupatulapo kunachitika",
-        "NotEnoughCreditsToParticipateEvents": "Palibe ndalama zokwanira zochitira nawo {{eventsAmount}} zochitika. Mufunika {{needCredits}} makirediti. Mukufuna kugula?",
+        "NotEnoughCreditsToParticipateEvents": "Mukufunika {{needCredits}} zina kuti musungitse izi. Mukufuna kugula tsopano?",
+        "NotEnoughCreditsTitle": "Palibe ma credit okwanira",
         "InviteStaff": "Itanani ogwira ntchito",
         "LiveStream": "Mtsinje wamoyo"
     },

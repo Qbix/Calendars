@@ -312,7 +312,8 @@
 		"RemoveStaff": "Ta bort personal",
 		"PleaseSelectTimeSlots": "V\u00e4lj tidsluckor",
 		"ExceptionOccurred": "Undantag intr\u00e4ffade",
-		"NotEnoughCreditsToParticipateEvents": "Inte tillr\u00e4ckligt med krediter f\u00f6r att delta i {{eventsAmount}} evenemang. Du beh\u00f6ver {{needCredits}} krediter. Vill k\u00f6pa?",
+		"NotEnoughCreditsToParticipateEvents": "Du beh\u00f6ver {{needCredits}} till f\u00f6r att boka detta. Vill du k\u00f6pa dem nu?",
+		"NotEnoughCreditsTitle": "Inte tillr\u00e4ckligt med krediter",
 		"LiveStream": "Direkts\u00e4ndning",
 		"InviteStaff": "Bjud in personal"
 	},

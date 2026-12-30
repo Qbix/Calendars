@@ -296,7 +296,8 @@
 		"RemoveStaff": "Remove virgam",
 		"PleaseSelectTimeSlots": "Quaeso eligere tempus foramina",
 		"ExceptionOccurred": "Exceptio occurrit",
-		"NotEnoughCreditsToParticipateEvents": "Non satis credita {999}} eventa participare. Opus est tibi {1000}} creditis. Vis emere?",
+		"NotEnoughCreditsToParticipateEvents": "Opus tibi sunt {{needCredits}} amplius ad hoc reservandum. Visne nunc emere?",
+		"NotEnoughCreditsTitle": "Non satis creditorum",
 		"InviteStaff": "virgam invitare",
 		"LiveStream": "Vivamus stream"
 	},

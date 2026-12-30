@@ -294,7 +294,8 @@
         "RemoveStaff": "Tshem tawm cov neeg ua haujlwm",
         "PleaseSelectTimeSlots": "Thov xaiv lub sijhawm",
         "ExceptionOccurred": "Kev zam tshwm sim",
-        "NotEnoughCreditsToParticipateEvents": "Tsis muaj credit txaus los koom {{eventsAmount}} cov xwm txheej. Koj xav tau {{needCredits}} khab nias. Xav yuav?",
+        "NotEnoughCreditsToParticipateEvents": "Koj yuav tsum muaj {{needCredits}} ntxiv kom thov tau qhov no. Koj puas xav yuav tam sim no?",
+        "NotEnoughCreditsTitle": "Tsis muaj credits txaus",
         "InviteStaff": "Caw cov neeg ua haujlwm",
         "LiveStream": "Live kwj"
     },

@@ -312,7 +312,8 @@
 		"RemoveStaff": "Odstr\u00e1\u0148te person\u00e1l",
 		"PleaseSelectTimeSlots": "Vyberte \u010dasov\u00e9 \u00faseky",
 		"ExceptionOccurred": "Nastala v\u00fdnimka",
-		"NotEnoughCreditsToParticipateEvents": "Nedostatok kreditov na \u00fa\u010das\u0165 na {{eventsAmount}} udalostiach. Potrebujete {{100}} kreditov. Chcie\u0165 k\u00fapi\u0165?",
+		"NotEnoughCreditsToParticipateEvents": "Na rezerv\u00e1ciu v\u00e1m ch\u00fdba e\u0161te {{needCredits}}. Chcete ich k\u00fapi\u0165 hne\u010f?",
+		"NotEnoughCreditsTitle": "Nedostatok kreditov",
 		"LiveStream": "\u017div\u00fd prenos",
 		"InviteStaff": "Pozvite person\u00e1l"
 	},

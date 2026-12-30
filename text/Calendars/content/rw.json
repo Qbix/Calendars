@@ -315,7 +315,8 @@
 		"PleaseSelectTimeSlots": "Hitamo ibihe",
 		"ExceptionOccurred": "Habayeho ikosa ridasanzwe",
 		"LiveStream": "Ishusho imbonankubone",
-		"NotEnoughCreditsToParticipateEvents": "Ntabwo inguzanyo zihagije zo kwitabira ibirori {{eventsAmount}} Ukeneye inguzanyo {{needCredits}} Urashaka kugura?"
+		"NotEnoughCreditsToParticipateEvents": "Ukeneye izindi {{needCredits}} kugira ngo ubike iyi. Urashaka kuzigura ubu?",
+		"NotEnoughCreditsTitle": "Nta kredi zihagije"
 	},
 	"recurring": {
 		"dialog": {

@@ -397,6 +397,7 @@
         "RemoveStaff": "Fjern personalet",
         "PleaseSelectTimeSlots": "Velg tidsluker",
         "ExceptionOccurred": "Unntak skjedde",
-        "NotEnoughCreditsToParticipateEvents": "Ikke nok studiepoeng til å delta på {{eventsAmount}} hendelser. Du trenger {{needCredits}} studiepoeng. Vil kjøpe?"
+        "NotEnoughCreditsToParticipateEvents": "Du manglar {{needCredits}} for \u00e5 bestille dette. Vil du kj\u00f8pe det no?",
+        "NotEnoughCreditsTitle": "Ikkje nok kreditt"
     }
 }

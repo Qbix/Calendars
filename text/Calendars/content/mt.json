@@ -312,7 +312,8 @@
 		"RemoveStaff": "Ne\u0127\u0127i l-persunal",
 		"PleaseSelectTimeSlots": "Jekk jog\u0127\u0121bok ag\u0127\u017cel is-slots tal-\u0127in",
 		"ExceptionOccurred": "E\u010b\u010bezzjoni se\u0127\u0127et",
-		"NotEnoughCreditsToParticipateEvents": "Mhux bi\u017c\u017cejjed krediti biex tipparte\u010bipa {{eventsAmount}} avvenimenti. G\u0127andek b\u017conn {{needCredits}} krediti. Trid tixtri?",
+		"NotEnoughCreditsToParticipateEvents": "G\u0127andek b\u017conn {{needCredits}} o\u0127ra biex tibbukkja dan. Trid tixtri issa?",
+		"NotEnoughCreditsTitle": "Mhux bi\u017c\u017cejjed krediti",
 		"LiveStream": "Live stream",
 		"InviteStaff": "Jistieden lill-persunal"
 	},

@@ -445,7 +445,8 @@
 		"RemoveStaff": "Verwyder personeel",
 		"PleaseSelectTimeSlots": "Kies asseblief tydgleuwe",
 		"ExceptionOccurred": "Uitsondering het voorgekom",
-		"NotEnoughCreditsToParticipateEvents": "Nie genoeg krediete om aan {{eventsAmount}} geleenthede deel te neem nie. Jy benodig {{needCredits}} krediete. Wil dit koop?",
+		"NotEnoughCreditsToParticipateEvents": "Jy het nog {{needCredits}} nodig om dit te bespreek. Wil jy dit nou koop?",
+		"NotEnoughCreditsTitle": "Nie genoeg krediete nie",
 		"LiveStream": "Lewendige stroom",
 		"InviteStaff": "Nooi personeel"
 	},

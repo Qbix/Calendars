@@ -294,7 +294,8 @@
         "RemoveStaff": "Cire ma&#39;aikata",
         "PleaseSelectTimeSlots": "Da fatan za a zaɓi ramukan lokaci",
         "ExceptionOccurred": "Banda ya faru",
-        "NotEnoughCreditsToParticipateEvents": "Babu isassun ƙididdigewa don shiga abubuwan {{eventsAmount}}. Kuna buƙatar ƙididdiga {{needCredits}} Kuna so ku saya?",
+        "NotEnoughCreditsToParticipateEvents": "Kana bu\u0199atar \u0199arin {{needCredits}} don yin ajiyar wannan. Kana so ka saya yanzu?",
+        "NotEnoughCreditsTitle": "Babu isassun ku\u0257i (credits)",
         "InviteStaff": "Gayyatar ma&#39;aikata",
         "LiveStream": "Yawo kai tsaye"
     },

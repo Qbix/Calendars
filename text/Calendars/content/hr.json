@@ -445,7 +445,8 @@
 		"RemoveStaff": "Uklonite osoblje",
 		"PleaseSelectTimeSlots": "Molimo odaberite vremenske intervale",
 		"ExceptionOccurred": "Dogodila se iznimka",
-		"NotEnoughCreditsToParticipateEvents": "Nema dovoljno kredita za sudjelovanje u {{eventsAmount}} doga\u0111ajima. Trebate {{needCredits}} kredita. \u017delim kupiti?",
+		"NotEnoughCreditsToParticipateEvents": "Za rezervaciju vam treba jo\u0161 {{needCredits}}. \u017delite li ih kupiti sada?",
+		"NotEnoughCreditsTitle": "Nema dovoljno kredita",
 		"LiveStream": "U\u017eivo prijenos",
 		"InviteStaff": "Pozovite osoblje"
 	},

@@ -294,7 +294,8 @@
         "RemoveStaff": "Karmendan derxistin",
         "PleaseSelectTimeSlots": "Ji kerema xwe hêlînên demê hilbijêrin",
         "ExceptionOccurred": "Îstîsnayek çêbû",
-        "NotEnoughCreditsToParticipateEvents": "Ji bo beşdarbûna {{eventsAmount}} bûyeran kredî têrê nakin. Ji te re {{needCredits}} kredî lazim in. Dixwazin bikirin?",
+        "NotEnoughCreditsToParticipateEvents": "Ji bo v\u00ea rezerve bik\u00ee {{needCredits}} z\u00eadetir hewce ye. Dixwaz\u00ee niha bikir\u00ee?",
+        "NotEnoughCreditsTitle": "Krediya t\u00ear tuneye",
         "InviteStaff": "Karmendan vexwendin",
         "LiveStream": "Weşana zindî"
     },

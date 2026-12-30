@@ -312,7 +312,8 @@
 		"RemoveStaff": "Cael gwared ar staff",
 		"PleaseSelectTimeSlots": "Dewiswch slotiau amser",
 		"ExceptionOccurred": "Digwyddodd eithriad",
-		"NotEnoughCreditsToParticipateEvents": "Dim digon o gredydau i gymryd rhan mewn {{eventsAmount}} o ddigwyddiadau. Mae angen {{needCredits}} o gredydau arnoch. Eisiau prynu?",
+		"NotEnoughCreditsToParticipateEvents": "Mae angen {{needCredits}} yn rhagor arnoch i archebu hwn. Hoffech chi eu prynu nawr?",
+		"NotEnoughCreditsTitle": "Dim digon o gredydau",
 		"LiveStream": "Llif byw",
 		"InviteStaff": "Gwahodd staff"
 	},

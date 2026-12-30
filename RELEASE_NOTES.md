@@ -78,6 +78,7 @@ These changes sit on top of upstream commit `613ad5e`. Each one is described in 
 - The service save hook also copies the service's `currency` and `requiredParticipants` into the `serviceTemplate` attribute of its availabilities.
 - `Calendars_Event::refundPercent()` returns 100 while an event is `proposed`, so cancelling a deal that is not confirmed returns everything paid.
 - `Calendars/availability/response/data` leaves out the slots of a deal whose time to decide has passed.
+- The message for a booking that needs more credits than the customer has reads "You need N more to book this. Want to buy them now?" under the title "Not enough credits" (the new `availabilities.NotEnoughCreditsTitle`). `needCredits` is the shortfall, so the text no longer counts events. All 110 locale files carry both strings. The ones for languages with few speakers are best-effort translations and need a native reader. `Calendars/service/browser` shows the title in the dialog.
 
 ### Fixed
 
@@ -89,6 +90,7 @@ These changes sit on top of upstream commit `613ad5e`. Each one is described in 
 - The edit and remove buttons on an availability card disappeared. `Streams/preview` rebuilds its `Q/actions` from its own `actions` option every time the stream changes, which dropped the ones `Calendars/availability/preview` added from outside. The card now puts them in that option, so nobody who could edit an availability was left without the button.
 - `Calendars_Event::going()` unsubscribed the logged-in user from the recurring category when somebody left, which was the host when the host cancelled, and threw when nobody was logged in (cron). It unsubscribes the person who left.
 - A deal that failed could be closed by a second sweep before the process that failed it had told everyone, so the message and some refunds were lost when three sweeps ran at once. `Calendars_Deal::fail()` now claims the closing in the same write that marks the deal failed, and `closeFailed()` reads the row before it tries to write it, so a sweep that finds a claim returns without waiting for the locks the first process needs.
+- `Calendars_RelatedParticipants` threw `Q_Exception_WrongValue` without a `value`, so a refused name, kind or limit read `instead of "{{value}}"`. It now passes the value.
 
 ### Known limits
 

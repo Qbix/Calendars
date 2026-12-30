@@ -294,7 +294,8 @@
         "RemoveStaff": "Eliminate u persunale",
         "PleaseSelectTimeSlots": "Per piacè selezziunate intervalli di tempu",
         "ExceptionOccurred": "Eccezzioni accaduta",
-        "NotEnoughCreditsToParticipateEvents": "Ùn ci hè abbastanza crediti per participà à {{eventsAmount}} avvenimenti. Avete bisognu di {{needCredits}} crediti. Vulete cumprà?",
+        "NotEnoughCreditsToParticipateEvents": "Ci vulenu {{needCredits}} di pi\u00f9 per riserv\u00e0 qu\u00e8. Vulete cumpr\u00e0 li av\u00e0 ?",
+        "NotEnoughCreditsTitle": "\u00d9n ci h\u00e8 abbastanza crediti",
         "InviteStaff": "Invita u persunale",
         "LiveStream": "Stream in diretta"
     },

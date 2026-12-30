@@ -296,7 +296,8 @@
 		"RemoveStaff": "Fjern personalet",
 		"PleaseSelectTimeSlots": "Vennligst velg tidsluker",
 		"ExceptionOccurred": "Unntak skjedde",
-		"NotEnoughCreditsToParticipateEvents": "Ikke nok kreditter til \u00e5 delta i {{eventsAmount}} arrangementer. Du trenger {{needCredits}} kreditter. Vil kj\u00f8pe?",
+		"NotEnoughCreditsToParticipateEvents": "Du mangler {{needCredits}} for \u00e5 bestille dette. Vil du kj\u00f8pe det n\u00e5?",
+		"NotEnoughCreditsTitle": "Ikke nok kreditt",
 		"InviteStaff": "Inviter ansatte",
 		"LiveStream": "Direktesending"
 	},

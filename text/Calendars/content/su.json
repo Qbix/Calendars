@@ -294,7 +294,8 @@
         "RemoveStaff": "Leupaskeun staf",
         "PleaseSelectTimeSlots": "Mangga pilih slot waktu",
         "ExceptionOccurred": "Pangecualian lumangsung",
-        "NotEnoughCreditsToParticipateEvents": "Teu cukup sks pikeun ilubiung {{eventsAmount}} acara. Anjeun peryogi {{needCredits}} sks. Rék meuli?",
+        "NotEnoughCreditsToParticipateEvents": "Anjeun peryogi {{needCredits}} deui pikeun mesen ieu. Hoyong meuli ayeuna?",
+        "NotEnoughCreditsTitle": "Kiridit teu cekap",
         "InviteStaff": "Ujang staf",
         "LiveStream": "Siaran langsung"
     },

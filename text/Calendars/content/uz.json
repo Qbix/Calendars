@@ -294,7 +294,8 @@
         "RemoveStaff": "Xodimlarni olib tashlang",
         "PleaseSelectTimeSlots": "Iltimos, vaqt oralig&#39;ini tanlang",
         "ExceptionOccurred": "Istisno yuz berdi",
-        "NotEnoughCreditsToParticipateEvents": "{{eventsAmount}} tadbirlarda ishtirok etish uchun kredit yetarli emas. Sizga {{needCredits}} ta kredit kerak. Sotib olmoqchimisiz?",
+        "NotEnoughCreditsToParticipateEvents": "Buni band qilish uchun yana {{needCredits}} kerak. Hozir sotib olasizmi?",
+        "NotEnoughCreditsTitle": "Kreditlar yetarli emas",
         "InviteStaff": "Xodimlarni taklif qiling",
         "LiveStream": "Jonli translatsiya"
     },

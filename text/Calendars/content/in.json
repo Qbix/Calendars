@@ -445,7 +445,8 @@
 		"RemoveStaff": "Hapus staf",
 		"PleaseSelectTimeSlots": "Silakan pilih slot waktu",
 		"ExceptionOccurred": "Pengecualian terjadi",
-		"NotEnoughCreditsToParticipateEvents": "Kredit tidak cukup untuk berpartisipasi dalam {{eventsAmount}} acara. Anda membutuhkan {{needCredits}} kredit. Ingin membeli?",
+		"NotEnoughCreditsToParticipateEvents": "Anda butuh {{needCredits}} lagi untuk memesan ini. Mau beli sekarang?",
+		"NotEnoughCreditsTitle": "Kredit tidak cukup",
 		"LiveStream": "Siaran langsung",
 		"InviteStaff": "Undang staf"
 	},

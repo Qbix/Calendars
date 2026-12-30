@@ -312,7 +312,8 @@
 		"RemoveStaff": "Ondoa wafanyakazi",
 		"PleaseSelectTimeSlots": "Tafadhali chagua nafasi za saa",
 		"ExceptionOccurred": "Ubaguzi ulifanyika",
-		"NotEnoughCreditsToParticipateEvents": "Hakuna mikopo ya kutosha kushiriki {{eventsAmount}} matukio. Unahitaji {1000}} mikopo. Unataka kununua?",
+		"NotEnoughCreditsToParticipateEvents": "Unahitaji {{needCredits}} zaidi ili kuweka nafasi hii. Je, unataka kununua sasa?",
+		"NotEnoughCreditsTitle": "Huna salio la kutosha",
 		"LiveStream": "Mtiririko wa moja kwa moja",
 		"InviteStaff": "Alika wafanyakazi"
 	},

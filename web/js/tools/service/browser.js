@@ -457,7 +457,7 @@ Q.Tool.define("Calendars/service/browser", function(options) {
 							}
 						});
 					},{
-						title: tool.text.availabilities.ExceptionOccurred,
+						title: tool.text.availabilities.NotEnoughCreditsTitle || tool.text.availabilities.ExceptionOccurred,
 						ok: tool.text.event.tool.Yes,
 						cancel: tool.text.event.tool.No,
 						noClose: true

@@ -445,7 +445,8 @@
 		"RemoveStaff": "Hey\u0259ti \u00e7\u0131xar\u0131n",
 		"PleaseSelectTimeSlots": "Z\u0259hm\u0259t olmasa vaxt aral\u0131qlar\u0131n\u0131 se\u00e7in",
 		"ExceptionOccurred": "\u0130stisna ba\u015f verdi",
-		"NotEnoughCreditsToParticipateEvents": "{{eventsAmount}} t\u0259dbird\u0259 i\u015ftirak etm\u0259k \u00fc\u00e7\u00fcn kifay\u0259t q\u0259d\u0259r kredit yoxdur. Siz\u0259 {{needCredits}} kredit laz\u0131md\u0131r. Almaq ist\u0259yir\u0259m?",
+		"NotEnoughCreditsToParticipateEvents": "Bunu sifari\u015f etm\u0259k \u00fc\u00e7\u00fcn daha {{needCredits}} laz\u0131md\u0131r. \u0130ndi almaq ist\u0259yirsiniz?",
+		"NotEnoughCreditsTitle": "Kifay\u0259t q\u0259d\u0259r kredit yoxdur",
 		"LiveStream": "Canl\u0131 yay\u0131m",
 		"InviteStaff": "\u0130\u015f\u00e7il\u0259ri d\u0259v\u0259t edin"
 	},

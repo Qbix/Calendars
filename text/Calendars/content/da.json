@@ -445,7 +445,8 @@
 		"RemoveStaff": "Fjern personale",
 		"PleaseSelectTimeSlots": "V\u00e6lg venligst tidsintervaller",
 		"ExceptionOccurred": "Undtagelse skete",
-		"NotEnoughCreditsToParticipateEvents": "Ikke nok kreditter til at deltage i {{eventsAmount}} begivenheder. Du skal bruge {{needCredits}} kreditter. Vil gerne k\u00f8be?",
+		"NotEnoughCreditsToParticipateEvents": "Du mangler {{needCredits}} for at booke dette. Vil du k\u00f8be dem nu?",
+		"NotEnoughCreditsTitle": "Ikke nok kreditter",
 		"LiveStream": "Live stream",
 		"InviteStaff": "Inviter personale"
 	},

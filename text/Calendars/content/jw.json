@@ -294,7 +294,8 @@
         "RemoveStaff": "Mbusak staf",
         "PleaseSelectTimeSlots": "Mangga pilih slot wektu",
         "ExceptionOccurred": "Pangecualian dumadi",
-        "NotEnoughCreditsToParticipateEvents": "Ora cukup kridit kanggo melu {{eventsAmount}} acara. Sampeyan butuh kridit {{needCredits}}. Arep tuku?",
+        "NotEnoughCreditsToParticipateEvents": "Sampeyan butuh {{needCredits}} maneh kanggo pesen iki. Arep tuku saiki?",
+        "NotEnoughCreditsTitle": "Kredit ora cukup",
         "InviteStaff": "Ngundang staf",
         "LiveStream": "Siaran langsung"
     },

@@ -294,7 +294,8 @@
         "RemoveStaff": "Wepụ ndị ọrụ",
         "PleaseSelectTimeSlots": "Biko họrọ oghere oge",
         "ExceptionOccurred": "Ewezuga mere",
-        "NotEnoughCreditsToParticipateEvents": "Ezughị kredit iji sonye mmemme {{eventsAmount}}. Ị chọrọ kredit {{needCredits}}. Chọrọ ịzụrụ?",
+        "NotEnoughCreditsToParticipateEvents": "\u1eca ch\u1ecdr\u1ecd {{needCredits}} \u1ecdz\u1ecd iji debanye nke a. \u1eca ch\u1ecdr\u1ecd \u1ecbz\u1ee5ta ugbu a?",
+        "NotEnoughCreditsTitle": "Ego credits ezugh\u1ecb",
         "InviteStaff": "Kpọọ ndị ọrụ",
         "LiveStream": "iyi dị ndụ"
     },

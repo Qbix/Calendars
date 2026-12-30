@@ -312,7 +312,8 @@
 		"RemoveStaff": "Bain an fhoireann",
 		"PleaseSelectTimeSlots": "Roghnaigh sliot\u00e1in ama le do thoil",
 		"ExceptionOccurred": "Tharla eisceacht",
-		"NotEnoughCreditsToParticipateEvents": "N\u00edl go leor creidi\u00faint\u00ed chun p\u00e1irt a ghlacadh {{eventsAmount}} imeachta\u00ed. Teasta\u00edonn {{needCredits}} creidi\u00faint uait. Want a cheannach?",
+		"NotEnoughCreditsToParticipateEvents": "T\u00e1 {{needCredits}} eile ag teast\u00e1il uait chun \u00e9 seo a chur in \u00e1irithe. Ar mhaith leat iad a cheannach anois?",
+		"NotEnoughCreditsTitle": "N\u00edl go leor creidmheasa ann",
 		"LiveStream": "Sruth beo",
 		"InviteStaff": "Tabhair cuireadh don fhoireann"
 	},

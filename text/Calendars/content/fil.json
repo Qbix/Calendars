@@ -445,7 +445,8 @@
 		"RemoveStaff": "Tanggalin ang tauhan",
 		"PleaseSelectTimeSlots": "Mangyaring pumili ng mga puwang ng oras",
 		"ExceptionOccurred": "Naganap ang pagbubukod",
-		"NotEnoughCreditsToParticipateEvents": "Hindi sapat ang mga kredito upang lumahok sa mga kaganapan sa {{eventsAmount}}. Kailangan mo ng {{needCredits}} na mga kredito. Gusto mong bumili",
+		"NotEnoughCreditsToParticipateEvents": "Kailangan mo pa ng {{needCredits}} para ma-book ito. Gusto mo bang bumili ngayon?",
+		"NotEnoughCreditsTitle": "Hindi sapat ang credits",
 		"LiveStream": "Live stream",
 		"InviteStaff": "Mag-imbita ng mga tauhan"
 	},

@@ -296,7 +296,8 @@
 		"RemoveStaff": "Tango kaimahi",
 		"PleaseSelectTimeSlots": "T\u012bpakohia koa nga waahi waahi",
 		"ExceptionOccurred": "I puta keehe",
-		"NotEnoughCreditsToParticipateEvents": "He iti rawa nga whiwhinga hei whakauru {{eventsAmount}} ki nga huihuinga. Me whiwhi {{needCredits}} koe. E hiahia ana koe ki te hoko?",
+		"NotEnoughCreditsToParticipateEvents": "Me {{needCredits}} atu an\u014d koe hei tuku i t\u0113nei. Kei te hiahia koe ki te hoko inaianei?",
+		"NotEnoughCreditsTitle": "K\u0101ore i rahi ng\u0101 whiwhinga",
 		"InviteStaff": "Powhiri kaimahi",
 		"LiveStream": "Rere ora"
 	},

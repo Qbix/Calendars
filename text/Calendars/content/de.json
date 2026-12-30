@@ -312,7 +312,8 @@
 		"RemoveStaff": "Personal entfernen",
 		"PleaseSelectTimeSlots": "Bitte w\u00e4hlen Sie Zeitfenster aus",
 		"ExceptionOccurred": "Ausnahme aufgetreten",
-		"NotEnoughCreditsToParticipateEvents": "Nicht genug Guthaben, um an {{eventsAmount}} Veranstaltungen teilzunehmen. Sie ben\u00f6tigen {{needCredits}} Credits. Will kaufen?",
+		"NotEnoughCreditsToParticipateEvents": "Zum Buchen fehlen noch {{needCredits}}. M\u00f6chten Sie jetzt kaufen?",
+		"NotEnoughCreditsTitle": "Nicht genug Credits",
 		"LiveStream": "Live\u00fcbertragung",
 		"InviteStaff": "Mitarbeiter einladen"
 	},

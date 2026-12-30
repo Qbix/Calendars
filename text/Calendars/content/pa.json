@@ -294,7 +294,8 @@
         "RemoveStaff": "ਸਟਾਫ ਨੂੰ ਹਟਾਓ",
         "PleaseSelectTimeSlots": "ਕਿਰਪਾ ਕਰਕੇ ਸਮਾਂ ਸਲਾਟ ਚੁਣੋ",
         "ExceptionOccurred": "ਅਪਵਾਦ ਆਇਆ",
-        "NotEnoughCreditsToParticipateEvents": "{{eventsAmount}} ਸਮਾਗਮਾਂ ਵਿੱਚ ਭਾਗ ਲੈਣ ਲਈ ਲੋੜੀਂਦੇ ਕ੍ਰੈਡਿਟ ਨਹੀਂ ਹਨ। ਤੁਹਾਨੂੰ {{needCredits}} ਕ੍ਰੈਡਿਟ ਦੀ ਲੋੜ ਹੈ। ਖਰੀਦਣਾ ਚਾਹੁੰਦੇ ਹੋ?",
+        "NotEnoughCreditsToParticipateEvents": "\u0a07\u0a39 \u0a2c\u0a41\u0a71\u0a15 \u0a15\u0a30\u0a28 \u0a32\u0a08 \u0a24\u0a41\u0a39\u0a3e\u0a28\u0a42\u0a70 \u0a39\u0a4b\u0a30 {{needCredits}} \u0a1a\u0a3e\u0a39\u0a40\u0a26\u0a47 \u0a39\u0a28\u0964 \u0a15\u0a40 \u0a24\u0a41\u0a38\u0a40\u0a02 \u0a39\u0a41\u0a23\u0a47 \u0a16\u0a30\u0a40\u0a26\u0a23\u0a3e \u0a1a\u0a3e\u0a39\u0a41\u0a70\u0a26\u0a47 \u0a39\u0a4b?",
+        "NotEnoughCreditsTitle": "\u0a15\u0a3e\u0a2b\u0a3c\u0a40 \u0a15\u0a4d\u0a30\u0a48\u0a21\u0a3f\u0a1f \u0a28\u0a39\u0a40\u0a02",
         "InviteStaff": "ਸਟਾਫ ਨੂੰ ਸੱਦਾ ਦਿਓ",
         "LiveStream": "ਲਾਈਵ ਸਟ੍ਰੀਮ"
     },

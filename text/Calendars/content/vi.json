@@ -312,7 +312,8 @@
 		"RemoveStaff": "X\u00f3a nh\u00e2n vi\u00ean",
 		"PleaseSelectTimeSlots": "Vui l\u00f2ng ch\u1ecdn c\u00e1c kho\u1ea3ng th\u1eddi gian",
 		"ExceptionOccurred": "Ngo\u1ea1i l\u1ec7 x\u1ea3y ra",
-		"NotEnoughCreditsToParticipateEvents": "Kh\u00f4ng \u0111\u1ee7 t\u00edn d\u1ee5ng \u0111\u1ec3 tham gia {{eventsAmount}} s\u1ef1 ki\u1ec7n. B\u1ea1n c\u1ea7n {{needCredits}} t\u00edn d\u1ee5ng. Mu\u1ed1n mua?",
+		"NotEnoughCreditsToParticipateEvents": "B\u1ea1n c\u1ea7n th\u00eam {{needCredits}} \u0111\u1ec3 \u0111\u1eb7t ch\u1ed7 n\u00e0y. B\u1ea1n c\u00f3 mu\u1ed1n mua ngay kh\u00f4ng?",
+		"NotEnoughCreditsTitle": "Kh\u00f4ng \u0111\u1ee7 t\u00edn d\u1ee5ng",
 		"LiveStream": "Tr\u1ef1c ti\u1ebfp",
 		"InviteStaff": "M\u1eddi nh\u00e2n vi\u00ean"
 	},

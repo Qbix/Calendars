@@ -294,7 +294,8 @@
         "RemoveStaff": "Ka saar shaqaalaha",
         "PleaseSelectTimeSlots": "Fadlan dooro boosaska wakhtiga",
         "ExceptionOccurred": "Ka reeban ayaa dhacay",
-        "NotEnoughCreditsToParticipateEvents": "Dhibcaha kuma filna inaad ka qaybgasho dhacdooyinka {{eventsAmount}} Waxaad u baahan tahay {{1000} credits Ma rabtaa inaad iibsato?",
+        "NotEnoughCreditsToParticipateEvents": "Waxaad u baahan tahay {{needCredits}} dheeraad ah si aad tan u buukiso. Ma rabtaa inaad hadda iibsato?",
+        "NotEnoughCreditsTitle": "Credit ku filan ma jiro",
         "InviteStaff": "Casuum shaqaalaha",
         "LiveStream": "Daawasho toos ah"
     },

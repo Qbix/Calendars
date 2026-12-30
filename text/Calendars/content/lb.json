@@ -294,7 +294,8 @@
         "RemoveStaff": "Ewechzehuelen Personal",
         "PleaseSelectTimeSlots": "Wielt weg Zäit Plaze",
         "ExceptionOccurred": "Ausnam ass geschitt",
-        "NotEnoughCreditsToParticipateEvents": "Net genuch Kreditt fir {{eventsAmount}} Eventer matzemaachen. Dir braucht {{needCredits}} Credits. Wëllt kafen?",
+        "NotEnoughCreditsToParticipateEvents": "Dir braucht nach {{needCredits}}, fir dat ze reserv\u00e9ieren. W\u00ebllt Dir se elo kafen?",
+        "NotEnoughCreditsTitle": "Net genuch Credits",
         "InviteStaff": "Invitéieren Personal",
         "LiveStream": "Livestream"
     },

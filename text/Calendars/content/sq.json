@@ -445,7 +445,8 @@
 		"RemoveStaff": "Hiq stafin",
 		"PleaseSelectTimeSlots": "Ju lutemi zgjidhni periudhat kohore",
 		"ExceptionOccurred": "Ka ndodhur p\u00ebrjashtim",
-		"NotEnoughCreditsToParticipateEvents": "Nuk ka kredite t\u00eb mjaftueshme p\u00ebr t\u00eb marr\u00eb pjes\u00eb n\u00eb {{eventsAmount}} ngjarje. T\u00eb duhen {{needCredits}} kredite. D\u00ebshironi t\u00eb blini?",
+		"NotEnoughCreditsToParticipateEvents": "T\u00eb duhen edhe {{needCredits}} p\u00ebr ta rezervuar k\u00ebt\u00eb. D\u00ebshiron t'i blesh tani?",
+		"NotEnoughCreditsTitle": "Nuk ka kredite t\u00eb mjaftueshme",
 		"LiveStream": "Transmetim i drejtp\u00ebrdrejt\u00eb",
 		"InviteStaff": "Ftoni stafin"
 	},

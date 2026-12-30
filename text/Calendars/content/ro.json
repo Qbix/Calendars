@@ -312,7 +312,8 @@
 		"RemoveStaff": "\u00cendep\u0103rta\u021bi personalul",
 		"PleaseSelectTimeSlots": "V\u0103 rug\u0103m s\u0103 selecta\u021bi intervalele de timp",
 		"ExceptionOccurred": "A avut loc o excep\u021bie",
-		"NotEnoughCreditsToParticipateEvents": "Nu sunt suficiente credite pentru a participa la {{eventsAmount}} evenimente. Ave\u021bi nevoie de {{needCredits}} credite. Vreau sa cumpar?",
+		"NotEnoughCreditsToParticipateEvents": "Mai ai nevoie de {{needCredits}} pentru a rezerva asta. Vrei s\u0103 cumperi acum?",
+		"NotEnoughCreditsTitle": "Credite insuficiente",
 		"LiveStream": "Transmitere live",
 		"InviteStaff": "Invita\u021bi personalul"
 	},

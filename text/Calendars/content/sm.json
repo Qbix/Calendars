@@ -294,7 +294,8 @@
         "RemoveStaff": "Aveese le aufaigaluega",
         "PleaseSelectTimeSlots": "Fa&#39;amolemole filifili avanoa avanoa",
         "ExceptionOccurred": "Na tupu fa&#39;atasi",
-        "NotEnoughCreditsToParticipateEvents": "Le lava togi e auai ai {{eventsAmount}} mea tutupu. E te mana&#39;omia {{needCredits}} credits. Mana&#39;o e fa&#39;atau?",
+        "NotEnoughCreditsToParticipateEvents": "E te mana\u02bbomia le {{needCredits}} e fa\u02bbaopoopo e tu\u02bbuina ai lenei mea. E te mana\u02bbo e fa\u02bbatau nei?",
+        "NotEnoughCreditsTitle": "E le lava ni credit",
         "InviteStaff": "Valaaulia le aufaigaluega",
         "LiveStream": "Live stream"
     },

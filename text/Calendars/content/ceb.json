@@ -294,7 +294,8 @@
         "RemoveStaff": "Kuhaa ang mga kawani",
         "PleaseSelectTimeSlots": "Palihug pagpili og mga time slot",
         "ExceptionOccurred": "Exception nahitabo",
-        "NotEnoughCreditsToParticipateEvents": "Dili igo nga mga kredito aron makaapil {{eventsAmount}} nga mga panghitabo. Kinahanglan nimo ang {{needCredits}} mga kredito. Gusto mupalit?",
+        "NotEnoughCreditsToParticipateEvents": "Kinahanglan nimo og dugang {{needCredits}} aron ma-book kini. Gusto ba nimo nga paliton na karon?",
+        "NotEnoughCreditsTitle": "Kulang ang kredito",
         "InviteStaff": "Pagdapit og mga kawani",
         "LiveStream": "Live stream"
     },

@@ -94,13 +94,13 @@ class Calendars_RelatedParticipants
 	{
 		$name = trim(preg_replace('/\s+/', ' ', strip_tags((string)$name)));
 		if ($name === '' or mb_strlen($name) > 40) {
-			throw new Q_Exception_WrongValue(array('field' => 'name', 'range' => 'a name of 1 to 40 characters'));
+			throw new Q_Exception_WrongValue(array('field' => 'name', 'range' => 'a name of 1 to 40 characters', 'value' => $name));
 		}
 		if (!is_array($allowedKinds)) {
 			$allowedKinds = array_keys(self::defaultLabels());
 		}
 		if (!is_string($kind) or !in_array($kind, $allowedKinds, true)) {
-			throw new Q_Exception_WrongValue(array('field' => 'kind', 'range' => implode(', ', $allowedKinds)));
+			throw new Q_Exception_WrongValue(array('field' => 'kind', 'range' => implode(', ', $allowedKinds), 'value' => is_string($kind) ? $kind : ''));
 		}
 		foreach (self::forUser($userId) as $existing) {
 			if (mb_strtolower($existing['title']) === mb_strtolower($name)) {
@@ -138,7 +138,8 @@ class Calendars_RelatedParticipants
 			if ($event and (int)$event->getAttribute('startTime') > time()) {
 				throw new Q_Exception_WrongValue(array(
 					'field' => 'related participant',
-					'range' => 'one that is not booked on an upcoming event. Cancel that booking first'
+					'range' => 'one that is not booked on an upcoming event. Cancel that booking first',
+					'value' => $stream->title
 				));
 			}
 		}
@@ -439,7 +440,8 @@ class Calendars_RelatedParticipants
 			if (in_array($name, $new, true) and !isset($labels[$kind])) {
 				throw new Q_Exception_WrongValue(array(
 					'field' => 'related participants',
-					'range' => implode(', ', array_map(function ($row) { return $row['plural']; }, $labels))
+					'range' => implode(', ', array_map(function ($row) { return $row['plural']; }, $labels)),
+					'value' => $kind
 				));
 			}
 			$counts[$kind] = Q::ifset($counts, $kind, 0) + 1;
@@ -449,7 +451,8 @@ class Calendars_RelatedParticipants
 			if ($max and $count > $max) {
 				throw new Q_Exception_WrongValue(array(
 					'field' => $labels[$kind]['plural'],
-					'range' => 'at most ' . $max . ' for one booking'
+					'range' => 'at most ' . $max . ' for one booking',
+					'value' => $count
 				));
 			}
 		}

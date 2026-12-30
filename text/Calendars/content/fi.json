@@ -312,7 +312,8 @@
 		"RemoveStaff": "Poista henkil\u00f6kunta",
 		"PleaseSelectTimeSlots": "Valitse aikav\u00e4lit",
 		"ExceptionOccurred": "Poikkeus tapahtui",
-		"NotEnoughCreditsToParticipateEvents": "Ei tarpeeksi krediittej\u00e4 {{eventsAmount}} tapahtumaan osallistumiseen. Tarvitset {{needCredits}} hyvityst\u00e4. Haluaa ostaa?",
+		"NotEnoughCreditsToParticipateEvents": "T\u00e4m\u00e4n varaamiseen tarvitaan viel\u00e4 {{needCredits}}. Haluatko ostaa niit\u00e4 nyt?",
+		"NotEnoughCreditsTitle": "Luottoja ei riit\u00e4",
 		"LiveStream": "Suora l\u00e4hetys",
 		"InviteStaff": "Kutsu henkil\u00f6kuntaa"
 	},

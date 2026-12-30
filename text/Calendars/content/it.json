@@ -312,7 +312,8 @@
 		"RemoveStaff": "Rimuovere il personale",
 		"PleaseSelectTimeSlots": "Si prega di selezionare le fasce orarie",
 		"ExceptionOccurred": "Si \u00e8 verificata un&#39;eccezione",
-		"NotEnoughCreditsToParticipateEvents": "Crediti insufficienti per partecipare a {{eventsAmount}} eventi. Hai bisogno di {{needCredits}} crediti. Voglio comprare?",
+		"NotEnoughCreditsToParticipateEvents": "Ti servono ancora {{needCredits}} per prenotare. Vuoi acquistarli ora?",
+		"NotEnoughCreditsTitle": "Crediti insufficienti",
 		"LiveStream": "Trasmissione in diretta",
 		"InviteStaff": "Invita il personale"
 	},

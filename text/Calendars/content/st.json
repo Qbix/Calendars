@@ -294,7 +294,8 @@
         "RemoveStaff": "Tlosa basebetsi",
         "PleaseSelectTimeSlots": "Ka kopo, khetha libaka tsa nako",
         "ExceptionOccurred": "Mokhelo o etsahetse",
-        "NotEnoughCreditsToParticipateEvents": "Ha ho na mekoloto e lekaneng ho nka karolo {{eventsAmount}} liketsahalong. U hloka {{100}} likalimo. U batla ho reka?",
+        "NotEnoughCreditsToParticipateEvents": "O hloka {{needCredits}} tse ling ho boloka sena. Na u batla ho reka hona joale?",
+        "NotEnoughCreditsTitle": "Ha ho likhredithi tse lekaneng",
         "InviteStaff": "Mema basebetsi",
         "LiveStream": "Live stream"
     },

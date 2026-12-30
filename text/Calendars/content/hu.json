@@ -312,7 +312,8 @@
 		"RemoveStaff": "T\u00e1vol\u00edtsa el a szem\u00e9lyzetet",
 		"PleaseSelectTimeSlots": "K\u00e9rj\u00fck, v\u00e1lasszon id\u0151pontokat",
 		"ExceptionOccurred": "Kiv\u00e9tel t\u00f6rt\u00e9nt",
-		"NotEnoughCreditsToParticipateEvents": "Nincs el\u00e9g kredit {{eventsAmount}} esem\u00e9nyen val\u00f3 r\u00e9szv\u00e9telhez. {{needCredits}} kreditre van sz\u00fcks\u00e9ge. Meg akarom venni?",
+		"NotEnoughCreditsToParticipateEvents": "A foglal\u00e1shoz m\u00e9g {{needCredits}} kell. Szeretn\u00e9 most megv\u00e1s\u00e1rolni?",
+		"NotEnoughCreditsTitle": "Nincs el\u00e9g kredit",
 		"LiveStream": "\u00c9l\u0151 ad\u00e1s",
 		"InviteStaff": "H\u00edvja meg a szem\u00e9lyzetet"
 	},

@@ -315,7 +315,8 @@
 		"PleaseSelectTimeSlots": "Eiporavo umi aravo\u2019i",
 		"ExceptionOccurred": "Oiko excepci\u00f3n",
 		"LiveStream": "Transmisi\u00f3n en vivo rehegua",
-		"NotEnoughCreditsToParticipateEvents": "Ndaip\u00f3ri cr\u00e9dito suficiente oparticipa hagu\u00e3 {{eventsAmount}} evento. Tekotev\u1ebd {{needCredits}} cr\u00e9dito. \u00bfRejoguase piko?"
+		"NotEnoughCreditsToParticipateEvents": "Eikotev\u1ebd {{needCredits}} hetave e\u00f1ongatu hag\u0303ua k\u00f3va. Rejogua reh\u00edna ko'\u00e1g\u0303a?",
+		"NotEnoughCreditsTitle": "Ndaip\u00f3ri kr\u00e9ditos ojeikotev\u1ebdva"
 	},
 	"recurring": {
 		"dialog": {

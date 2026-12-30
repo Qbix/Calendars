@@ -296,7 +296,8 @@
 		"RemoveStaff": "Retire anplwaye yo",
 		"PleaseSelectTimeSlots": "Tanpri chwazi plas tan yo",
 		"ExceptionOccurred": "Eksepsyon ki te f\u00e8t",
-		"NotEnoughCreditsToParticipateEvents": "Pa gen ase kredi pou patisipe nan {{eventsAmount}} ev\u00e8nman yo. Ou bezwen {{needCredits}} kredi. Vle achte?",
+		"NotEnoughCreditsToParticipateEvents": "Ou bezwen {{needCredits}} anplis pou rez\u00e8ve sa a. \u00c8ske w vle achte yo kounye a?",
+		"NotEnoughCreditsTitle": "Pa gen ase kredi",
 		"InviteStaff": "Envite anplwaye yo",
 		"LiveStream": "Live kouran"
 	},

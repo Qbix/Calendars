@@ -312,7 +312,8 @@
 		"RemoveStaff": "No\u0146emt person\u0101lu",
 		"PleaseSelectTimeSlots": "L\u016bdzu, atlasiet laika ni\u0161as",
 		"ExceptionOccurred": "Notika iz\u0146\u0113mums",
-		"NotEnoughCreditsToParticipateEvents": "Nav pietiekami daudz kred\u012btpunktu, lai piedal\u012btos {{eventsAmount}} pas\u0101kumos. Jums ir nepiecie\u0161ami {{needCredits}} kred\u012bti. Vai v\u0113laties ieg\u0101d\u0101ties?",
+		"NotEnoughCreditsToParticipateEvents": "Lai to rezerv\u0113tu, tr\u016bkst v\u0113l {{needCredits}}. Vai v\u0113laties nopirkt tagad?",
+		"NotEnoughCreditsTitle": "Nepietiek kred\u012btu",
 		"LiveStream": "Tie\u0161raide",
 		"InviteStaff": "Uzaiciniet darbiniekus"
 	},

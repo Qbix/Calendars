@@ -312,7 +312,8 @@
 		"RemoveStaff": "Pa\u0161alinti darbuotojus",
 		"PleaseSelectTimeSlots": "Pasirinkite laiko tarpus",
 		"ExceptionOccurred": "\u012evyko i\u0161imtis",
-		"NotEnoughCreditsToParticipateEvents": "Nepakanka kredit\u0173 dalyvauti {{eventsAmount}} renginiuose. Jums reikia {{needCredits}} kredit\u0173. Noriu pirkti?",
+		"NotEnoughCreditsToParticipateEvents": "Norint tai rezervuoti, tr\u016bksta dar {{needCredits}}. Ar norite nusipirkti dabar?",
+		"NotEnoughCreditsTitle": "Nepakanka kredit\u0173",
 		"LiveStream": "Tiesiogiai",
 		"InviteStaff": "Pakvieskite darbuotojus"
 	},

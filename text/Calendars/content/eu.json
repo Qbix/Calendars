@@ -445,7 +445,8 @@
 		"RemoveStaff": "Langileak kendu",
 		"PleaseSelectTimeSlots": "Mesedez, hautatu ordu-tarteak",
 		"ExceptionOccurred": "Salbuespena gertatu da",
-		"NotEnoughCreditsToParticipateEvents": "Ez dago nahikoa kreditu {{eventsAmount}} ekitaldietan parte hartzeko. {{needCredits}} kreditu behar dituzu. Erosi nahi?",
+		"NotEnoughCreditsToParticipateEvents": "{{needCredits}} gehiago behar dituzu hau erreserbatzeko. Orain erosi nahi dituzu?",
+		"NotEnoughCreditsTitle": "Ez daukazu kreditu nahikorik",
 		"LiveStream": "Zuzeneko igorpena",
 		"InviteStaff": "Gonbidatu langileak"
 	},

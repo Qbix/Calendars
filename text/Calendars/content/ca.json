@@ -445,7 +445,8 @@
 		"RemoveStaff": "Eliminar personal",
 		"PleaseSelectTimeSlots": "Seleccioneu franges hor\u00e0ries",
 		"ExceptionOccurred": "S&#39;ha produ\u00eft una excepci\u00f3",
-		"NotEnoughCreditsToParticipateEvents": "No hi ha prou cr\u00e8dits per participar a {{eventsAmount}} esdeveniments. Necessites {{needCredits}} cr\u00e8dits. Vull comprar?",
+		"NotEnoughCreditsToParticipateEvents": "Necessites {{needCredits}} m\u00e9s per reservar-ho. Vols comprar-los ara?",
+		"NotEnoughCreditsTitle": "No tens prou cr\u00e8dits",
 		"LiveStream": "Transmissi\u00f3 en directe",
 		"InviteStaff": "Convida personal"
 	},

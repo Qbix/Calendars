@@ -312,7 +312,8 @@
 		"RemoveStaff": "Personeli kald\u0131r",
 		"PleaseSelectTimeSlots": "L\u00fctfen zaman dilimlerini se\u00e7in",
 		"ExceptionOccurred": "\u0130stisna oldu",
-		"NotEnoughCreditsToParticipateEvents": "{{eventsAmount}} etkinli\u011fe kat\u0131lmak i\u00e7in yeterli kredi yok. {{needCredits}} krediye ihtiyac\u0131n\u0131z var. Sat\u0131n almak istiyorum?",
+		"NotEnoughCreditsToParticipateEvents": "Bunu ay\u0131rtmak i\u00e7in {{needCredits}} daha gerekiyor. \u015eimdi sat\u0131n almak ister misiniz?",
+		"NotEnoughCreditsTitle": "Yeterli kredi yok",
 		"LiveStream": "Canl\u0131 yay\u0131n",
 		"InviteStaff": "Personeli davet edin"
 	},

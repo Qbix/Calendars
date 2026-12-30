@@ -294,7 +294,8 @@
         "RemoveStaff": "Thoir air falbh luchd-obrach",
         "PleaseSelectTimeSlots": "Feuch an tagh thu slotan ùine",
         "ExceptionOccurred": "Thachair eisgeachd",
-        "NotEnoughCreditsToParticipateEvents": "Chan eil creideasan gu leòr ann airson com-pàirt a ghabhail ann an {{eventsAmount}} tachartasan. Feumaidh tu {{needCredits}} creideas. Ag iarraidh a cheannach?",
+        "NotEnoughCreditsToParticipateEvents": "Feumaidh tu {{needCredits}} a bharrachd gus seo a chl\u00e0radh. A bheil thu airson an ceannach a-nis?",
+        "NotEnoughCreditsTitle": "Chan eil creideas gu le\u00f2r agad",
         "InviteStaff": "Thoir cuireadh do luchd-obrach",
         "LiveStream": "Sruth beò"
     },

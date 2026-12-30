@@ -294,7 +294,8 @@
         "RemoveStaff": "Susa abasebenzi",
         "PleaseSelectTimeSlots": "Nceda ukhethe iindawo zokubeka ixesha",
         "ExceptionOccurred": "Ukhetho lwenzekile",
-        "NotEnoughCreditsToParticipateEvents": "Akukho khredithi zaneleyo zokuthatha inxaxheba {{eventsAmount}} kwimisitho. Udinga {{needCredits}} iikhredithi. Ufuna ukuthenga?",
+        "NotEnoughCreditsToParticipateEvents": "Ufuna {{needCredits}} ngaphezulu ukuze ubhukishe oku. Ngaba ufuna ukuthenga ngoku?",
+        "NotEnoughCreditsTitle": "Akukho ma-credit anele",
         "InviteStaff": "Mema abasebenzi",
         "LiveStream": "Umthombo philayo"
     },

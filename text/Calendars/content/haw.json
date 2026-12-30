@@ -294,7 +294,8 @@
         "RemoveStaff": "Wehe i nā limahana",
         "PleaseSelectTimeSlots": "E ʻoluʻolu e koho i nā kau manawa",
         "ExceptionOccurred": "Ua kū ʻole",
-        "NotEnoughCreditsToParticipateEvents": "ʻAʻole lawa nā ʻaiʻē e komo i nā hanana {{eventsAmount}}. Pono ʻoe i {{needCredits}} hōʻaiʻē. Makemake e kūʻai?",
+        "NotEnoughCreditsToParticipateEvents": "Pono \u02bboe i {{needCredits}} hou a\u02bbe e ho\u02bbopa\u02bba i k\u0113ia. Makemake \u02bboe e k\u016b\u02bbai i k\u0113ia manawa?",
+        "NotEnoughCreditsTitle": "\u02bbA\u02bbole lawa n\u0101 credit",
         "InviteStaff": "E kono i nā limahana",
         "LiveStream": "Ke kahawai ola"
     },

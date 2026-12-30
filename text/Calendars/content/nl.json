@@ -445,7 +445,8 @@
 		"RemoveStaff": "Personeel verwijderen",
 		"PleaseSelectTimeSlots": "Selecteer tijdslots",
 		"ExceptionOccurred": "Uitzondering opgetreden",
-		"NotEnoughCreditsToParticipateEvents": "Niet genoeg tegoed om deel te nemen aan {{eventsAmount}} evenementen. Je hebt {{needCredits}} tegoeden nodig. Willen kopen?",
+		"NotEnoughCreditsToParticipateEvents": "Je hebt nog {{needCredits}} nodig om dit te boeken. Wil je ze nu kopen?",
+		"NotEnoughCreditsTitle": "Niet genoeg tegoed",
 		"LiveStream": "Livestream",
 		"InviteStaff": "Nodig personeel uit"
 	},

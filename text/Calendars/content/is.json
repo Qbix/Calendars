@@ -312,7 +312,8 @@
 		"RemoveStaff": "Fjarl\u00e6g\u00f0u starfsf\u00f3lk",
 		"PleaseSelectTimeSlots": "Vinsamlegast veldu t\u00edmar",
 		"ExceptionOccurred": "Undantekning \u00e1tti s\u00e9r sta\u00f0",
-		"NotEnoughCreditsToParticipateEvents": "Ekki n\u00e6gar inneignir til a\u00f0 taka \u00fe\u00e1tt \u00ed {{eventsAmount}} vi\u00f0bur\u00f0um. \u00de\u00fa \u00fearft {{needCredits}} inneign. Vil kaupa?",
+		"NotEnoughCreditsToParticipateEvents": "\u00deig vantar {{needCredits}} \u00ed vi\u00f0b\u00f3t til a\u00f0 b\u00f3ka \u00feetta. Viltu kaupa n\u00fana?",
+		"NotEnoughCreditsTitle": "Ekki n\u00e6gar inneignir",
 		"LiveStream": "Bein \u00fatsending",
 		"InviteStaff": "Bj\u00f3ddu starfsf\u00f3lki"
 	},

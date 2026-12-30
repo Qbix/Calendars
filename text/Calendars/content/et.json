@@ -312,7 +312,8 @@
 		"RemoveStaff": "Eemaldage t\u00f6\u00f6tajad",
 		"PleaseSelectTimeSlots": "Palun valige ajavahemikud",
 		"ExceptionOccurred": "Tekkis erand",
-		"NotEnoughCreditsToParticipateEvents": "Pole piisavalt krediiti, et osaleda {{eventsAmount}} s\u00fcndmusel. Vajate {{needCredits}} krediiti. Tahan osta?",
+		"NotEnoughCreditsToParticipateEvents": "Selle broneerimiseks on vaja veel {{needCredits}}. Kas soovid need n\u00fc\u00fcd osta?",
+		"NotEnoughCreditsTitle": "Krediiti pole piisavalt",
 		"LiveStream": "Otse\u00fclekanne",
 		"InviteStaff": "Kutsuge t\u00f6\u00f6tajaid"
 	},

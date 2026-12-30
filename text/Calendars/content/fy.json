@@ -294,7 +294,8 @@
         "RemoveStaff": "Fuortsmite personiel",
         "PleaseSelectTimeSlots": "Graach selektearje tiid slots",
         "ExceptionOccurred": "Utsûndering barde",
-        "NotEnoughCreditsToParticipateEvents": "Net genôch credits om mei te dwaan oan {{eventsAmount}} eveneminten. Jo hawwe {{needCredits}} credits nedich. Wol keapje?",
+        "NotEnoughCreditsToParticipateEvents": "Jo hawwe noch {{needCredits}} nedich om dit te boekjen. Wolle jo se no keapje?",
+        "NotEnoughCreditsTitle": "Net gen\u00f4ch kredyt",
         "InviteStaff": "Noegje personiel",
         "LiveStream": "Live stream"
     },
