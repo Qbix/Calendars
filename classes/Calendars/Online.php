@@ -490,6 +490,11 @@ class Calendars_Online
 		if ($userId === $room->publisherId) {
 			return;
 		}
+		// someone a host removed from the call stays out until the host lets them back in
+		if (method_exists('Media_WebRTC', 'isRemoved')
+		&& Media_WebRTC::isRemoved($room->publisherId, $room->name, $userId)) {
+			return;
+		}
 		$levels = array(
 			'readLevel' => Streams::$READ_LEVEL['max'],
 			'writeLevel' => $host ? Streams::$WRITE_LEVEL['max'] : Streams::$WRITE_LEVEL['relate'],
@@ -511,6 +516,9 @@ class Calendars_Online
 		foreach ($levels as $field => $level) {
 			$access->$field = $level;
 		}
+		// part of the primary key: left NULL, later changes to the row are lost
+		$access->ofContactLabel = '';
+		$access->ofParticipantRole = '';
 		$access->save();
 	}
 
